@@ -61,7 +61,7 @@ export function BoardLoginModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 px-4 backdrop-blur-[2px]"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 px-4 backdrop-blur-sm"
       role="dialog"
       aria-modal="true"
       aria-labelledby="board-login-title"
@@ -69,39 +69,37 @@ export function BoardLoginModal({
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="w-full max-w-md border border-[#32323B] bg-[#121215] shadow-2xl">
-        {/* Cabecalho */}
-        <div className="flex items-start justify-between gap-3 border-b border-[#232329] px-5 py-4">
-          <div className="flex items-center gap-3">
-            <PesadeloCrest className="h-12 w-12 shrink-0" />
+      <div className="w-full max-w-md rounded-xl border border-white/[0.09] bg-[#12151E] shadow-2xl">
+        <div className="flex items-start justify-between gap-3 border-b border-white/[0.07] px-6 py-5">
+          <div className="flex items-center gap-3.5">
+            <PesadeloCrest className="h-11 w-11 shrink-0" />
             <div>
-              <p className="text-[10px] font-semibold tracking-[0.14em] text-[#A91D48] uppercase">
-                AAAEFGA // CONTROLE INTERNO
-              </p>
               <h2
                 id="board-login-title"
-                className="font-display text-xl font-bold tracking-[0.03em] text-[#F4F4F5] uppercase"
+                className="font-heading text-lg font-bold text-[#F3F4F6]"
               >
-                Área Restrita: Acesso exclusivo para Diretoria
+                Área Restrita
               </h2>
+              <p className="mt-0.5 text-xs text-[#9CA3AF]">
+                Acesso exclusivo para Diretoria da Atlética Pesadelo
+              </p>
             </div>
           </div>
           <button
             type="button"
             onClick={onClose}
             aria-label="Fechar modal"
-            className="border border-[#232329] px-2 py-1 text-xs text-[#A1A1AA] hover:border-[#3A3A44] hover:text-white"
+            className="rounded-lg border border-white/[0.08] bg-[#0D1017] px-2.5 py-1 text-xs font-medium text-[#9CA3AF] transition-colors hover:border-white/[0.16] hover:text-white"
           >
-            ESC
+            Fechar
           </button>
         </div>
 
-        {/* Formulario */}
-        <form onSubmit={handleSubmit} className="space-y-4 p-5">
+        <form onSubmit={handleSubmit} className="space-y-4 p-6">
           <div>
             <label
               htmlFor="dir-usuario"
-              className="block text-[11px] font-semibold tracking-[0.08em] text-[#A1A1AA] uppercase"
+              className="block text-xs font-medium text-[#D1D5DB]"
             >
               Usuário
             </label>
@@ -113,15 +111,15 @@ export function BoardLoginModal({
               autoComplete="username"
               value={usuario}
               onChange={(e) => setUsuario(e.target.value)}
-              placeholder="Usuário da diretoria"
-              className="mt-1.5 w-full border border-[#232329] bg-[#09090B] px-3 py-2 text-sm text-[#F4F4F5] placeholder-[#52525B] focus:border-[#A91D48] focus:outline-none"
+              placeholder="Digite o usuário da diretoria"
+              className="mt-1.5 w-full rounded-lg border border-white/[0.09] bg-[#0D1017] px-3.5 py-2.5 text-sm text-[#F3F4F6] placeholder-[#6B7280] transition-colors focus:border-[#A91D48] focus:outline-none focus:ring-1 focus:ring-[#A91D48]/40"
             />
           </div>
 
           <div>
             <label
               htmlFor="dir-senha"
-              className="block text-[11px] font-semibold tracking-[0.08em] text-[#A1A1AA] uppercase"
+              className="block text-xs font-medium text-[#D1D5DB]"
             >
               Senha
             </label>
@@ -132,34 +130,34 @@ export function BoardLoginModal({
               autoComplete="current-password"
               value={senha}
               onChange={(e) => setSenha(e.target.value)}
-              placeholder="••••••••"
-              className="mt-1.5 w-full border border-[#232329] bg-[#09090B] px-3 py-2 text-sm text-[#F4F4F5] placeholder-[#52525B] focus:border-[#A91D48] focus:outline-none"
+              placeholder="Digite sua senha"
+              className="mt-1.5 w-full rounded-lg border border-white/[0.09] bg-[#0D1017] px-3.5 py-2.5 text-sm text-[#F3F4F6] placeholder-[#6B7280] transition-colors focus:border-[#A91D48] focus:outline-none focus:ring-1 focus:ring-[#A91D48]/40"
             />
           </div>
 
           {erro && (
             <div
               role="alert"
-              className="border border-[#A91D48] bg-[#A91D48]/15 px-3 py-2 text-xs font-medium text-[#FDA4AF]"
+              className="rounded-lg border border-[#A91D48]/50 bg-[#A91D48]/15 px-3.5 py-2.5 text-xs font-medium text-[#FDA4AF]"
             >
               {erro}
             </div>
           )}
 
-          <div className="flex items-center justify-end gap-2 pt-2">
+          <div className="flex items-center justify-end gap-2.5 pt-2">
             <button
               type="button"
               onClick={onClose}
-              className="border border-[#232329] bg-[#09090B] px-4 py-2 text-xs font-medium text-[#A1A1AA] hover:border-[#3A3A44] hover:text-white"
+              className="rounded-lg border border-white/[0.08] bg-[#0D1017] px-4 py-2 font-heading text-xs font-semibold text-[#D1D5DB] transition-colors hover:border-white/[0.16] hover:text-white"
             >
               Cancelar
             </button>
             <button
               type="submit"
               disabled={carregando}
-              className="bg-[#A91D48] px-5 py-2 text-xs font-bold tracking-[0.08em] text-white uppercase transition-colors hover:bg-[#C22354] disabled:opacity-50"
+              className="rounded-lg bg-[#A91D48] px-5 py-2 font-heading text-xs font-semibold text-white transition-colors hover:bg-[#BE2252] disabled:opacity-50"
             >
-              {carregando ? "Validando..." : "Entrar no Painel"}
+              {carregando ? "Validando..." : "Entrar no painel"}
             </button>
           </div>
         </form>

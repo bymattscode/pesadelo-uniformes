@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { getModalidadeNome, getModalidadeSigla } from "@/config/modalidades";
+import { getModalidadeNome } from "@/config/modalidades";
 import { formatarNumeroCamisa } from "@/lib/conflicts";
 import type {
   AtualizacaoRegistroInput,
@@ -90,11 +90,11 @@ export function ConflictsPanel({
 
   if (semConflitos) {
     return (
-      <div className="border border-[#10B981]/40 bg-[#10B981]/10 p-6">
-        <p className="font-display text-xl font-bold tracking-[0.04em] text-[#34D399] uppercase">
-          Nenhum Conflito de Numeração Detectado
+      <div className="rounded-xl border border-[#10B981]/35 bg-[#10B981]/10 p-6">
+        <p className="font-heading text-base font-bold text-[#34D399]">
+          Nenhum conflito de numeração detectado
         </p>
-        <p className="mt-1 text-xs text-[#D4D4D8]">
+        <p className="mt-1 text-xs text-[#D1D5DB]">
           Todas as modalidades estão com numeração única e consistente.
         </p>
       </div>
@@ -102,29 +102,29 @@ export function ConflictsPanel({
   }
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-5">
       {/* 1. Conflitos Multi-Modalidade */}
-      <section className="border border-[#232329] bg-[#121215]">
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#232329] px-4 py-3">
+      <section className="overflow-hidden rounded-xl border border-white/[0.07] bg-[#12151E]">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/[0.07] px-5 py-4">
           <div>
-            <p className="text-[10px] font-semibold tracking-[0.14em] text-[#D97706] uppercase">
-              DETECÇÃO AUTOMÁTICA // CRUZAMENTO POR NOME NORMALIZADO
+            <h2 className="font-heading text-base font-bold text-[#F3F4F6]">
+              Conflitos multi-modalidade ({resumo.multiModalidade.length})
+            </h2>
+            <p className="mt-0.5 text-xs text-[#9CA3AF]">
+              Mesmo atleta em 2 ou mais equipes com número livre em uma e ocupado em outra.
             </p>
-            <h3 className="font-display text-lg font-bold tracking-[0.04em] text-[#F4F4F5] uppercase">
-              Conflitos Multi-Modalidade ({resumo.multiModalidade.length})
-            </h3>
           </div>
-          <span className="text-xs text-[#A1A1AA]">
-            Resolva em 1 clique marcando &quot;Comprar 2 camisas&quot; ou editando o número.
+          <span className="rounded-full bg-[#D97706]/15 px-2.5 py-1 text-xs font-medium text-[#FBBF24]">
+            Cruzamento automático por nome
           </span>
         </div>
 
         {resumo.multiModalidade.length === 0 ? (
-          <p className="px-4 py-4 text-xs text-[#71717A]">
+          <p className="px-5 py-5 text-xs text-[#6B7280]">
             Nenhum conflito multi-modalidade encontrado.
           </p>
         ) : (
-          <div className="divide-y divide-[#232329]">
+          <div className="divide-y divide-white/[0.06]">
             {resumo.multiModalidade.map((conf) => {
               const principalReg = conf.registrosAtleta[0];
               const isEditingThis = conf.registrosAtleta.some(
@@ -134,37 +134,37 @@ export function ConflictsPanel({
               return (
                 <div
                   key={conf.id}
-                  className={`p-4 ${
-                    conf.resolvidoDuasCamisas ? "bg-[#0E0E11]" : "bg-[#D97706]/[0.05]"
+                  className={`p-5 ${
+                    conf.resolvidoDuasCamisas ? "bg-transparent" : "bg-[#D97706]/[0.04]"
                   }`}
                 >
                   <div className="flex flex-wrap items-start justify-between gap-4">
-                    <div className="space-y-1.5">
-                      <div className="flex flex-wrap items-center gap-2">
-                        <span className="border border-[#D97706]/70 bg-[#D97706]/20 px-2 py-0.5 font-display text-base font-extrabold tabular-nums text-[#FBBF24]">
+                    <div className="space-y-2">
+                      <div className="flex flex-wrap items-center gap-2.5">
+                        <span className="rounded-lg border border-[#D97706]/40 bg-[#D97706]/15 px-2.5 py-1 font-heading text-sm font-bold tabular-nums text-[#FBBF24]">
                           #{conf.numero}
                         </span>
-                        <span className="text-sm font-semibold text-[#F4F4F5]">
+                        <span className="text-sm font-semibold text-[#F3F4F6]">
                           {conf.nomeAtleta}
                         </span>
                         {conf.resolvidoDuasCamisas ? (
-                          <span className="border border-[#10B981]/50 bg-[#10B981]/15 px-2 py-0.5 text-[10px] font-bold tracking-wider text-[#34D399] uppercase">
-                            Resolvido: 2 Camisas
+                          <span className="rounded-full border border-[#10B981]/35 bg-[#10B981]/10 px-2.5 py-0.5 text-[11px] font-medium text-[#34D399]">
+                            Resolvido: 2 camisas
                           </span>
                         ) : (
-                          <span className="border border-[#D97706]/70 bg-[#D97706]/15 px-2 py-0.5 text-[10px] font-bold tracking-wider text-[#FBBF24] uppercase">
-                            Pendente de Resolução
+                          <span className="rounded-full border border-[#D97706]/40 bg-[#D97706]/15 px-2.5 py-0.5 text-[11px] font-medium text-[#FBBF24]">
+                            Pendente de resolução
                           </span>
                         )}
                       </div>
 
-                      <div className="space-y-1 text-xs text-[#D4D4D8]">
+                      <div className="space-y-1 text-xs text-[#D1D5DB]">
                         <p>
-                          <span className="font-semibold text-[#34D399]">Livre em:</span>{" "}
+                          <span className="font-medium text-[#34D399]">Livre em:</span>{" "}
                           {conf.modalidadesLivres.map(getModalidadeNome).join(", ")}
                         </p>
                         <p>
-                          <span className="font-semibold text-[#FBBF24]">Ocupado em:</span>{" "}
+                          <span className="font-medium text-[#FBBF24]">Ocupado em:</span>{" "}
                           {conf.modalidadesOcupadas
                             .map(
                               (m) =>
@@ -172,18 +172,17 @@ export function ConflictsPanel({
                                   .map((d) => `${d.nomeCompleto} (${d.nomeCamisa})`)
                                   .join(", ")}`,
                             )
-                            .join(" | ")}
+                            .join(" • ")}
                         </p>
                       </div>
                     </div>
 
-                    {/* Acoes em 1 clique */}
                     <div className="flex flex-wrap items-center gap-2">
                       {!conf.resolvidoDuasCamisas && (
                         <button
                           type="button"
                           onClick={() => resolverComoDuasCamisas(conf.registrosAtleta)}
-                          className="border border-[#D97706] bg-[#D97706] px-3 py-1.5 text-xs font-bold text-[#09090B] transition-colors hover:bg-[#F59E0B]"
+                          className="rounded-lg bg-[#D97706] px-3.5 py-2 font-heading text-xs font-semibold text-[#0B0D13] transition-colors hover:bg-[#F59E0B]"
                         >
                           Comprar 2 camisas
                         </button>
@@ -192,7 +191,7 @@ export function ConflictsPanel({
                         <button
                           type="button"
                           onClick={() => iniciarEdicao(principalReg)}
-                          className="border border-[#32323B] bg-[#09090B] px-3 py-1.5 text-xs font-medium text-[#E4E4E7] hover:border-[#A91D48] hover:text-white"
+                          className="rounded-lg border border-white/[0.1] bg-[#0D1017] px-3.5 py-2 font-heading text-xs font-semibold text-[#E5E7EB] transition-colors hover:border-[#A91D48] hover:text-white"
                         >
                           Editar número
                         </button>
@@ -200,17 +199,16 @@ export function ConflictsPanel({
                     </div>
                   </div>
 
-                  {/* Editor inline para o(s) registro(s) do atleta */}
                   {isEditingThis && (
-                    <div className="mt-3 space-y-2 border-t border-[#232329] pt-3">
+                    <div className="mt-4 space-y-2 border-t border-white/[0.07] pt-3.5">
                       {conf.registrosAtleta.map((reg) => (
                         <div
                           key={reg.id}
-                          className="flex flex-wrap items-center justify-between gap-2 bg-[#09090B] px-3 py-2 text-xs"
+                          className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-white/[0.07] bg-[#0D1017] px-3.5 py-2.5 text-xs"
                         >
-                          <span className="text-[#A1A1AA]">
-                            Registro <strong className="text-[#F4F4F5]">{reg.id}</strong> (
-                            {reg.modalidades.map(getModalidadeSigla).join(", ")}) • Atual: #
+                          <span className="text-[#9CA3AF]">
+                            Registro <strong className="text-[#F3F4F6]">{reg.id}</strong> (
+                            {reg.modalidades.map(getModalidadeNome).join(", ")}) • Atual: #
                             {reg.numero}
                           </span>
                           {editandoId === reg.id ? (
@@ -223,20 +221,20 @@ export function ConflictsPanel({
                                   setNovoNumero(e.target.value.replace(/\D/g, ""))
                                 }
                                 placeholder="00"
-                                className="w-16 border border-[#A91D48] bg-[#121215] px-2 py-1 text-center font-display text-base font-bold tabular-nums text-white focus:outline-none"
+                                className="w-16 rounded-lg border border-[#A91D48] bg-[#12151E] px-2 py-1 text-center font-heading text-sm font-bold tabular-nums text-white focus:outline-none"
                               />
                               <button
                                 type="button"
                                 disabled={ocupadoId === reg.id}
                                 onClick={() => salvarNumero(reg, conf.registrosAtleta)}
-                                className="bg-[#A91D48] px-3 py-1 text-xs font-bold text-white hover:bg-[#C22354]"
+                                className="rounded-lg bg-[#A91D48] px-3 py-1.5 font-heading text-xs font-semibold text-white hover:bg-[#BE2252]"
                               >
                                 Salvar
                               </button>
                               <button
                                 type="button"
                                 onClick={() => setEditandoId(null)}
-                                className="border border-[#232329] px-2.5 py-1 text-xs text-[#A1A1AA] hover:text-white"
+                                className="rounded-lg border border-white/[0.09] px-2.5 py-1.5 text-xs text-[#9CA3AF] hover:text-white"
                               >
                                 Cancelar
                               </button>
@@ -245,7 +243,7 @@ export function ConflictsPanel({
                             <button
                               type="button"
                               onClick={() => iniciarEdicao(reg)}
-                              className="border border-[#232329] px-2.5 py-1 text-xs text-[#D4D4D8] hover:border-[#A91D48]"
+                              className="rounded-lg border border-white/[0.09] px-2.5 py-1 text-xs text-[#D1D5DB] hover:border-[#A91D48]"
                             >
                               Alterar este registro
                             </button>
@@ -265,72 +263,64 @@ export function ConflictsPanel({
       </section>
 
       {/* 2. Conflitos na Mesma Modalidade */}
-      <section className="border border-[#232329] bg-[#121215]">
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#232329] px-4 py-3">
+      <section className="overflow-hidden rounded-xl border border-white/[0.07] bg-[#12151E]">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/[0.07] px-5 py-4">
           <div>
-            <p className="text-[10px] font-semibold tracking-[0.14em] text-[#A91D48] uppercase">
-              COLISÃO DIRETA NA MESMA ABA
+            <h2 className="font-heading text-base font-bold text-[#F3F4F6]">
+              Conflitos na mesma modalidade ({resumo.mesmaModalidade.length})
+            </h2>
+            <p className="mt-0.5 text-xs text-[#9CA3AF]">
+              Dois ou mais atletas usando o mesmo número dentro da mesma equipe.
             </p>
-            <h3 className="font-display text-lg font-bold tracking-[0.04em] text-[#F4F4F5] uppercase">
-              Conflitos na Mesma Modalidade ({resumo.mesmaModalidade.length})
-            </h3>
           </div>
-          <span className="text-xs text-[#A1A1AA]">
-            2 ou mais atletas disputando o mesmo número na mesma modalidade.
-          </span>
         </div>
 
         {resumo.mesmaModalidade.length === 0 ? (
-          <p className="px-4 py-4 text-xs text-[#71717A]">
+          <p className="px-5 py-5 text-xs text-[#6B7280]">
             Nenhuma colisão direta na mesma modalidade.
           </p>
         ) : (
-          <div className="divide-y divide-[#232329]">
+          <div className="divide-y divide-white/[0.06]">
             {resumo.mesmaModalidade.map((conf) => (
-              <div key={conf.id} className="p-4">
+              <div key={conf.id} className="p-5">
                 <div className="mb-3 flex flex-wrap items-center gap-2.5">
-                  <span className="border border-[#A91D48] bg-[#A91D48]/20 px-2 py-0.5 font-display text-base font-extrabold tabular-nums text-[#F472B6]">
+                  <span className="rounded-lg border border-[#A91D48]/50 bg-[#A91D48]/15 px-2.5 py-1 font-heading text-sm font-bold tabular-nums text-[#F472B6]">
                     #{conf.numero}
                   </span>
-                  <span className="font-display text-base font-bold tracking-[0.04em] text-[#F4F4F5] uppercase">
+                  <span className="font-heading text-sm font-bold text-[#F3F4F6]">
                     {getModalidadeNome(conf.modalidadeId)}
                   </span>
-                  <span className="tabular-nums text-xs text-[#8E8E98]">
+                  <span className="tabular-nums text-xs text-[#9CA3AF]">
                     ({conf.registros.length} atletas disputando)
                   </span>
                 </div>
 
-                <div className="divide-y divide-[#232329] border border-[#232329] bg-[#09090B]">
+                <div className="divide-y divide-white/[0.06] overflow-hidden rounded-lg border border-white/[0.07] bg-[#0D1017]">
                   {conf.registros.map((reg) => (
                     <div
                       key={reg.id}
-                      className="flex flex-wrap items-center justify-between gap-3 px-3 py-2.5 text-xs"
+                      className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 text-xs"
                     >
-                      <div className="flex flex-wrap items-center gap-3">
-                        <span className="font-semibold text-[#F4F4F5]">
+                      <div className="flex flex-wrap items-center gap-2.5">
+                        <span className="font-medium text-[#F3F4F6]">
                           {reg.nomeCompleto}
                         </span>
-                        <span className="font-display text-sm font-bold tracking-wider text-[#A1A1AA]">
+                        <span className="font-heading text-xs font-bold text-[#9CA3AF]">
                           {reg.nomeCamisa}
                         </span>
-                        <span className="border border-[#232329] bg-[#121215] px-1.5 py-0.5 text-[10px] text-[#D4D4D8]">
+                        <span className="rounded-md border border-white/[0.08] bg-[#12151E] px-2 py-0.5 text-[11px] text-[#D1D5DB]">
                           {reg.situacao === "JA_POSSUI" ? "Já possui" : "Vai comprar"}
                         </span>
                         {reg.pagamento === "PAGO" && (
-                          <span className="border border-[#10B981]/50 bg-[#10B981]/10 px-1.5 py-0.5 text-[10px] font-semibold text-[#34D399]">
-                            PAGO
-                          </span>
-                        )}
-                        {reg.resolucaoConflito === "DUAS_CAMISAS" && (
-                          <span className="border border-[#D97706]/50 bg-[#D97706]/10 px-1.5 py-0.5 text-[10px] font-semibold text-[#FBBF24]">
-                            2 Camisas
+                          <span className="rounded-full bg-[#10B981]/15 px-2 py-0.5 text-[11px] font-medium text-[#34D399]">
+                            Pago
                           </span>
                         )}
                       </div>
 
                       <div>
                         {editandoId === reg.id ? (
-                          <div className="flex items-center gap-1.5">
+                          <div className="flex items-center gap-2">
                             <input
                               type="text"
                               maxLength={2}
@@ -338,20 +328,20 @@ export function ConflictsPanel({
                               onChange={(e) =>
                                 setNovoNumero(e.target.value.replace(/\D/g, ""))
                               }
-                              className="w-14 border border-[#A91D48] bg-[#121215] px-2 py-1 text-center font-display text-base font-bold tabular-nums text-white focus:outline-none"
+                              className="w-14 rounded-lg border border-[#A91D48] bg-[#12151E] px-2 py-1 text-center font-heading text-sm font-bold tabular-nums text-white focus:outline-none"
                             />
                             <button
                               type="button"
                               disabled={ocupadoId === reg.id}
                               onClick={() => salvarNumero(reg)}
-                              className="bg-[#A91D48] px-2.5 py-1 text-xs font-bold text-white hover:bg-[#C22354]"
+                              className="rounded-lg bg-[#A91D48] px-3 py-1 font-heading text-xs font-semibold text-white hover:bg-[#BE2252]"
                             >
                               Salvar
                             </button>
                             <button
                               type="button"
                               onClick={() => setEditandoId(null)}
-                              className="border border-[#232329] px-2 py-1 text-xs text-[#A1A1AA]"
+                              className="rounded-lg border border-white/[0.09] px-2.5 py-1 text-xs text-[#9CA3AF]"
                             >
                               Cancelar
                             </button>
@@ -360,7 +350,7 @@ export function ConflictsPanel({
                           <button
                             type="button"
                             onClick={() => iniciarEdicao(reg)}
-                            className="border border-[#32323B] bg-[#121215] px-2.5 py-1 text-xs font-medium text-[#E4E4E7] hover:border-[#A91D48] hover:text-white"
+                            className="rounded-lg border border-white/[0.09] bg-[#12151E] px-3 py-1.5 font-heading text-xs font-semibold text-[#E5E7EB] transition-colors hover:border-[#A91D48] hover:text-white"
                           >
                             Editar número
                           </button>

@@ -201,7 +201,7 @@ export function UniformesApp() {
   }
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#09090B] text-[#F4F4F5]">
+    <div className="flex min-h-screen flex-col bg-[#0B0D13] text-[#F3F4F6]">
       <Header
         isAuthenticated={isAuthenticated}
         activeView={activeView}
@@ -213,10 +213,10 @@ export function UniformesApp() {
 
       <div className="flex-1">
         {carregandoDados ? (
-          <div className="mx-auto max-w-[1380px] px-4 py-12 sm:px-6">
-            <div className="border border-[#232329] bg-[#121215] p-6">
-              <p className="font-display text-lg font-bold tracking-[0.06em] text-[#A1A1AA] uppercase">
-                Carregando inventário de uniformes AAAEFGA...
+          <div className="mx-auto max-w-[1360px] px-4 py-12 sm:px-6">
+            <div className="rounded-xl border border-white/[0.07] bg-[#12151E] p-6">
+              <p className="font-heading text-sm font-semibold text-[#9CA3AF]">
+                Carregando registros de uniformes...
               </p>
             </div>
           </div>
@@ -236,12 +236,10 @@ export function UniformesApp() {
         )}
       </div>
 
-      <footer className="mt-8 border-t border-[#232329] bg-[#0B0B0E]">
-        <div className="mx-auto flex max-w-[1380px] flex-wrap items-center justify-between gap-2 px-4 py-3 text-[11px] text-[#71717A] sm:px-6">
-          <span>ATLÉTICA PESADELO • AAAEFGA (UnB Campus Gama • Engenharias)</span>
-          <span className="tabular-nums">
-            Sistema Interno de Gestão de Numeração Oficial
-          </span>
+      <footer className="mt-10 border-t border-white/[0.07] bg-[#0B0D13]">
+        <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-2 px-4 py-4 text-xs text-[#6B7280] sm:px-6">
+          <span>Atlética Pesadelo • AAAEFGA (Universidade de Brasília - Campus Gama)</span>
+          <span>Sistema de Gestão de Uniformes</span>
         </div>
       </footer>
 

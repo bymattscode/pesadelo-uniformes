@@ -1,6 +1,6 @@
 "use client";
 
-import { getModalidadeNome, getModalidadeSigla } from "@/config/modalidades";
+import { getModalidadeNome } from "@/config/modalidades";
 import type {
   AvaliacaoNumeroGrade,
   SituacaoUniforme,
@@ -31,52 +31,38 @@ export function JerseyPreview({
   const displayName = (nomeCamisa.trim() || "SEU NOME").toUpperCase();
   const displayNumber = numero || "--";
 
-  // Escala tipografica proporcional ao comprimento do nome nas costas
   const nameFontSize =
-    displayName.length > 14 ? 17 : displayName.length > 10 ? 21 : 25;
+    displayName.length > 14 ? 14 : displayName.length > 10 ? 17 : 20;
 
   const isMultiConflict = avaliacaoNumero?.estado === "CONFLITO_MULTI";
   const isOccupied = avaliacaoNumero?.estado === "OCUPADO";
 
   return (
-    <aside className="border border-[#232329] bg-[#121215]">
-      {/* Barra superior tecnica */}
-      <div className="flex items-center justify-between border-b border-[#232329] px-4 py-2.5">
+    <aside className="overflow-hidden rounded-xl border border-white/[0.07] bg-[#12151E]">
+      {/* Topo da previa */}
+      <div className="flex items-center justify-between border-b border-white/[0.07] px-5 py-3.5">
         <div>
-          <p className="text-[10px] font-semibold tracking-[0.14em] text-[#8E8E98] uppercase">
-            SIMULADOR DE COSTAS
-          </p>
-          <p className="font-display text-base font-bold tracking-[0.04em] text-[#F4F4F5] uppercase">
-            UNIFORME OFICIAL PESADELO
-          </p>
+          <h2 className="font-heading text-sm font-bold text-[#F3F4F6]">
+            Prévia da camisa
+          </h2>
+          <p className="text-xs text-[#9CA3AF]">Costas do uniforme oficial</p>
         </div>
-        <div className="flex items-center gap-1.5">
-          <span className="border border-[#232329] bg-[#09090B] px-2 py-1 font-display text-sm font-bold tracking-wider text-[#F4F4F5]">
-            TAM {tamanho}
-          </span>
-        </div>
+        <span className="rounded-lg border border-white/[0.09] bg-[#0D1017] px-2.5 py-1 font-heading text-xs font-bold text-[#F3F4F6]">
+          Tamanho {tamanho}
+        </span>
       </div>
 
-      {/* Palco SVG com textura sutil de malha/pinstripe */}
-      <div className="kit-room-mesh relative flex flex-col items-center justify-center border-b border-[#232329] px-4 py-7">
-        {/* Marcadores tecnicos de enquadramento */}
-        <span className="pointer-events-none absolute top-3 left-3 text-[10px] font-medium tracking-[0.14em] text-[#52525B] uppercase">
-          COSTAS // VIEW 1:1
-        </span>
-        <span className="pointer-events-none absolute top-3 right-3 tabular-nums text-[10px] font-medium tracking-[0.12em] text-[#52525B] uppercase">
-          {modalidades.length} MOD
-        </span>
-
+      {/* Palco SVG com textura sutil */}
+      <div className="jersey-stage-pattern relative flex flex-col items-center justify-center border-b border-white/[0.07] px-5 py-7">
         <svg
           viewBox="0 0 360 390"
-          className="h-auto w-full max-w-[300px] drop-shadow-[0_14px_24px_rgba(0,0,0,0.65)]"
+          className="h-auto w-full max-w-[290px] drop-shadow-[0_16px_28px_rgba(0,0,0,0.55)]"
           role="img"
           aria-label={`Prévia das costas da camisa Pesadelo: nome ${displayName}, número ${displayNumber}, tamanho ${tamanho}`}
         >
           <defs>
-            {/* Malha tecnica interna do tecido */}
             <pattern
-              id="jersey-pinstripe"
+              id="jersey-mesh-dots"
               width="12"
               height="12"
               patternUnits="userSpaceOnUse"
@@ -87,62 +73,61 @@ export function JerseyPreview({
                 x2="0"
                 y2="12"
                 stroke="#FFFFFF"
-                strokeOpacity="0.035"
+                strokeOpacity="0.03"
                 strokeWidth="1"
               />
-              <circle cx="6" cy="6" r="0.6" fill="#FFFFFF" fillOpacity="0.04" />
+              <circle cx="6" cy="6" r="0.6" fill="#FFFFFF" fillOpacity="0.035" />
             </pattern>
             <clipPath id="jersey-body-clip">
               <path d="M126 32 C142 48 218 48 234 32 L274 44 L334 102 L302 152 L268 128 L268 358 L92 358 L92 128 L58 152 L26 102 L86 44 Z" />
             </clipPath>
           </defs>
 
-          {/* Silhueta principal das costas da camisa */}
+          {/* Silhueta da camisa */}
           <path
             d="M126 32 C142 48 218 48 234 32 L274 44 L334 102 L302 152 L268 128 L268 358 L92 358 L92 128 L58 152 L26 102 L86 44 Z"
-            fill="#101014"
-            stroke="#2B2B34"
+            fill="#11141C"
+            stroke="#2A2F3D"
             strokeWidth="2"
           />
 
-          {/* Aplicacao da textura de malha dentro da camisa */}
           <g clipPath="url(#jersey-body-clip)">
-            <rect x="20" y="20" width="320" height="350" fill="url(#jersey-pinstripe)" />
+            <rect x="20" y="20" width="320" height="350" fill="url(#jersey-mesh-dots)" />
 
-            {/* Recortes laterais tecnicos carmim */}
-            <path d="M92 128 L104 142 L104 358 L92 358 Z" fill="#A91D48" fillOpacity="0.85" />
-            <path d="M268 128 L256 142 L256 358 L268 358 Z" fill="#A91D48" fillOpacity="0.85" />
+            {/* Recortes laterais carmim */}
+            <path d="M92 128 L104 142 L104 358 L92 358 Z" fill="#A91D48" fillOpacity="0.88" />
+            <path d="M268 128 L256 142 L256 358 L268 358 Z" fill="#A91D48" fillOpacity="0.88" />
 
-            {/* Linhas de costura dos ombros (raglan/atletica) */}
+            {/* Costuras nos ombros */}
             <path
               d="M92 128 L128 36"
-              stroke="#27272F"
+              stroke="#272C3A"
               strokeWidth="1.5"
               strokeDasharray="4 3"
             />
             <path
               d="M268 128 L232 36"
-              stroke="#27272F"
+              stroke="#272C3A"
               strokeWidth="1.5"
               strokeDasharray="4 3"
             />
 
-            {/* Punhos das mangas com friso carmim */}
+            {/* Punhos com detalhe carmim */}
             <path d="M29 98 L61 149 L53 155 L21 104 Z" fill="#A91D48" />
             <path d="M331 98 L299 149 L307 155 L339 104 Z" fill="#A91D48" />
 
-            {/* Barra inferior com acabamento carmim discreto */}
+            {/* Barra inferior */}
             <rect x="92" y="348" width="176" height="4" fill="#A91D48" />
           </g>
 
-          {/* Gola traseira com vivo carmim */}
+          {/* Gola traseira */}
           <path
             d="M126 32 C144 52 216 52 234 32 L226 26 C210 41 150 41 134 26 Z"
             fill="#A91D48"
           />
           <path
             d="M134 26 C150 41 210 41 226 26"
-            stroke="#1C1C22"
+            stroke="#1C202B"
             strokeWidth="2"
             fill="none"
           />
@@ -157,129 +142,121 @@ export function JerseyPreview({
             preserveAspectRatio="xMidYMid meet"
           />
 
-          {/* Nome nas costas */}
+          {/* Nome nas costas em Plus Jakarta Sans */}
           <text
             x="180"
             y="124"
             textAnchor="middle"
-            fill={nomeCamisa.trim() ? "#F4F4F5" : "#52525B"}
+            fill={nomeCamisa.trim() ? "#F3F4F6" : "#4B5563"}
             fontSize={nameFontSize}
-            fontWeight="700"
-            letterSpacing="2.4"
-            style={{ fontFamily: "var(--font-barlow-condensed), sans-serif" }}
+            fontWeight="800"
+            letterSpacing="1.6"
+            style={{ fontFamily: "var(--font-jakarta), sans-serif" }}
           >
             {displayName.slice(0, 18)}
           </text>
 
-          {/* Sombra/contorno atletico do numero em carmim */}
+          {/* Contorno deslocado carmim do numero */}
           <text
             x="183"
-            y="273"
+            y="258"
             textAnchor="middle"
             fill="#A91D48"
-            fillOpacity={numero ? "0.9" : "0.25"}
-            fontSize="156"
+            fillOpacity={numero ? "0.9" : "0.22"}
+            fontSize="126"
             fontWeight="800"
-            letterSpacing="-2"
-            style={{ fontFamily: "var(--font-barlow-condensed), sans-serif" }}
+            letterSpacing="-4"
+            style={{ fontFamily: "var(--font-jakarta), sans-serif" }}
           >
             {displayNumber}
           </text>
 
-          {/* Numero principal em Barlow Condensed */}
+          {/* Numero principal em Plus Jakarta Sans */}
           <text
             x="180"
-            y="270"
+            y="255"
             textAnchor="middle"
-            fill={numero ? "#F4F4F5" : "#2E2E36"}
-            stroke="#09090B"
-            strokeWidth="1.5"
-            fontSize="156"
+            fill={numero ? "#F3F4F6" : "#2D3342"}
+            stroke="#0B0D13"
+            strokeWidth="2"
+            fontSize="126"
             fontWeight="800"
-            letterSpacing="-2"
-            style={{ fontFamily: "var(--font-barlow-condensed), sans-serif" }}
+            letterSpacing="-4"
+            style={{ fontFamily: "var(--font-jakarta), sans-serif" }}
           >
             {displayNumber}
           </text>
 
-          {/* Selo tecnico na barra traseira */}
+          {/* Assinatura discreta na barra */}
           <text
             x="180"
             y="334"
             textAnchor="middle"
-            fill="#71717A"
-            fontSize="9.5"
+            fill="#6B7280"
+            fontSize="9"
             fontWeight="600"
-            letterSpacing="3"
+            letterSpacing="2"
             style={{ fontFamily: "var(--font-inter), sans-serif" }}
           >
-            AAAEFGA • UNB GAMA
+            AAAEFGA • UnB Gama
           </text>
         </svg>
 
-        {/* Pill de status da numeracao */}
-        <div className="mt-3 flex flex-wrap items-center justify-center gap-2">
+        {/* Status do numero */}
+        <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
           {!numero ? (
-            <span className="border border-[#232329] bg-[#121215] px-2.5 py-1 text-[11px] text-[#A1A1AA]">
-              Selecione um número no Quadro Tático
+            <span className="rounded-full border border-white/[0.08] bg-[#12151E] px-3 py-1 text-xs text-[#9CA3AF]">
+              Escolha um número na grade ao lado
             </span>
           ) : isMultiConflict ? (
-            <span className="border border-[#D97706]/70 bg-[#D97706]/15 px-2.5 py-1 text-[11px] font-semibold text-[#FBBF24]">
+            <span className="rounded-full border border-[#D97706]/50 bg-[#D97706]/15 px-3 py-1 text-xs font-medium text-[#FBBF24]">
               {confirmarDuasCamisas
-                ? "Multi-Modalidade: 2 camisas confirmadas"
-                : "Alerta: Conflito Multi-Modalidade"}
+                ? "Multi-modalidade: 2 camisas confirmadas"
+                : "Conflito multi-modalidade detectado"}
             </span>
           ) : isOccupied ? (
-            <span className="border border-[#A91D48]/80 bg-[#A91D48]/15 px-2.5 py-1 text-[11px] font-semibold text-[#F472B6]">
-              Número já ocupado (sujeito a revisão)
+            <span className="rounded-full border border-[#A91D48]/50 bg-[#A91D48]/15 px-3 py-1 text-xs font-medium text-[#F472B6]">
+              Número já ocupado (análise da Diretoria)
             </span>
           ) : (
-            <span className="border border-[#10B981]/50 bg-[#10B981]/10 px-2.5 py-1 text-[11px] font-semibold text-[#34D399]">
-              Número #{numero} disponível nas selecionadas
+            <span className="rounded-full border border-[#10B981]/40 bg-[#10B981]/10 px-3 py-1 text-xs font-medium text-[#34D399]">
+              Número #{numero} disponível
             </span>
           )}
         </div>
       </div>
 
-      {/* Ficha tecnica do pedido */}
-      <div className="divide-y divide-[#232329] text-xs">
-        <div className="grid grid-cols-2 divide-x divide-[#232329]">
-          <div className="px-4 py-2.5">
-            <span className="block text-[10px] tracking-[0.1em] text-[#71717A] uppercase">
-              Atleta
-            </span>
-            <span className="mt-0.5 block truncate font-medium text-[#F4F4F5]">
+      {/* Resumo limpo do pedido */}
+      <div className="space-y-4 p-5 text-xs">
+        <div className="grid grid-cols-2 gap-3">
+          <div className="rounded-lg border border-white/[0.07] bg-[#0D1017] px-3 py-2.5">
+            <span className="block text-[11px] text-[#9CA3AF]">Atleta</span>
+            <span className="mt-0.5 block truncate font-medium text-[#F3F4F6]">
               {nomeCompleto.trim() || "A preencher"}
             </span>
           </div>
-          <div className="px-4 py-2.5">
-            <span className="block text-[10px] tracking-[0.1em] text-[#71717A] uppercase">
-              Situação / Pagamento
-            </span>
-            <span className="mt-0.5 block font-medium text-[#F4F4F5]">
-              {situacao === "JA_POSSUI" ? "Já possui (N/A)" : "Compra (Pendente)"}
+          <div className="rounded-lg border border-white/[0.07] bg-[#0D1017] px-3 py-2.5">
+            <span className="block text-[11px] text-[#9CA3AF]">Situação</span>
+            <span className="mt-0.5 block font-medium text-[#F3F4F6]">
+              {situacao === "JA_POSSUI" ? "Já possui camisa" : "Vai comprar"}
             </span>
           </div>
         </div>
 
-        <div className="px-4 py-3">
-          <span className="block text-[10px] tracking-[0.1em] text-[#71717A] uppercase">
-            Modalidades Selecionadas ({modalidades.length})
+        <div>
+          <span className="block text-[11px] font-medium text-[#9CA3AF]">
+            Modalidades selecionadas ({modalidades.length})
           </span>
           {modalidades.length === 0 ? (
-            <p className="mt-1.5 text-[#71717A]">Nenhuma modalidade selecionada.</p>
+            <p className="mt-1.5 text-[#6B7280]">Nenhuma modalidade selecionada.</p>
           ) : (
             <div className="mt-2 flex flex-wrap gap-1.5">
               {modalidades.map((modId) => (
                 <span
                   key={modId}
-                  title={getModalidadeNome(modId)}
-                  className="inline-flex items-center gap-1.5 border border-[#232329] bg-[#09090B] px-2 py-1 text-[11px] font-medium text-[#E4E4E7]"
+                  className="rounded-lg border border-white/[0.08] bg-[#0D1017] px-2.5 py-1 text-xs font-medium text-[#E5E7EB]"
                 >
-                  <span className="font-display text-xs font-bold tracking-wider text-[#A91D48]">
-                    {getModalidadeSigla(modId)}
-                  </span>
-                  <span>{getModalidadeNome(modId)}</span>
+                  {getModalidadeNome(modId)}
                 </span>
               ))}
             </div>

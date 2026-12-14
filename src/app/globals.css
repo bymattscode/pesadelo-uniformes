@@ -2,93 +2,68 @@
 
 :root {
   --font-inter: "Inter";
-  --font-barlow-condensed: "Barlow Condensed";
-  --bg-obsidian: #09090b;
-  --bg-surface: #121215;
-  --bg-surface-elevated: #18181d;
-  --border-subtle: #232329;
-  --border-strong: #32323b;
+  --font-jakarta: "Plus Jakarta Sans";
+  --bg-canvas: #0b0d13;
+  --bg-surface: #12151e;
+  --bg-input: #0d1017;
   --accent-pesadelo: #a91d48;
-  --accent-pesadelo-hover: #c22354;
+  --accent-pesadelo-hover: #be2252;
   --alert-amber: #d97706;
   --status-emerald: #10b981;
-  --text-primary: #f4f4f5;
-  --text-secondary: #a1a1aa;
-  --text-muted: #71717a;
+  --text-primary: #f3f4f6;
+  --text-secondary: #9ca3af;
+  --text-muted: #6b7280;
 }
 
 @theme inline {
-  --color-background: var(--bg-obsidian);
+  --color-background: var(--bg-canvas);
   --color-foreground: var(--text-primary);
   --color-surface: var(--bg-surface);
-  --color-border-subtle: var(--border-subtle);
   --color-pesadelo: var(--accent-pesadelo);
   --color-pesadelo-hover: var(--accent-pesadelo-hover);
   --color-conflict: var(--alert-amber);
   --color-paid: var(--status-emerald);
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-barlow-condensed), ui-sans-serif, system-ui, sans-serif;
-}
-
-* {
-  border-color: var(--border-subtle);
+  --font-heading: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
 }
 
 body {
-  background-color: var(--bg-obsidian);
+  background-color: var(--bg-canvas);
   color: var(--text-primary);
   font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   font-feature-settings: "cv02", "cv03", "cv04", "cv11";
 }
 
-.font-display {
-  font-family: var(--font-barlow-condensed), ui-sans-serif, system-ui, sans-serif;
+.font-heading {
+  font-family: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
 }
 
 .tabular-nums {
   font-variant-numeric: tabular-nums;
 }
 
-/* Textura tecnica de malha/pinstripe do vestiario para o fundo do mockup da camisa */
-.kit-room-mesh {
-  background-color: #0d0d10;
-  background-image:
-    repeating-linear-gradient(
-      90deg,
-      rgba(255, 255, 255, 0.025) 0px,
-      rgba(255, 255, 255, 0.025) 1px,
-      transparent 1px,
-      transparent 14px
-    ),
-    radial-gradient(rgba(169, 29, 72, 0.09) 1px, transparent 1px);
-  background-size: 14px 100%, 8px 8px;
+/* Textura sutil de malha esportiva para o fundo do mockup da camisa */
+.jersey-stage-pattern {
+  background-color: #0d1017;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 14px 14px;
 }
 
-/* Hachura sutil para celulas ocupadas na grade tatica */
-.slot-occupied-pattern {
-  background-image: repeating-linear-gradient(
-    -45deg,
-    rgba(255, 255, 255, 0.03),
-    rgba(255, 255, 255, 0.03) 3px,
-    transparent 3px,
-    transparent 7px
-  );
-}
-
-/* Scrollbar discreta de alta densidade */
+/* Scrollbar discreta */
 ::-webkit-scrollbar {
   width: 7px;
   height: 7px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #09090b;
+  background: #0b0d13;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #27272f;
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #3b3b46;
+  background: rgba(255, 255, 255, 0.22);
 }
