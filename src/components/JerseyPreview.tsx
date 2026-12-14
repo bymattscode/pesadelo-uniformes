@@ -1,5 +1,7 @@
 "use client";
 
+import "@fontsource/teko/600.css";
+import "@fontsource/teko/700.css";
 import { getModalidadeNome } from "@/config/modalidades";
 import type {
   AvaliacaoNumeroGrade,
@@ -32,7 +34,7 @@ export function JerseyPreview({
   const displayNumber = numero || "--";
 
   const nameFontSize =
-    displayName.length > 14 ? 15 : displayName.length > 10 ? 18 : 21;
+    displayName.length > 14 ? 25 : displayName.length > 10 ? 30 : 34;
 
   const isMultiConflict = avaliacaoNumero?.estado === "CONFLITO_MULTI";
   const isOccupied = avaliacaoNumero?.estado === "OCUPADO";
@@ -97,17 +99,6 @@ export function JerseyPreview({
                 strokeWidth="0.75"
               />
             </pattern>
-
-            {/* Sombra discreta para estampa em carmim/rosa sobre tecido escuro */}
-            <filter id="pesadelo-print-shadow" x="-15%" y="-15%" width="130%" height="130%">
-              <feDropShadow
-                dx="0"
-                dy="2.5"
-                stdDeviation="2"
-                floodColor="#06070A"
-                floodOpacity="0.85"
-              />
-            </filter>
 
             <clipPath id="jersey-body-clip">
               <path d="M126 32 C142 48 218 48 234 32 L274 44 L334 102 L302 152 L268 128 L268 358 L92 358 L92 128 L58 152 L26 102 L86 44 Z" />
@@ -195,47 +186,33 @@ export function JerseyPreview({
             preserveAspectRatio="xMidYMid meet"
           />
 
-          {/* Nome estampado nas costas: rosa/carmim oficial com tipografia esportiva mais alta/pesada */}
-          <g transform="translate(180, 126) scale(0.86, 1.16)" filter="url(#pesadelo-print-shadow)">
-            <text
-              x="0"
-              y="0"
-              textAnchor="middle"
-              fill={nomeCamisa.trim() ? "#D81B60" : "#C22354"}
-              fillOpacity={nomeCamisa.trim() ? "1" : "0.35"}
-              stroke="#090B10"
-              strokeWidth="1.1"
-              paintOrder="stroke fill"
-              fontSize={nameFontSize}
-              fontWeight="800"
-              letterSpacing="1.8"
-              style={{
-                fontFamily:
-                  '"Arial Narrow", "Impact", var(--font-jakarta), sans-serif',
-              }}
-            >
-              {displayName.slice(0, 18)}
-            </text>
-          </g>
+          {/* Nome estampado nas costas: fonte esportiva Teko condensada, bold, proximo ao topo do numero */}
+          <text
+            x="180"
+            y="139"
+            textAnchor="middle"
+            fill={nomeCamisa.trim() ? "#D81B60" : "#C22354"}
+            fillOpacity={nomeCamisa.trim() ? "1" : "0.35"}
+            fontSize={nameFontSize}
+            fontWeight="700"
+            letterSpacing="2.6"
+            style={{ fontFamily: '"Teko", sans-serif' }}
+          >
+            {displayName.slice(0, 18)}
+          </text>
 
-          {/* Numero central grande: rosa/carmim oficial em tipografia esportiva alta e pesada */}
-          <g transform="translate(180, 266) scale(0.78, 1.24)" filter="url(#pesadelo-print-shadow)">
+          {/* Numero central: fonte esportiva Teko alta, estreita e reta, estampa limpa sem sombra preta */}
+          <g transform="translate(180, 276) scale(0.92, 1.06)">
             <text
               x="0"
               y="0"
               textAnchor="middle"
               fill={numero ? "#D81B60" : "#C22354"}
               fillOpacity={numero ? "1" : "0.22"}
-              stroke="#090B10"
-              strokeWidth="3.2"
-              paintOrder="stroke fill"
-              fontSize="126"
-              fontWeight="900"
-              letterSpacing="-2"
-              style={{
-                fontFamily:
-                  '"Impact", "Arial Narrow", var(--font-jakarta), sans-serif',
-              }}
+              fontSize="184"
+              fontWeight="700"
+              letterSpacing="1"
+              style={{ fontFamily: '"Teko", sans-serif' }}
             >
               {displayNumber}
             </text>
