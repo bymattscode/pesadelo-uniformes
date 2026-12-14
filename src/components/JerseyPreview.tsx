@@ -1,7 +1,6 @@
 "use client";
 
-import "@fontsource/teko/600.css";
-import "@fontsource/teko/700.css";
+import "@fontsource/bebas-neue/400.css";
 import { getModalidadeNome } from "@/config/modalidades";
 import type {
   AvaliacaoNumeroGrade,
@@ -34,7 +33,7 @@ export function JerseyPreview({
   const displayNumber = numero || "--";
 
   const nameFontSize =
-    displayName.length > 14 ? 25 : displayName.length > 10 ? 30 : 34;
+    displayName.length > 14 ? 23 : displayName.length > 10 ? 27 : 31;
 
   const isMultiConflict = avaliacaoNumero?.estado === "CONFLITO_MULTI";
   const isOccupied = avaliacaoNumero?.estado === "OCUPADO";
@@ -186,37 +185,35 @@ export function JerseyPreview({
             preserveAspectRatio="xMidYMid meet"
           />
 
-          {/* Nome estampado nas costas: fonte esportiva Teko condensada, bold, proximo ao topo do numero */}
+          {/* Nome estampado nas costas: Bebas Neue com leve espacamento logo acima do numero */}
           <text
             x="180"
-            y="139"
+            y="141"
             textAnchor="middle"
             fill={nomeCamisa.trim() ? "#D81B60" : "#C22354"}
             fillOpacity={nomeCamisa.trim() ? "1" : "0.35"}
             fontSize={nameFontSize}
-            fontWeight="700"
-            letterSpacing="2.6"
-            style={{ fontFamily: '"Teko", sans-serif' }}
+            fontWeight="400"
+            letterSpacing="2.4"
+            style={{ fontFamily: '"Bebas Neue", sans-serif' }}
           >
             {displayName.slice(0, 18)}
           </text>
 
-          {/* Numero central: fonte esportiva Teko alta, estreita e reta, estampa limpa sem sombra preta */}
-          <g transform="translate(180, 276) scale(0.92, 1.06)">
-            <text
-              x="0"
-              y="0"
-              textAnchor="middle"
-              fill={numero ? "#D81B60" : "#C22354"}
-              fillOpacity={numero ? "1" : "0.22"}
-              fontSize="184"
-              fontWeight="700"
-              letterSpacing="1"
-              style={{ fontFamily: '"Teko", sans-serif' }}
-            >
-              {displayNumber}
-            </text>
-          </g>
+          {/* Numero central: Bebas Neue com aspecto limpo de estampa direta no tecido */}
+          <text
+            x="180"
+            y="274"
+            textAnchor="middle"
+            fill={numero ? "#D81B60" : "#C22354"}
+            fillOpacity={numero ? "1" : "0.22"}
+            fontSize="164"
+            fontWeight="400"
+            letterSpacing="1"
+            style={{ fontFamily: '"Bebas Neue", sans-serif' }}
+          >
+            {displayNumber}
+          </text>
 
           {/* Detalhe discreto na barra inferior */}
           <text
