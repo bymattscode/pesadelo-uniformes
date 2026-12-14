@@ -32,7 +32,7 @@ export function JerseyPreview({
   const displayNumber = numero || "--";
 
   const nameFontSize =
-    displayName.length > 14 ? 14 : displayName.length > 10 ? 17 : 20;
+    displayName.length > 14 ? 15 : displayName.length > 10 ? 18 : 21;
 
   const isMultiConflict = avaliacaoNumero?.estado === "CONFLITO_MULTI";
   const isOccupied = avaliacaoNumero?.estado === "OCUPADO";
@@ -52,148 +52,202 @@ export function JerseyPreview({
         </span>
       </div>
 
-      {/* Palco SVG com textura sutil */}
+      {/* Palco SVG */}
       <div className="jersey-stage-pattern relative flex flex-col items-center justify-center border-b border-white/[0.07] px-5 py-7">
         <svg
           viewBox="0 0 360 390"
-          className="h-auto w-full max-w-[290px] drop-shadow-[0_16px_28px_rgba(0,0,0,0.55)]"
+          className="h-auto w-full max-w-[295px] drop-shadow-[0_18px_30px_rgba(0,0,0,0.6)]"
           role="img"
           aria-label={`Prévia das costas da camisa Pesadelo: nome ${displayName}, número ${displayNumber}, tamanho ${tamanho}`}
         >
           <defs>
+            {/* Base do tecido preto/grafite escuro */}
+            <linearGradient id="pesadelo-fabric" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stopColor="#181A20" />
+              <stop offset="50%" stopColor="#121318" />
+              <stop offset="100%" stopColor="#16181F" />
+            </linearGradient>
+
+            {/* Textura sutil tom sobre tom de listras diagonais geometricas */}
             <pattern
-              id="jersey-mesh-dots"
-              width="12"
-              height="12"
+              id="pesadelo-diagonal-weave"
+              width="28"
+              height="28"
               patternUnits="userSpaceOnUse"
+              patternTransform="rotate(32)"
             >
+              <rect x="0" y="0" width="28" height="28" fill="transparent" />
+              <rect x="0" y="0" width="9" height="28" fill="#232631" fillOpacity="0.22" />
               <line
-                x1="0"
+                x1="14"
                 y1="0"
-                x2="0"
-                y2="12"
-                stroke="#FFFFFF"
-                strokeOpacity="0.03"
+                x2="14"
+                y2="28"
+                stroke="#2A2E3B"
+                strokeOpacity="0.18"
                 strokeWidth="1"
               />
-              <circle cx="6" cy="6" r="0.6" fill="#FFFFFF" fillOpacity="0.035" />
+              <line
+                x1="0"
+                y1="14"
+                x2="28"
+                y2="14"
+                stroke="#232631"
+                strokeOpacity="0.12"
+                strokeWidth="0.75"
+              />
             </pattern>
+
+            {/* Sombra discreta para estampa em carmim/rosa sobre tecido escuro */}
+            <filter id="pesadelo-print-shadow" x="-15%" y="-15%" width="130%" height="130%">
+              <feDropShadow
+                dx="0"
+                dy="2.5"
+                stdDeviation="2"
+                floodColor="#06070A"
+                floodOpacity="0.85"
+              />
+            </filter>
+
             <clipPath id="jersey-body-clip">
               <path d="M126 32 C142 48 218 48 234 32 L274 44 L334 102 L302 152 L268 128 L268 358 L92 358 L92 128 L58 152 L26 102 L86 44 Z" />
             </clipPath>
           </defs>
 
-          {/* Silhueta da camisa */}
+          {/* Silhueta das costas da camisa */}
           <path
             d="M126 32 C142 48 218 48 234 32 L274 44 L334 102 L302 152 L268 128 L268 358 L92 358 L92 128 L58 152 L26 102 L86 44 Z"
-            fill="#11141C"
-            stroke="#2A2F3D"
-            strokeWidth="2"
+            fill="url(#pesadelo-fabric)"
+            stroke="#272A35"
+            strokeWidth="1.8"
           />
 
           <g clipPath="url(#jersey-body-clip)">
-            <rect x="20" y="20" width="320" height="350" fill="url(#jersey-mesh-dots)" />
-
-            {/* Recortes laterais carmim */}
-            <path d="M92 128 L104 142 L104 358 L92 358 Z" fill="#A91D48" fillOpacity="0.88" />
-            <path d="M268 128 L256 142 L256 358 L268 358 Z" fill="#A91D48" fillOpacity="0.88" />
-
-            {/* Costuras nos ombros */}
-            <path
-              d="M92 128 L128 36"
-              stroke="#272C3A"
-              strokeWidth="1.5"
-              strokeDasharray="4 3"
-            />
-            <path
-              d="M268 128 L232 36"
-              stroke="#272C3A"
-              strokeWidth="1.5"
-              strokeDasharray="4 3"
+            {/* Textura diagonal/geometrica tom sobre tom */}
+            <rect
+              x="20"
+              y="20"
+              width="320"
+              height="350"
+              fill="url(#pesadelo-diagonal-weave)"
             />
 
-            {/* Punhos com detalhe carmim */}
-            <path d="M29 98 L61 149 L53 155 L21 104 Z" fill="#A91D48" />
-            <path d="M331 98 L299 149 L307 155 L339 104 Z" fill="#A91D48" />
+            {/* Recorte discreto em cinza chumbo na regiao dos ombros e nuca */}
+            <path
+              d="M78 40 L126 30 C144 48 216 48 234 30 L282 40 L310 72 L268 94 C228 84 132 84 92 94 L50 72 Z"
+              fill="#22252F"
+              fillOpacity="0.72"
+            />
+            <path
+              d="M50 72 L92 94 C132 84 228 84 268 94 L310 72"
+              fill="none"
+              stroke="#313544"
+              strokeWidth="1.2"
+            />
 
-            {/* Barra inferior */}
-            <rect x="92" y="348" width="176" height="4" fill="#A91D48" />
+            {/* Costuras discretas das mangas */}
+            <path
+              d="M92 128 L126 42"
+              stroke="#2A2E3A"
+              strokeWidth="1.3"
+              strokeDasharray="3.5 3"
+            />
+            <path
+              d="M268 128 L234 42"
+              stroke="#2A2E3A"
+              strokeWidth="1.3"
+              strokeDasharray="3.5 3"
+            />
+
+            {/* Pequenos detalhes em rosa/carmim apenas na lateral/borda das mangas */}
+            <path d="M28 100 L60 150 L54 154 L22 104 Z" fill="#C22354" />
+            <path d="M34 95 L66 145 L63 147 L31 97 Z" fill="#D81B60" fillOpacity="0.45" />
+            <path d="M332 100 L300 150 L306 154 L338 104 Z" fill="#C22354" />
+            <path d="M326 95 L294 145 L297 147 L329 97 Z" fill="#D81B60" fillOpacity="0.45" />
+
+            {/* Costura discreta na barra inferior (sem faixa rosa) */}
+            <line
+              x1="92"
+              y1="350"
+              x2="268"
+              y2="350"
+              stroke="#242731"
+              strokeWidth="1.2"
+              strokeDasharray="3 3"
+            />
           </g>
 
-          {/* Gola traseira */}
+          {/* Gola traseira em cinza chumbo escuro */}
           <path
-            d="M126 32 C144 52 216 52 234 32 L226 26 C210 41 150 41 134 26 Z"
-            fill="#A91D48"
-          />
-          <path
-            d="M134 26 C150 41 210 41 226 26"
-            stroke="#1C202B"
-            strokeWidth="2"
-            fill="none"
+            d="M126 32 C144 50 216 50 234 32 L226 26 C210 40 150 40 134 26 Z"
+            fill="#1D2029"
+            stroke="#2E3240"
+            strokeWidth="1.2"
           />
 
-          {/* Logo oficial Pesadelo na nuca */}
+          {/* Escudo oficial Pesadelo centralizado na nuca */}
           <image
             href="/logo-pesadelo.png"
-            x="161"
-            y="50"
-            width="38"
-            height="38"
+            x="162"
+            y="49"
+            width="36"
+            height="36"
             preserveAspectRatio="xMidYMid meet"
           />
 
-          {/* Nome nas costas em Plus Jakarta Sans */}
+          {/* Nome estampado nas costas: rosa/carmim oficial com tipografia esportiva mais alta/pesada */}
+          <g transform="translate(180, 126) scale(0.86, 1.16)" filter="url(#pesadelo-print-shadow)">
+            <text
+              x="0"
+              y="0"
+              textAnchor="middle"
+              fill={nomeCamisa.trim() ? "#D81B60" : "#C22354"}
+              fillOpacity={nomeCamisa.trim() ? "1" : "0.35"}
+              stroke="#090B10"
+              strokeWidth="1.1"
+              paintOrder="stroke fill"
+              fontSize={nameFontSize}
+              fontWeight="800"
+              letterSpacing="1.8"
+              style={{
+                fontFamily:
+                  '"Arial Narrow", "Impact", var(--font-jakarta), sans-serif',
+              }}
+            >
+              {displayName.slice(0, 18)}
+            </text>
+          </g>
+
+          {/* Numero central grande: rosa/carmim oficial em tipografia esportiva alta e pesada */}
+          <g transform="translate(180, 266) scale(0.78, 1.24)" filter="url(#pesadelo-print-shadow)">
+            <text
+              x="0"
+              y="0"
+              textAnchor="middle"
+              fill={numero ? "#D81B60" : "#C22354"}
+              fillOpacity={numero ? "1" : "0.22"}
+              stroke="#090B10"
+              strokeWidth="3.2"
+              paintOrder="stroke fill"
+              fontSize="126"
+              fontWeight="900"
+              letterSpacing="-2"
+              style={{
+                fontFamily:
+                  '"Impact", "Arial Narrow", var(--font-jakarta), sans-serif',
+              }}
+            >
+              {displayNumber}
+            </text>
+          </g>
+
+          {/* Detalhe discreto na barra inferior */}
           <text
             x="180"
-            y="124"
-            textAnchor="middle"
-            fill={nomeCamisa.trim() ? "#F3F4F6" : "#4B5563"}
-            fontSize={nameFontSize}
-            fontWeight="800"
-            letterSpacing="1.6"
-            style={{ fontFamily: "var(--font-jakarta), sans-serif" }}
-          >
-            {displayName.slice(0, 18)}
-          </text>
-
-          {/* Contorno deslocado carmim do numero */}
-          <text
-            x="183"
-            y="258"
-            textAnchor="middle"
-            fill="#A91D48"
-            fillOpacity={numero ? "0.9" : "0.22"}
-            fontSize="126"
-            fontWeight="800"
-            letterSpacing="-4"
-            style={{ fontFamily: "var(--font-jakarta), sans-serif" }}
-          >
-            {displayNumber}
-          </text>
-
-          {/* Numero principal em Plus Jakarta Sans */}
-          <text
-            x="180"
-            y="255"
-            textAnchor="middle"
-            fill={numero ? "#F3F4F6" : "#2D3342"}
-            stroke="#0B0D13"
-            strokeWidth="2"
-            fontSize="126"
-            fontWeight="800"
-            letterSpacing="-4"
-            style={{ fontFamily: "var(--font-jakarta), sans-serif" }}
-          >
-            {displayNumber}
-          </text>
-
-          {/* Assinatura discreta na barra */}
-          <text
-            x="180"
-            y="334"
+            y="338"
             textAnchor="middle"
             fill="#6B7280"
-            fontSize="9"
+            fontSize="8.8"
             fontWeight="600"
             letterSpacing="2"
             style={{ fontFamily: "var(--font-inter), sans-serif" }}
