@@ -122,6 +122,24 @@ export function JerseyPreview({
               fill="url(#pesadelo-diagonal-weave)"
             />
 
+            {/* Costuras sutis tracejadas nos ombros/mangas (sem preenchimento) */}
+            <path
+              d="M92 128 L126 42"
+              fill="none"
+              stroke="#2A2E3A"
+              strokeOpacity="0.85"
+              strokeWidth="1.2"
+              strokeDasharray="3.5 3"
+            />
+            <path
+              d="M268 128 L234 42"
+              fill="none"
+              stroke="#2A2E3A"
+              strokeOpacity="0.85"
+              strokeWidth="1.2"
+              strokeDasharray="3.5 3"
+            />
+
             {/* Pequenos detalhes em rosa/carmim apenas na lateral/borda das mangas */}
             <path d="M28 100 L60 150 L54 154 L22 104 Z" fill="#C22354" />
             <path d="M34 95 L66 145 L63 147 L31 97 Z" fill="#D81B60" fillOpacity="0.45" />
