@@ -122,33 +122,6 @@ export function JerseyPreview({
               fill="url(#pesadelo-diagonal-weave)"
             />
 
-            {/* Recorte discreto em cinza chumbo na regiao dos ombros e nuca */}
-            <path
-              d="M78 40 L126 30 C144 48 216 48 234 30 L282 40 L310 72 L268 94 C228 84 132 84 92 94 L50 72 Z"
-              fill="#22252F"
-              fillOpacity="0.72"
-            />
-            <path
-              d="M50 72 L92 94 C132 84 228 84 268 94 L310 72"
-              fill="none"
-              stroke="#313544"
-              strokeWidth="1.2"
-            />
-
-            {/* Costuras discretas das mangas */}
-            <path
-              d="M92 128 L126 42"
-              stroke="#2A2E3A"
-              strokeWidth="1.3"
-              strokeDasharray="3.5 3"
-            />
-            <path
-              d="M268 128 L234 42"
-              stroke="#2A2E3A"
-              strokeWidth="1.3"
-              strokeDasharray="3.5 3"
-            />
-
             {/* Pequenos detalhes em rosa/carmim apenas na lateral/borda das mangas */}
             <path d="M28 100 L60 150 L54 154 L22 104 Z" fill="#C22354" />
             <path d="M34 95 L66 145 L63 147 L31 97 Z" fill="#D81B60" fillOpacity="0.45" />
