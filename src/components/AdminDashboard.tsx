@@ -14,6 +14,7 @@ import { exportarPlanilhaUniformes } from "@/lib/excel-export";
 import type {
   AtualizacaoRegistroInput,
   FiltroPagamentoAdmin,
+  NovoRegistroInput,
   RegistroUniforme,
 } from "@/types/uniforme";
 
@@ -27,6 +28,12 @@ interface AdminDashboardProps {
   onAtualizarVarios: (
     updates: { id: string; patch: AtualizacaoRegistroInput }[],
   ) => Promise<void>;
+  onDividirRegistro: (params: {
+    registroOriginalId: string;
+    patchOriginal: AtualizacaoRegistroInput;
+    novoRegistro: NovoRegistroInput;
+    patchesIrmaos?: { id: string; patch: AtualizacaoRegistroInput }[];
+  }) => Promise<void>;
   onRemoverRegistro: (id: string) => Promise<void>;
 }
 
@@ -37,6 +44,7 @@ export function AdminDashboard({
   usuarioDiretoria,
   onAtualizarRegistro,
   onAtualizarVarios,
+  onDividirRegistro,
   onRemoverRegistro,
 }: AdminDashboardProps) {
   const [visaoAtiva, setVisaoAtiva] = useState<AdminViewId>("visao-geral");
@@ -379,9 +387,11 @@ export function AdminDashboard({
           {/* Conteudo conforme visao */}
           {visaoAtiva === "conflitos" ? (
             <ConflictsPanel
+              registros={registros}
               resumo={resumoConflitos}
               onAtualizarRegistro={onAtualizarRegistro}
               onAtualizarVarios={onAtualizarVarios}
+              onDividirRegistro={onDividirRegistro}
             />
           ) : visaoAtiva === "confeccao" ? (
             <ProductionGrid registros={registros} />
@@ -664,9 +674,13 @@ export function AdminDashboard({
                                     Em conflito
                                   </button>
                                 ) : reg.resolucaoConflito === "DUAS_CAMISAS" ? (
-                                  <span className="inline-flex items-center justify-center whitespace-nowrap rounded-full border border-[#D97706]/35 bg-[#D97706]/12 px-2.5 py-0.5 text-xs font-medium text-[#FBBF24]">
+                                  <button
+                                    type="button"
+                                    onClick={() => setVisaoAtiva("conflitos")}
+                                    className="inline-flex items-center justify-center whitespace-nowrap rounded-full border border-[#D97706]/35 bg-[#D97706]/12 px-2.5 py-0.5 text-xs font-medium text-[#FBBF24] transition-colors hover:bg-[#D97706]/25"
+                                  >
                                     2 camisas
-                                  </span>
+                                  </button>
                                 ) : (
                                   <span className="inline-flex items-center justify-center whitespace-nowrap rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 text-xs font-medium text-emerald-400">
                                     Regular

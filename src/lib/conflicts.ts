@@ -251,13 +251,13 @@ export function detectarConflitos(registros: RegistroUniforme[]): ResumoConflito
     return naoResolvidos.length >= 2;
   });
 
-  const ativosMulti = multiModalidade.filter((c) => !c.resolvidoDuasCamisas);
   const resolvidosMulti = multiModalidade.filter((c) => c.resolvidoDuasCamisas);
 
   return {
     mesmaModalidade: ativosMesma,
     multiModalidade,
-    totalAtivos: ativosMesma.length + ativosMulti.length,
+    // Reflete o total real de conflitos visiveis na aba Conflitos (so zera quando o conflito sai da lista)
+    totalAtivos: ativosMesma.length + multiModalidade.length,
     totalResolvidos: resolvidosMulti.length,
   };
 }

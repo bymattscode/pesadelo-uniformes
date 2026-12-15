@@ -144,6 +144,55 @@ export function UniformesApp() {
     await handleAtualizarVarios([{ id, patch }]);
   }
 
+  async function handleDividirRegistro(params: {
+    registroOriginalId: string;
+    patchOriginal: AtualizacaoRegistroInput;
+    novoRegistro: NovoRegistroInput;
+    patchesIrmaos?: { id: string; patch: AtualizacaoRegistroInput }[];
+  }) {
+    const { registroOriginalId, patchOriginal, novoRegistro, patchesIrmaos = [] } =
+      params;
+
+    // 1. Cria o novo registro na modalidade conflitante (valida disponibilidade no servidor)
+    const registroCriado = await enviarCriacaoRegistro(novoRegistro);
+
+    // 2. Atualiza o registro original (e eventuais irmaos) removendo a modalidade conflitante
+    const updates = [
+      { id: registroOriginalId, patch: patchOriginal },
+      ...patchesIrmaos,
+    ];
+    try {
+      await Promise.all(
+        updates.map(({ id, patch }) => sincronizarAtualizacaoRemota(id, patch)),
+      );
+    } catch (err) {
+      if (err instanceof AuthExpiredError) {
+        tratarSessaoExpirada();
+        return;
+      }
+      throw err;
+    }
+
+    // 3. Atualiza estado e localStorage atomicamente sem recarregar a pagina
+    const patchPorId = new Map(updates.map((u) => [u.id, u.patch]));
+    setRegistros((prev) => {
+      const atualizados = prev.map((reg) => {
+        const patch = patchPorId.get(reg.id);
+        if (!patch) return reg;
+        return {
+          ...reg,
+          ...patch,
+          modalidades: patch.modalidades
+            ? [...patch.modalidades]
+            : [...reg.modalidades],
+        };
+      });
+      const novaLista = [registroCriado, ...atualizados];
+      salvarRegistrosLocais(novaLista);
+      return novaLista;
+    });
+  }
+
   async function handleRemover(id: string) {
     try {
       await sincronizarRemocaoRemota(id);
@@ -236,6 +285,7 @@ export function UniformesApp() {
             usuarioDiretoria={usuarioDiretoria}
             onAtualizarRegistro={handleAtualizar}
             onAtualizarVarios={handleAtualizarVarios}
+            onDividirRegistro={handleDividirRegistro}
             onRemoverRegistro={handleRemover}
           />
         ) : (

@@ -13,6 +13,7 @@ import {
 } from "@/types/uniforme";
 
 const VALID_SITUACOES: SituacaoUniforme[] = ["JA_POSSUI", "VAI_COMPRAR"];
+const VALID_PAGAMENTOS: StatusPagamento[] = ["NAO_SE_APLICA", "PENDENTE", "PAGO"];
 
 export async function GET() {
   const [repo, session] = await Promise.all([
@@ -89,9 +90,16 @@ export async function POST(request: NextRequest) {
   }
 
   const situacao = data.situacao as SituacaoUniforme;
-  // Rota publica NUNCA aceita pagamento="PAGO" vindo do cliente; apenas a Diretoria confirma via PATCH autenticado
+  const session = await getBoardSession();
+  // Rota publica nunca aceita pagamento="PAGO" do cliente; diretoria autenticada pode preservar o status ao dividir registros
   const pagamento: StatusPagamento =
-    situacao === "JA_POSSUI" ? "NAO_SE_APLICA" : "PENDENTE";
+    situacao === "JA_POSSUI"
+      ? "NAO_SE_APLICA"
+      : session.authenticated &&
+          VALID_PAGAMENTOS.includes(data.pagamento as StatusPagamento) &&
+          data.pagamento !== "NAO_SE_APLICA"
+        ? (data.pagamento as StatusPagamento)
+        : "PENDENTE";
 
   const repo = getRegistrosRepository();
   const existentes = await repo.list();
