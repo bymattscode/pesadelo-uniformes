@@ -52,17 +52,10 @@ export function Header({
         >
           <PesadeloCrest className="h-10 w-10 shrink-0 transition-transform duration-150 group-active:scale-95" />
           <div className="flex flex-col">
-            <div className="flex items-center gap-2">
-              <span className="font-heading text-base font-bold tracking-tight text-white sm:text-lg leading-tight">
-                Atlética Pesadelo
-              </span>
-              <span className="rounded-full border border-[#C22354]/40 bg-gradient-to-r from-[#A91D48]/25 to-[#581C87]/20 px-2 py-0.5 font-heading text-[11px] font-semibold text-[#F472B6] shadow-[inset_0_1px_0_rgba(255,255,255,0.12)]">
-                AAAEFGA
-              </span>
-            </div>
-            <span className="text-xs text-[#A1A1AA]">
-              Universidade de Brasília - Campus Gama • Engenharias
+            <span className="font-heading text-base font-bold tracking-tight text-white sm:text-lg leading-tight">
+              Atlética Pesadelo
             </span>
+            <span className="text-xs text-[#71717A]">UnB Gama</span>
           </div>
         </button>
 

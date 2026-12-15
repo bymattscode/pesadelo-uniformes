@@ -105,18 +105,13 @@ export function ConflictsPanel({
     <div className="space-y-5">
       {/* 1. Conflitos Multi-Modalidade */}
       <section className="obsidian-card overflow-hidden rounded-xl">
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/[0.06] px-5 py-4">
-          <div>
-            <h2 className="font-heading text-base font-bold text-white">
-              Conflitos multi-modalidade ({resumo.multiModalidade.length})
-            </h2>
-            <p className="mt-0.5 text-xs text-[#A1A1AA]">
-              Mesmo atleta em 2 ou mais equipes com número livre em uma e ocupado em outra.
-            </p>
-          </div>
-          <span className="rounded-full border border-[#D97706]/30 bg-[#D97706]/12 px-2.5 py-1 text-xs font-medium text-[#FBBF24]">
-            Cruzamento automático por nome
-          </span>
+        <div className="border-b border-white/[0.06] px-5 py-4">
+          <h2 className="font-heading text-base font-bold text-white">
+            Conflitos multi-modalidade ({resumo.multiModalidade.length})
+          </h2>
+          <p className="mt-0.5 text-xs text-[#A1A1AA]">
+            Mesmo atleta em 2 ou mais equipes com número livre em uma e ocupado em outra.
+          </p>
         </div>
 
         {resumo.multiModalidade.length === 0 ? (
@@ -207,8 +202,8 @@ export function ConflictsPanel({
                           className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-white/[0.07] bg-[#07070A] px-3.5 py-2.5 text-xs"
                         >
                           <span className="text-[#A1A1AA]">
-                            Registro <strong className="text-white">{reg.id}</strong> (
-                            {reg.modalidades.map(getModalidadeNome).join(", ")}) • Atual: #
+                            <strong className="text-white">{reg.nomeCamisa}</strong> •{" "}
+                            {reg.modalidades.map(getModalidadeNome).join(", ")} • Número atual: #
                             {reg.numero}
                           </span>
                           {editandoId === reg.id ? (
@@ -277,7 +272,7 @@ export function ConflictsPanel({
 
         {resumo.mesmaModalidade.length === 0 ? (
           <p className="px-5 py-5 text-xs text-[#71717A]">
-            Nenhuma colisão direta na mesma modalidade.
+            Nenhum conflito nesta categoria.
           </p>
         ) : (
           <div className="divide-y divide-white/[0.05]">

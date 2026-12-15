@@ -480,20 +480,36 @@ export function AdminDashboard({
               {/* Tabela principal Obsidian */}
               <div className="obsidian-card overflow-hidden rounded-xl">
                 <div className="overflow-x-auto">
-                  <table className="w-full border-collapse text-left text-xs">
+                  <table
+                    className={`w-full border-collapse text-left text-xs ${
+                      visaoAtiva === "visao-geral" ? "min-w-[980px]" : "min-w-[820px]"
+                    }`}
+                  >
                     <thead>
                       <tr className="border-b border-white/[0.06] bg-white/[0.02] text-xs font-medium text-[#A1A1AA]">
-                        <th className="px-4 py-3">Nº</th>
-                        <th className="px-4 py-3">Atleta</th>
-                        <th className="px-4 py-3">Nome na camisa</th>
+                        <th className="whitespace-nowrap px-4 py-3 text-left">Nº</th>
+                        <th className="whitespace-nowrap px-4 py-3 text-left">Atleta</th>
+                        <th className="whitespace-nowrap px-4 py-3 text-left">
+                          Nome na camisa
+                        </th>
                         {visaoAtiva === "visao-geral" && (
-                          <th className="px-4 py-3">Modalidades</th>
+                          <th className="whitespace-nowrap px-4 py-3 text-left">
+                            Modalidades
+                          </th>
                         )}
-                        <th className="px-3 py-3">Tam.</th>
-                        <th className="px-3 py-3">Situação</th>
-                        <th className="px-3 py-3">Pagamento</th>
-                        <th className="px-3 py-3">Status</th>
-                        <th className="px-4 py-3 text-right">Ações</th>
+                        <th className="whitespace-nowrap px-3 py-3 text-left">Tam.</th>
+                        <th className="whitespace-nowrap px-3 py-3 text-left">
+                          Situação
+                        </th>
+                        <th className="whitespace-nowrap px-3 py-3 text-left">
+                          Pagamento
+                        </th>
+                        <th className="whitespace-nowrap px-3 py-3 text-left">
+                          Status
+                        </th>
+                        <th className="whitespace-nowrap px-4 py-3 text-right">
+                          Ações
+                        </th>
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-white/[0.05] tabular-nums">
@@ -519,7 +535,7 @@ export function AdminDashboard({
                               }`}
                             >
                               {/* Numero com edicao inline */}
-                              <td className="px-4 py-3">
+                              <td className="px-4 py-3 text-left align-middle">
                                 {editandoEste ? (
                                   <div className="space-y-1">
                                     <div className="flex items-center gap-1">
@@ -538,7 +554,7 @@ export function AdminDashboard({
                                       <button
                                         type="button"
                                         onClick={() => salvarEdicaoNumero(reg)}
-                                        className="obsidian-btn-primary rounded-md px-2 py-1 text-[11px] font-semibold text-white"
+                                        className="obsidian-btn-primary whitespace-nowrap rounded-md px-2 py-1 text-[11px] font-semibold text-white"
                                       >
                                         Ok
                                       </button>
@@ -548,13 +564,13 @@ export function AdminDashboard({
                                           setEditNumeroId(null);
                                           setErroNumeroInline(null);
                                         }}
-                                        className="rounded-md border border-white/[0.09] px-1.5 py-1 text-[11px] text-[#A1A1AA]"
+                                        className="whitespace-nowrap rounded-md border border-white/[0.09] px-1.5 py-1 text-[11px] text-[#A1A1AA]"
                                       >
                                         x
                                       </button>
                                     </div>
                                     {erroNumeroInline && (
-                                      <span className="block text-[10px] text-[#FDA4AF]">
+                                      <span className="block whitespace-nowrap text-[10px] text-[#FDA4AF]">
                                         {erroNumeroInline}
                                       </span>
                                     )}
@@ -568,7 +584,7 @@ export function AdminDashboard({
                                       setEditNumeroValor(reg.numero);
                                       setErroNumeroInline(null);
                                     }}
-                                    className="inline-flex min-w-[38px] items-center justify-center rounded-lg border border-white/[0.08] bg-[#07070A] px-2 py-1 font-heading text-sm font-bold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.05)] transition-colors hover:border-[#C22354]/70"
+                                    className="inline-flex min-w-[38px] items-center justify-center whitespace-nowrap rounded-lg border border-white/[0.08] bg-[#07070A] px-2 py-1 font-heading text-sm font-bold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.05)] transition-colors hover:border-[#C22354]/70"
                                   >
                                     {reg.numero}
                                   </button>
@@ -576,30 +592,30 @@ export function AdminDashboard({
                               </td>
 
                               {/* Atleta */}
-                              <td className="px-4 py-3">
+                              <td className="px-4 py-3 text-left align-middle">
                                 <span className="block font-medium text-[#F4F4F6]">
                                   {reg.nomeCompleto}
                                 </span>
                                 {reg.telefone && (
-                                  <span className="block text-[11px] text-[#71717A]">
+                                  <span className="block whitespace-nowrap text-[11px] text-[#71717A]">
                                     {reg.telefone}
                                   </span>
                                 )}
                               </td>
 
                               {/* Nome na camisa */}
-                              <td className="px-4 py-3 font-heading text-xs font-bold tracking-wide text-[#E4E4E7]">
+                              <td className="whitespace-nowrap px-4 py-3 text-left align-middle font-heading text-xs font-bold tracking-wide text-[#E4E4E7]">
                                 {reg.nomeCamisa}
                               </td>
 
                               {/* Modalidades (na Visao Geral) */}
                               {visaoAtiva === "visao-geral" && (
-                                <td className="px-4 py-3">
+                                <td className="px-4 py-3 text-left align-middle">
                                   <div className="flex flex-wrap gap-1">
                                     {reg.modalidades.map((m) => (
                                       <span
                                         key={m}
-                                        className="rounded-md border border-white/[0.07] bg-white/[0.03] px-2 py-0.5 text-[11px] text-[#D4D4D8]"
+                                        className="whitespace-nowrap rounded-md border border-white/[0.07] bg-white/[0.03] px-2 py-0.5 text-[11px] text-[#D4D4D8]"
                                       >
                                         {getModalidadeNome(m)}
                                       </span>
@@ -609,91 +625,93 @@ export function AdminDashboard({
                               )}
 
                               {/* Tamanho */}
-                              <td className="px-3 py-3 font-heading text-xs font-bold text-white">
+                              <td className="whitespace-nowrap px-3 py-3 text-left align-middle font-heading text-xs font-bold text-white">
                                 {reg.tamanho}
                               </td>
 
                               {/* Situacao */}
-                              <td className="px-3 py-3 text-[#A1A1AA]">
+                              <td className="whitespace-nowrap px-3 py-3 text-left align-middle text-[#A1A1AA]">
                                 {reg.situacao === "JA_POSSUI"
                                   ? "Já possui"
                                   : "Vai comprar"}
                               </td>
 
                               {/* Pagamento */}
-                              <td className="px-3 py-3">
+                              <td className="whitespace-nowrap px-3 py-3 text-left align-middle">
                                 {reg.pagamento === "PAGO" ? (
-                                  <span className="inline-flex rounded-full border border-[#10B981]/30 bg-[#10B981]/12 px-2.5 py-0.5 text-[11px] font-medium text-[#34D399]">
+                                  <span className="inline-flex whitespace-nowrap rounded-full border border-[#10B981]/30 bg-[#10B981]/12 px-2.5 py-0.5 text-[11px] font-medium text-[#34D399]">
                                     Pago
                                   </span>
                                 ) : reg.pagamento === "PENDENTE" ? (
-                                  <span className="inline-flex rounded-full border border-[#D97706]/35 bg-[#D97706]/12 px-2.5 py-0.5 text-[11px] font-medium text-[#FBBF24]">
+                                  <span className="inline-flex whitespace-nowrap rounded-full border border-[#D97706]/35 bg-[#D97706]/12 px-2.5 py-0.5 text-[11px] font-medium text-[#FBBF24]">
                                     Pendente
                                   </span>
                                 ) : (
-                                  <span className="inline-flex rounded-full border border-white/[0.07] bg-white/[0.03] px-2.5 py-0.5 text-[11px] text-[#71717A]">
-                                    N/A
+                                  <span className="whitespace-nowrap text-xs text-[#71717A]">
+                                    Não se aplica
                                   </span>
                                 )}
                               </td>
 
                               {/* Status Conflito */}
-                              <td className="px-3 py-3">
+                              <td className="whitespace-nowrap px-3 py-3 text-left align-middle">
                                 {emConflito ? (
                                   <button
                                     type="button"
                                     onClick={() => setVisaoAtiva("conflitos")}
-                                    className="inline-flex rounded-full border border-[#C22354]/45 bg-[#A91D48]/15 px-2.5 py-0.5 text-[11px] font-medium text-[#F472B6] transition-colors hover:bg-[#A91D48]/25"
+                                    className="inline-flex whitespace-nowrap rounded-full border border-[#C22354]/45 bg-[#A91D48]/15 px-2.5 py-0.5 text-[11px] font-medium text-[#F472B6] transition-colors hover:bg-[#A91D48]/25"
                                   >
                                     Em conflito
                                   </button>
                                 ) : reg.resolucaoConflito === "DUAS_CAMISAS" ? (
-                                  <span className="inline-flex rounded-full border border-[#D97706]/35 bg-[#D97706]/12 px-2.5 py-0.5 text-[11px] font-medium text-[#FBBF24]">
+                                  <span className="inline-flex whitespace-nowrap rounded-full border border-[#D97706]/35 bg-[#D97706]/12 px-2.5 py-0.5 text-[11px] font-medium text-[#FBBF24]">
                                     2 camisas
                                   </span>
                                 ) : (
-                                  <span className="text-xs text-[#71717A]">Regular</span>
+                                  <span className="whitespace-nowrap text-xs text-[#71717A]">
+                                    Regular
+                                  </span>
                                 )}
                               </td>
 
                               {/* Acoes na linha */}
-                              <td className="px-4 py-3 text-right">
-                                <div className="inline-flex items-center justify-end gap-1.5">
+                              <td className="whitespace-nowrap px-4 py-3 text-right align-middle">
+                                <div className="flex items-center justify-end gap-2">
                                   {reg.pagamento === "PENDENTE" && (
                                     <button
                                       type="button"
                                       onClick={() => confirmarPagamento(reg)}
-                                      className="rounded-lg border border-[#10B981]/45 bg-[#10B981]/12 px-2.5 py-1 font-heading text-[11px] font-semibold text-[#34D399] transition-colors hover:bg-[#10B981] hover:text-[#050507]"
+                                      className="min-w-[116px] whitespace-nowrap rounded-lg border border-[#10B981]/45 bg-[#10B981]/12 px-2.5 py-1.5 text-center font-heading text-[11px] font-semibold text-[#34D399] transition-colors hover:bg-[#10B981] hover:text-[#050507]"
                                     >
-                                      Confirmar pago
+                                      Marcar pago
                                     </button>
                                   )}
                                   {reg.pagamento === "PAGO" && (
                                     <button
                                       type="button"
                                       onClick={() => estornarPagamento(reg)}
-                                      className="rounded-lg border border-white/[0.08] bg-[#07070A] px-2.5 py-1 text-[11px] text-[#A1A1AA] transition-colors hover:border-[#D97706]/60 hover:text-[#FBBF24]"
+                                      className="min-w-[116px] whitespace-nowrap rounded-lg border border-white/[0.08] bg-[#07070A] px-2.5 py-1.5 text-center text-[11px] text-[#A1A1AA] transition-colors hover:border-[#D97706]/60 hover:text-[#FBBF24]"
                                     >
                                       Marcar pendente
                                     </button>
                                   )}
 
                                   {confirmDeleteId === reg.id ? (
-                                    <div className="inline-flex items-center gap-1">
+                                    <div className="flex items-center gap-1.5">
                                       <button
                                         type="button"
                                         onClick={async () => {
                                           await onRemoverRegistro(reg.id);
                                           setConfirmDeleteId(null);
                                         }}
-                                        className="obsidian-btn-primary rounded-lg px-2.5 py-1 text-[11px] font-semibold text-white"
+                                        className="obsidian-btn-primary whitespace-nowrap rounded-lg px-2.5 py-1.5 text-[11px] font-semibold text-white"
                                       >
                                         Confirmar
                                       </button>
                                       <button
                                         type="button"
                                         onClick={() => setConfirmDeleteId(null)}
-                                        className="rounded-lg border border-white/[0.08] bg-[#07070A] px-2 py-1 text-[11px] text-[#A1A1AA]"
+                                        className="whitespace-nowrap rounded-lg border border-white/[0.08] bg-[#07070A] px-2.5 py-1.5 text-[11px] text-[#A1A1AA]"
                                       >
                                         Não
                                       </button>
@@ -702,7 +720,7 @@ export function AdminDashboard({
                                     <button
                                       type="button"
                                       onClick={() => setConfirmDeleteId(reg.id)}
-                                      className="rounded-lg border border-white/[0.07] bg-[#07070A] px-2.5 py-1 text-[11px] text-[#71717A] transition-colors hover:border-[#C22354]/60 hover:text-[#FDA4AF]"
+                                      className="whitespace-nowrap rounded-lg border border-white/[0.07] bg-[#07070A] px-2.5 py-1.5 text-[11px] text-[#71717A] transition-colors hover:border-[#C22354]/60 hover:text-[#FDA4AF]"
                                     >
                                       Excluir
                                     </button>

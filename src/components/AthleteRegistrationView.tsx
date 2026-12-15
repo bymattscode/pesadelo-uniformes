@@ -192,21 +192,23 @@ export function AthleteRegistrationView({
         <div className="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#10B981]/35 bg-[#10B981]/10 px-4 py-3.5 text-sm shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]">
           <div>
             <p className="font-heading text-sm font-bold text-[#34D399]">
-              Reserva registrada com sucesso ({ultimoRecibo.id})
+              Reserva confirmada
             </p>
             <p className="mt-0.5 text-xs text-[#D4D4D8]">
-              {ultimoRecibo.nomeCompleto} • Camisa{" "}
-              <strong className="font-heading text-white">#{ultimoRecibo.numero}</strong> (
-              {ultimoRecibo.nomeCamisa}) • Tamanho {ultimoRecibo.tamanho} •{" "}
-              {ultimoRecibo.modalidades.map(getModalidadeNome).join(", ")}.
-              {ultimoRecibo.pagamento === "PENDENTE" &&
-                " Pagamento marcado como pendente até confirmação da Diretoria."}
+              Camisa{" "}
+              <strong className="font-heading text-white">#{ultimoRecibo.numero}</strong> • Nome:{" "}
+              <strong className="font-medium text-white">{ultimoRecibo.nomeCamisa}</strong> • Tam.{" "}
+              {ultimoRecibo.tamanho} •{" "}
+              {ultimoRecibo.modalidades.map(getModalidadeNome).join(", ")}
+              {ultimoRecibo.pagamento === "PENDENTE"
+                ? " • Aguardando confirmação de pagamento pela diretoria."
+                : "."}
             </p>
           </div>
           <button
             type="button"
             onClick={() => setUltimoRecibo(null)}
-            className="rounded-lg border border-[#10B981]/40 px-3 py-1.5 text-xs font-medium text-[#34D399] transition-colors hover:bg-[#10B981]/20"
+            className="whitespace-nowrap rounded-lg border border-[#10B981]/40 px-3 py-1.5 text-xs font-medium text-[#34D399] transition-colors hover:bg-[#10B981]/20"
           >
             Fechar
           </button>
