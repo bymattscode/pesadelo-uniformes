@@ -159,27 +159,27 @@ export function AthleteRegistrationView({
 
   return (
     <main className="mx-auto max-w-[1360px] px-4 py-7 sm:px-6">
-      {/* Cabecalho de pagina limpo e natural */}
+      {/* Cabecalho de pagina com titulo gradiente sutil */}
       <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="font-heading text-2xl font-bold tracking-tight text-[#F3F4F6] sm:text-3xl">
+          <h1 className="obsidian-heading font-heading text-2xl font-bold tracking-tight sm:text-3xl">
             Registro de Uniforme
           </h1>
-          <p className="mt-1 text-sm text-[#9CA3AF]">
+          <p className="mt-1 text-sm text-[#A1A1AA]">
             Escolha suas modalidades e reserve seu número oficial. Conflitos entre equipes são avisados na hora.
           </p>
         </div>
 
-        <div className="flex items-center gap-4 rounded-xl border border-white/[0.07] bg-[#12151E] px-4 py-2.5 text-xs tabular-nums">
-          <span className="text-[#9CA3AF]">
-            <strong className="font-heading text-sm font-bold text-[#F3F4F6]">
+        <div className="obsidian-card flex items-center gap-4 rounded-xl px-4 py-2.5 text-xs tabular-nums">
+          <span className="text-[#A1A1AA]">
+            <strong className="font-heading text-sm font-bold text-white">
               {registros.length}
             </strong>{" "}
             atletas registrados
           </span>
           <span className="h-3.5 w-px bg-white/[0.08]" />
-          <span className="text-[#9CA3AF]">
-            <strong className="font-heading text-sm font-bold text-[#F3F4F6]">
+          <span className="text-[#A1A1AA]">
+            <strong className="font-heading text-sm font-bold text-white">
               {MODALIDADES.length}
             </strong>{" "}
             modalidades
@@ -189,12 +189,12 @@ export function AthleteRegistrationView({
 
       {/* Comprovante de registro recem-enviado */}
       {ultimoRecibo && (
-        <div className="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#10B981]/40 bg-[#10B981]/10 px-4 py-3.5 text-sm">
+        <div className="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#10B981]/35 bg-[#10B981]/10 px-4 py-3.5 text-sm shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]">
           <div>
             <p className="font-heading text-sm font-bold text-[#34D399]">
               Reserva registrada com sucesso ({ultimoRecibo.id})
             </p>
-            <p className="mt-0.5 text-xs text-[#D1D5DB]">
+            <p className="mt-0.5 text-xs text-[#D4D4D8]">
               {ultimoRecibo.nomeCompleto} • Camisa{" "}
               <strong className="font-heading text-white">#{ultimoRecibo.numero}</strong> (
               {ultimoRecibo.nomeCamisa}) • Tamanho {ultimoRecibo.tamanho} •{" "}
@@ -217,12 +217,12 @@ export function AthleteRegistrationView({
       <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-[minmax(0,1fr)_380px] xl:grid-cols-[minmax(0,1fr)_400px]">
         <form onSubmit={handleSubmit} className="space-y-6">
           {/* Card 1: Dados do atleta e modalidades */}
-          <section className="rounded-xl border border-white/[0.07] bg-[#12151E]">
-            <div className="border-b border-white/[0.07] px-5 py-4">
-              <h2 className="font-heading text-base font-bold text-[#F3F4F6]">
+          <section className="obsidian-card rounded-xl">
+            <div className="border-b border-white/[0.06] px-5 py-4">
+              <h2 className="font-heading text-base font-bold text-white">
                 Dados do atleta
               </h2>
-              <p className="mt-0.5 text-xs text-[#9CA3AF]">
+              <p className="mt-0.5 text-xs text-[#A1A1AA]">
                 Preencha sua identificação, as modalidades em que joga e os detalhes do uniforme.
               </p>
             </div>
@@ -232,7 +232,7 @@ export function AthleteRegistrationView({
                 <div className="sm:col-span-5">
                   <label
                     htmlFor="nome-completo"
-                    className="block text-xs font-medium text-[#D1D5DB]"
+                    className="block text-xs font-medium text-[#D4D4D8]"
                   >
                     Nome completo *
                   </label>
@@ -243,7 +243,7 @@ export function AthleteRegistrationView({
                     value={nomeCompleto}
                     onChange={(e) => setNomeCompleto(e.target.value)}
                     placeholder="Ex: João Pedro Silva"
-                    className="mt-1.5 w-full rounded-lg border border-white/[0.09] bg-[#0D1017] px-3.5 py-2.5 text-sm text-[#F3F4F6] placeholder-[#6B7280] transition-colors focus:border-[#A91D48] focus:outline-none focus:ring-1 focus:ring-[#A91D48]/40"
+                    className="obsidian-input mt-1.5 w-full rounded-lg px-3.5 py-2.5 text-sm text-[#F4F4F6] placeholder-[#52525B]"
                   />
                 </div>
 
@@ -251,11 +251,11 @@ export function AthleteRegistrationView({
                   <div className="flex items-center justify-between">
                     <label
                       htmlFor="nome-camisa"
-                      className="block text-xs font-medium text-[#D1D5DB]"
+                      className="block text-xs font-medium text-[#D4D4D8]"
                     >
                       Nome na camisa *
                     </label>
-                    <span className="tabular-nums text-[11px] text-[#6B7280]">
+                    <span className="tabular-nums text-[11px] text-[#71717A]">
                       {nomeCamisa.length}/18
                     </span>
                   </div>
@@ -267,14 +267,14 @@ export function AthleteRegistrationView({
                     value={nomeCamisa}
                     onChange={(e) => setNomeCamisa(e.target.value.toUpperCase())}
                     placeholder="Ex: SILVA"
-                    className="mt-1.5 w-full rounded-lg border border-white/[0.09] bg-[#0D1017] px-3.5 py-2.5 font-heading text-sm font-bold tracking-wide text-[#F3F4F6] placeholder-[#6B7280] transition-colors focus:border-[#A91D48] focus:outline-none focus:ring-1 focus:ring-[#A91D48]/40"
+                    className="obsidian-input mt-1.5 w-full rounded-lg px-3.5 py-2.5 font-heading text-sm font-bold tracking-wide text-[#F4F4F6] placeholder-[#52525B]"
                   />
                 </div>
 
                 <div className="sm:col-span-3">
                   <label
                     htmlFor="telefone"
-                    className="block text-xs font-medium text-[#D1D5DB]"
+                    className="block text-xs font-medium text-[#D4D4D8]"
                   >
                     WhatsApp (opcional)
                   </label>
@@ -284,7 +284,7 @@ export function AthleteRegistrationView({
                     value={telefone}
                     onChange={(e) => setTelefone(e.target.value)}
                     placeholder="(61) 99999-9999"
-                    className="mt-1.5 w-full rounded-lg border border-white/[0.09] bg-[#0D1017] px-3.5 py-2.5 text-sm tabular-nums text-[#F3F4F6] placeholder-[#6B7280] transition-colors focus:border-[#A91D48] focus:outline-none focus:ring-1 focus:ring-[#A91D48]/40"
+                    className="obsidian-input mt-1.5 w-full rounded-lg px-3.5 py-2.5 text-sm tabular-nums text-[#F4F4F6] placeholder-[#52525B]"
                   />
                 </div>
               </div>
@@ -292,10 +292,10 @@ export function AthleteRegistrationView({
               {/* Selecao de modalidades */}
               <div>
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-medium text-[#D1D5DB]">
+                  <span className="text-xs font-medium text-[#D4D4D8]">
                     Modalidades * (selecione 1 ou mais)
                   </span>
-                  <span className="tabular-nums text-xs text-[#9CA3AF]">
+                  <span className="tabular-nums text-xs text-[#A1A1AA]">
                     {modalidades.length} selecionada(s)
                   </span>
                 </div>
@@ -310,14 +310,16 @@ export function AthleteRegistrationView({
                         aria-pressed={active}
                         className={`flex items-center justify-between rounded-lg border px-3 py-2.5 text-left text-xs font-medium transition-all ${
                           active
-                            ? "border-[#A91D48] bg-[#A91D48]/15 text-white"
-                            : "border-white/[0.08] bg-[#0D1017] text-[#9CA3AF] hover:border-white/[0.16] hover:text-[#E5E7EB]"
+                            ? "obsidian-selected text-white"
+                            : "border-white/[0.08] bg-[#07070A] text-[#A1A1AA] hover:border-white/[0.15] hover:text-[#F4F4F6]"
                         }`}
                       >
                         <span className="leading-snug">{mod.nome}</span>
                         <span
-                          className={`ml-2 h-2 w-2 shrink-0 rounded-full ${
-                            active ? "bg-[#A91D48]" : "bg-white/[0.1]"
+                          className={`ml-2 h-2 w-2 shrink-0 rounded-full transition-all ${
+                            active
+                              ? "bg-[#BE1E56] shadow-[0_0_8px_rgba(190,30,86,0.9)]"
+                              : "bg-white/[0.1]"
                           }`}
                         />
                       </button>
@@ -329,7 +331,7 @@ export function AthleteRegistrationView({
               {/* Tamanho + Situacao */}
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div>
-                  <span className="block text-xs font-medium text-[#D1D5DB]">
+                  <span className="block text-xs font-medium text-[#D4D4D8]">
                     Tamanho da camisa *
                   </span>
                   <div className="mt-2 grid grid-cols-6 gap-1.5">
@@ -343,8 +345,8 @@ export function AthleteRegistrationView({
                           aria-pressed={active}
                           className={`rounded-lg border py-2 font-heading text-xs font-bold transition-all ${
                             active
-                              ? "border-[#BE2252] bg-[#A91D48] text-white"
-                              : "border-white/[0.08] bg-[#0D1017] text-[#9CA3AF] hover:border-white/[0.16] hover:text-white"
+                              ? "obsidian-selected text-white"
+                              : "border-white/[0.08] bg-[#07070A] text-[#A1A1AA] hover:border-white/[0.15] hover:text-white"
                           }`}
                         >
                           {tam}
@@ -355,7 +357,7 @@ export function AthleteRegistrationView({
                 </div>
 
                 <div>
-                  <span className="block text-xs font-medium text-[#D1D5DB]">
+                  <span className="block text-xs font-medium text-[#D4D4D8]">
                     Situação do uniforme *
                   </span>
                   <div className="mt-2 grid grid-cols-2 gap-2">
@@ -365,14 +367,14 @@ export function AthleteRegistrationView({
                       aria-pressed={situacao === "VAI_COMPRAR"}
                       className={`rounded-lg border px-3 py-2 text-left transition-all ${
                         situacao === "VAI_COMPRAR"
-                          ? "border-[#A91D48] bg-[#A91D48]/15 text-white"
-                          : "border-white/[0.08] bg-[#0D1017] text-[#9CA3AF] hover:border-white/[0.16]"
+                          ? "obsidian-selected text-white"
+                          : "border-white/[0.08] bg-[#07070A] text-[#A1A1AA] hover:border-white/[0.15]"
                       }`}
                     >
                       <span className="block font-heading text-xs font-semibold">
                         Vou comprar
                       </span>
-                      <span className="block text-[11px] text-[#9CA3AF]">
+                      <span className="block text-[11px] text-[#A1A1AA]">
                         Entra na lista de pagamento
                       </span>
                     </button>
@@ -383,14 +385,14 @@ export function AthleteRegistrationView({
                       aria-pressed={situacao === "JA_POSSUI"}
                       className={`rounded-lg border px-3 py-2 text-left transition-all ${
                         situacao === "JA_POSSUI"
-                          ? "border-[#A91D48] bg-[#A91D48]/15 text-white"
-                          : "border-white/[0.08] bg-[#0D1017] text-[#9CA3AF] hover:border-white/[0.16]"
+                          ? "obsidian-selected text-white"
+                          : "border-white/[0.08] bg-[#07070A] text-[#A1A1AA] hover:border-white/[0.15]"
                       }`}
                     >
                       <span className="block font-heading text-xs font-semibold">
                         Já tenho camisa
                       </span>
-                      <span className="block text-[11px] text-[#9CA3AF]">
+                      <span className="block text-[11px] text-[#A1A1AA]">
                         Apenas reserva de número
                       </span>
                     </button>
@@ -416,7 +418,7 @@ export function AthleteRegistrationView({
 
           {/* Alerta Multi-Modalidade (Ambar) */}
           {avaliacaoAtual?.estado === "CONFLITO_MULTI" && (
-            <div className="rounded-xl border border-[#D97706]/60 bg-[#D97706]/10 p-5">
+            <div className="rounded-xl border border-[#D97706]/55 bg-[#D97706]/10 p-5 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <p className="font-heading text-sm font-bold text-[#FBBF24]">
                   Conflito multi-modalidade no número #{avaliacaoAtual.numero}
@@ -425,7 +427,7 @@ export function AthleteRegistrationView({
                   Atenção
                 </span>
               </div>
-              <p className="mt-2 text-xs leading-relaxed text-[#E5E7EB]">
+              <p className="mt-2 text-xs leading-relaxed text-[#E4E4E7]">
                 O número <strong className="tabular-nums">#{avaliacaoAtual.numero}</strong> está{" "}
                 <span className="font-semibold text-[#34D399]">
                   livre em {avaliacaoAtual.modalidadesLivres.map(getModalidadeNome).join(", ")}
@@ -445,7 +447,7 @@ export function AthleteRegistrationView({
                 . Para usar a mesma camisa em todas as modalidades, escolha outro número livre. Se quiser manter este número, confirme abaixo a compra de 2 camisas separadas.
               </p>
 
-              <label className="mt-3.5 flex cursor-pointer items-start gap-2.5 rounded-lg border border-[#D97706]/35 bg-[#0D1017]/80 p-3 text-xs text-[#F3F4F6]">
+              <label className="mt-3.5 flex cursor-pointer items-start gap-2.5 rounded-lg border border-[#D97706]/35 bg-[#07070A]/85 p-3 text-xs text-[#F4F4F6]">
                 <input
                   type="checkbox"
                   checked={confirmarDuasCamisas}
@@ -464,11 +466,11 @@ export function AthleteRegistrationView({
 
           {/* Alerta para quem JA_POSSUI camisa com numero ocupado */}
           {avaliacaoAtual?.estado === "OCUPADO" && situacao === "JA_POSSUI" && (
-            <div className="rounded-xl border border-[#A91D48]/60 bg-[#A91D48]/10 p-5">
+            <div className="rounded-xl border border-[#C22354]/55 bg-[#A91D48]/10 p-5 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]">
               <p className="font-heading text-sm font-bold text-[#F472B6]">
                 Número #{avaliacaoAtual.numero} já registrado nesta modalidade
               </p>
-              <p className="mt-1.5 text-xs leading-relaxed text-[#E5E7EB]">
+              <p className="mt-1.5 text-xs leading-relaxed text-[#E4E4E7]">
                 Titular atual:{" "}
                 <strong>
                   {avaliacaoAtual.modalidadesOcupadas
@@ -482,7 +484,7 @@ export function AthleteRegistrationView({
                 </strong>
                 . Como você já possui a camisa física, o registro será enviado para análise na aba Conflitos da Diretoria.
               </p>
-              <label className="mt-3.5 flex cursor-pointer items-start gap-2.5 rounded-lg border border-[#A91D48]/35 bg-[#0D1017]/80 p-3 text-xs text-[#F3F4F6]">
+              <label className="mt-3.5 flex cursor-pointer items-start gap-2.5 rounded-lg border border-[#C22354]/35 bg-[#07070A]/85 p-3 text-xs text-[#F4F4F6]">
                 <input
                   type="checkbox"
                   checked={confirmarConflitoExistente}
@@ -490,7 +492,7 @@ export function AthleteRegistrationView({
                     setConfirmarConflitoExistente(e.target.checked);
                     setErroForm(null);
                   }}
-                  className="mt-0.5 h-4 w-4 rounded accent-[#A91D48]"
+                  className="mt-0.5 h-4 w-4 rounded accent-[#BE1E56]"
                 />
                 <span>
                   Confirmo que já possuo fisicamente a camisa #{avaliacaoAtual.numero} e estou ciente da verificação pela Diretoria.
@@ -502,19 +504,19 @@ export function AthleteRegistrationView({
           {erroForm && (
             <div
               role="alert"
-              className="rounded-xl border border-[#A91D48]/60 bg-[#A91D48]/15 px-4 py-3 text-xs font-medium text-[#FDA4AF]"
+              className="rounded-xl border border-[#C22354]/55 bg-[#A91D48]/15 px-4 py-3 text-xs font-medium text-[#FDA4AF]"
             >
               {erroForm}
             </div>
           )}
 
           {/* Barra de envio */}
-          <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-white/[0.07] bg-[#12151E] px-5 py-4">
-            <div className="text-xs text-[#9CA3AF]">
+          <div className="obsidian-card flex flex-wrap items-center justify-between gap-4 rounded-xl px-5 py-4">
+            <div className="text-xs text-[#A1A1AA]">
               {numero ? (
                 <span>
                   Resumo:{" "}
-                  <strong className="font-medium text-[#F3F4F6]">
+                  <strong className="font-medium text-white">
                     #{numero} ({nomeCamisa.trim() || "Sem nome"})
                   </strong>{" "}
                   • Tamanho {tamanho} • {modalidades.length} modalidade(s)
@@ -526,7 +528,7 @@ export function AthleteRegistrationView({
             <button
               type="submit"
               disabled={salvando}
-              className="rounded-lg bg-[#A91D48] px-5 py-2.5 font-heading text-sm font-semibold text-white transition-colors hover:bg-[#BE2252] disabled:cursor-not-allowed disabled:opacity-50"
+              className="obsidian-btn-primary rounded-lg px-5 py-2.5 font-heading text-sm font-semibold text-white disabled:cursor-not-allowed disabled:opacity-50"
             >
               {salvando ? "Registrando..." : "Confirmar reserva"}
             </button>

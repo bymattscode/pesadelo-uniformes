@@ -201,7 +201,17 @@ export function UniformesApp() {
   }
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#0B0D13] text-[#F3F4F6]">
+    <div className="relative flex min-h-screen flex-col bg-[#050507] text-[#F4F4F6]">
+      {/* Iluminacao ambiente fixa combinando carmim Pesadelo e roxo-ameixa escuro */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-0 z-0 overflow-hidden"
+        style={{
+          backgroundImage:
+            "radial-gradient(ellipse 68% 46% at 32% -8%, rgba(169, 29, 72, 0.16), transparent 68%), radial-gradient(ellipse 60% 44% at 72% -10%, rgba(88, 28, 135, 0.12), transparent 68%)",
+        }}
+      />
+
       <Header
         isAuthenticated={isAuthenticated}
         activeView={activeView}
@@ -211,11 +221,11 @@ export function UniformesApp() {
         onLogout={handleLogout}
       />
 
-      <div className="flex-1">
+      <div className="relative z-10 flex-1">
         {carregandoDados ? (
           <div className="mx-auto max-w-[1360px] px-4 py-12 sm:px-6">
-            <div className="rounded-xl border border-white/[0.07] bg-[#12151E] p-6">
-              <p className="font-heading text-sm font-semibold text-[#9CA3AF]">
+            <div className="obsidian-card rounded-xl p-6">
+              <p className="font-heading text-sm font-semibold text-[#A1A1AA]">
                 Carregando registros de uniformes...
               </p>
             </div>
@@ -236,8 +246,8 @@ export function UniformesApp() {
         )}
       </div>
 
-      <footer className="mt-10 border-t border-white/[0.07] bg-[#0B0D13]">
-        <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-2 px-4 py-4 text-xs text-[#6B7280] sm:px-6">
+      <footer className="relative z-10 mt-10 border-t border-white/[0.06] bg-[#050507]/80">
+        <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-2 px-4 py-4 text-xs text-[#71717A] sm:px-6">
           <span>Atlética Pesadelo • AAAEFGA (Universidade de Brasília - Campus Gama)</span>
           <span>Sistema de Gestão de Uniformes</span>
         </div>

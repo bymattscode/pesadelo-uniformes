@@ -39,22 +39,22 @@ export function JerseyPreview({
   const isOccupied = avaliacaoNumero?.estado === "OCUPADO";
 
   return (
-    <aside className="overflow-hidden rounded-xl border border-white/[0.07] bg-[#12151E]">
+    <aside className="obsidian-card overflow-hidden rounded-xl">
       {/* Topo da previa */}
-      <div className="flex items-center justify-between border-b border-white/[0.07] px-5 py-3.5">
+      <div className="flex items-center justify-between border-b border-white/[0.06] px-5 py-3.5">
         <div>
-          <h2 className="font-heading text-sm font-bold text-[#F3F4F6]">
+          <h2 className="font-heading text-sm font-bold text-white">
             Prévia da camisa
           </h2>
-          <p className="text-xs text-[#9CA3AF]">Costas do uniforme oficial</p>
+          <p className="text-xs text-[#A1A1AA]">Costas do uniforme oficial</p>
         </div>
-        <span className="rounded-lg border border-white/[0.09] bg-[#0D1017] px-2.5 py-1 font-heading text-xs font-bold text-[#F3F4F6]">
+        <span className="rounded-lg border border-white/[0.08] bg-[#07070A] px-2.5 py-1 font-heading text-xs font-bold text-[#F4F4F6] shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]">
           Tamanho {tamanho}
         </span>
       </div>
 
-      {/* Palco SVG */}
-      <div className="jersey-stage-pattern relative flex flex-col items-center justify-center border-b border-white/[0.07] px-5 py-7">
+      {/* Palco SVG com spotlight radial sutil */}
+      <div className="jersey-stage-pattern relative flex flex-col items-center justify-center border-b border-white/[0.06] px-5 py-7">
         <svg
           viewBox="0 0 360 390"
           className="h-auto w-full max-w-[295px] drop-shadow-[0_18px_30px_rgba(0,0,0,0.6)]"
@@ -224,7 +224,7 @@ export function JerseyPreview({
         {/* Status do numero */}
         <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
           {!numero ? (
-            <span className="rounded-full border border-white/[0.08] bg-[#12151E] px-3 py-1 text-xs text-[#9CA3AF]">
+            <span className="rounded-full border border-white/[0.08] bg-[#09090D]/90 px-3 py-1 text-xs text-[#A1A1AA] shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]">
               Escolha um número na grade ao lado
             </span>
           ) : isMultiConflict ? (
@@ -234,7 +234,7 @@ export function JerseyPreview({
                 : "Conflito multi-modalidade detectado"}
             </span>
           ) : isOccupied ? (
-            <span className="rounded-full border border-[#A91D48]/50 bg-[#A91D48]/15 px-3 py-1 text-xs font-medium text-[#F472B6]">
+            <span className="rounded-full border border-[#C22354]/50 bg-[#A91D48]/15 px-3 py-1 text-xs font-medium text-[#F472B6]">
               Número já ocupado (análise da Diretoria)
             </span>
           ) : (
@@ -248,32 +248,32 @@ export function JerseyPreview({
       {/* Resumo limpo do pedido */}
       <div className="space-y-4 p-5 text-xs">
         <div className="grid grid-cols-2 gap-3">
-          <div className="rounded-lg border border-white/[0.07] bg-[#0D1017] px-3 py-2.5">
-            <span className="block text-[11px] text-[#9CA3AF]">Atleta</span>
-            <span className="mt-0.5 block truncate font-medium text-[#F3F4F6]">
+          <div className="rounded-lg border border-white/[0.07] bg-[#07070A] px-3 py-2.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]">
+            <span className="block text-[11px] text-[#A1A1AA]">Atleta</span>
+            <span className="mt-0.5 block truncate font-medium text-[#F4F4F6]">
               {nomeCompleto.trim() || "A preencher"}
             </span>
           </div>
-          <div className="rounded-lg border border-white/[0.07] bg-[#0D1017] px-3 py-2.5">
-            <span className="block text-[11px] text-[#9CA3AF]">Situação</span>
-            <span className="mt-0.5 block font-medium text-[#F3F4F6]">
+          <div className="rounded-lg border border-white/[0.07] bg-[#07070A] px-3 py-2.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]">
+            <span className="block text-[11px] text-[#A1A1AA]">Situação</span>
+            <span className="mt-0.5 block font-medium text-[#F4F4F6]">
               {situacao === "JA_POSSUI" ? "Já possui camisa" : "Vai comprar"}
             </span>
           </div>
         </div>
 
         <div>
-          <span className="block text-[11px] font-medium text-[#9CA3AF]">
+          <span className="block text-[11px] font-medium text-[#A1A1AA]">
             Modalidades selecionadas ({modalidades.length})
           </span>
           {modalidades.length === 0 ? (
-            <p className="mt-1.5 text-[#6B7280]">Nenhuma modalidade selecionada.</p>
+            <p className="mt-1.5 text-[#71717A]">Nenhuma modalidade selecionada.</p>
           ) : (
             <div className="mt-2 flex flex-wrap gap-1.5">
               {modalidades.map((modId) => (
                 <span
                   key={modId}
-                  className="rounded-lg border border-white/[0.08] bg-[#0D1017] px-2.5 py-1 text-xs font-medium text-[#E5E7EB]"
+                  className="rounded-lg border border-white/[0.08] bg-[#07070A] px-2.5 py-1 text-xs font-medium text-[#E4E4E7]"
                 >
                   {getModalidadeNome(modId)}
                 </span>

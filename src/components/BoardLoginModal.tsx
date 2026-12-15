@@ -61,7 +61,7 @@ export function BoardLoginModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 px-4 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 px-4 backdrop-blur-md"
       role="dialog"
       aria-modal="true"
       aria-labelledby="board-login-title"
@@ -69,18 +69,18 @@ export function BoardLoginModal({
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="w-full max-w-md rounded-xl border border-white/[0.09] bg-[#12151E] shadow-2xl">
-        <div className="flex items-start justify-between gap-3 border-b border-white/[0.07] px-6 py-5">
+      <div className="obsidian-card w-full max-w-md rounded-xl shadow-[inset_0_1px_0_rgba(255,255,255,0.1),0_24px_60px_-12px_rgba(0,0,0,0.85)]">
+        <div className="flex items-start justify-between gap-3 border-b border-white/[0.06] px-6 py-5">
           <div className="flex items-center gap-3.5">
             <PesadeloCrest className="h-11 w-11 shrink-0" />
             <div>
               <h2
                 id="board-login-title"
-                className="font-heading text-lg font-bold text-[#F3F4F6]"
+                className="obsidian-heading font-heading text-lg font-bold"
               >
                 Área Restrita
               </h2>
-              <p className="mt-0.5 text-xs text-[#9CA3AF]">
+              <p className="mt-0.5 text-xs text-[#A1A1AA]">
                 Acesso exclusivo para Diretoria da Atlética Pesadelo
               </p>
             </div>
@@ -89,7 +89,7 @@ export function BoardLoginModal({
             type="button"
             onClick={onClose}
             aria-label="Fechar modal"
-            className="rounded-lg border border-white/[0.08] bg-[#0D1017] px-2.5 py-1 text-xs font-medium text-[#9CA3AF] transition-colors hover:border-white/[0.16] hover:text-white"
+            className="rounded-lg border border-white/[0.08] bg-[#07070A] px-2.5 py-1 text-xs font-medium text-[#A1A1AA] transition-colors hover:border-white/[0.16] hover:text-white"
           >
             Fechar
           </button>
@@ -99,7 +99,7 @@ export function BoardLoginModal({
           <div>
             <label
               htmlFor="dir-usuario"
-              className="block text-xs font-medium text-[#D1D5DB]"
+              className="block text-xs font-medium text-[#D4D4D8]"
             >
               Usuário
             </label>
@@ -112,14 +112,14 @@ export function BoardLoginModal({
               value={usuario}
               onChange={(e) => setUsuario(e.target.value)}
               placeholder="Digite o usuário da diretoria"
-              className="mt-1.5 w-full rounded-lg border border-white/[0.09] bg-[#0D1017] px-3.5 py-2.5 text-sm text-[#F3F4F6] placeholder-[#6B7280] transition-colors focus:border-[#A91D48] focus:outline-none focus:ring-1 focus:ring-[#A91D48]/40"
+              className="obsidian-input mt-1.5 w-full rounded-lg px-3.5 py-2.5 text-sm text-[#F4F4F6] placeholder-[#52525B]"
             />
           </div>
 
           <div>
             <label
               htmlFor="dir-senha"
-              className="block text-xs font-medium text-[#D1D5DB]"
+              className="block text-xs font-medium text-[#D4D4D8]"
             >
               Senha
             </label>
@@ -131,14 +131,14 @@ export function BoardLoginModal({
               value={senha}
               onChange={(e) => setSenha(e.target.value)}
               placeholder="Digite sua senha"
-              className="mt-1.5 w-full rounded-lg border border-white/[0.09] bg-[#0D1017] px-3.5 py-2.5 text-sm text-[#F3F4F6] placeholder-[#6B7280] transition-colors focus:border-[#A91D48] focus:outline-none focus:ring-1 focus:ring-[#A91D48]/40"
+              className="obsidian-input mt-1.5 w-full rounded-lg px-3.5 py-2.5 text-sm text-[#F4F4F6] placeholder-[#52525B]"
             />
           </div>
 
           {erro && (
             <div
               role="alert"
-              className="rounded-lg border border-[#A91D48]/50 bg-[#A91D48]/15 px-3.5 py-2.5 text-xs font-medium text-[#FDA4AF]"
+              className="rounded-lg border border-[#C22354]/50 bg-[#A91D48]/15 px-3.5 py-2.5 text-xs font-medium text-[#FDA4AF]"
             >
               {erro}
             </div>
@@ -148,14 +148,14 @@ export function BoardLoginModal({
             <button
               type="button"
               onClick={onClose}
-              className="rounded-lg border border-white/[0.08] bg-[#0D1017] px-4 py-2 font-heading text-xs font-semibold text-[#D1D5DB] transition-colors hover:border-white/[0.16] hover:text-white"
+              className="rounded-lg border border-white/[0.08] bg-[#07070A] px-4 py-2 font-heading text-xs font-semibold text-[#D4D4D8] transition-colors hover:border-white/[0.16] hover:text-white"
             >
               Cancelar
             </button>
             <button
               type="submit"
               disabled={carregando}
-              className="rounded-lg bg-[#A91D48] px-5 py-2 font-heading text-xs font-semibold text-white transition-colors hover:bg-[#BE2252] disabled:opacity-50"
+              className="obsidian-btn-primary rounded-lg px-5 py-2 font-heading text-xs font-semibold text-white disabled:opacity-50"
             >
               {carregando ? "Validando..." : "Entrar no painel"}
             </button>

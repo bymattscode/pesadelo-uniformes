@@ -54,33 +54,33 @@ export function TacticalNumberGrid({
       : null;
 
   return (
-    <section className="rounded-xl border border-white/[0.07] bg-[#12151E]">
-      {/* Cabecalho limpo */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.07] px-5 py-4">
+    <section className="obsidian-card rounded-xl">
+      {/* Cabecalho */}
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.06] px-5 py-4">
         <div>
-          <h2 className="font-heading text-base font-bold text-[#F3F4F6]">
+          <h2 className="font-heading text-base font-bold text-white">
             Quadro de números (00 a 99)
           </h2>
-          <p className="mt-0.5 text-xs text-[#9CA3AF]">
+          <p className="mt-0.5 text-xs text-[#A1A1AA]">
             Consulte a disponibilidade em tempo real e clique para escolher seu número.
           </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-3 text-xs tabular-nums">
-          <span className="flex items-center gap-1.5 text-[#D1D5DB]">
-            <span className="h-2.5 w-2.5 rounded-sm border border-white/[0.15] bg-[#0D1017]" />
+          <span className="flex items-center gap-1.5 text-[#D4D4D8]">
+            <span className="h-2.5 w-2.5 rounded-sm border border-white/[0.15] bg-[#09090D]" />
             Livres ({contadores.livres})
           </span>
           <span className="flex items-center gap-1.5 text-[#F472B6]">
-            <span className="h-2.5 w-2.5 rounded-sm bg-[#A91D48]" />
+            <span className="h-2.5 w-2.5 rounded-sm bg-gradient-to-r from-[#A91D48] to-[#BE1E56]" />
             Selecionado
           </span>
           <span className="flex items-center gap-1.5 text-[#FBBF24]">
-            <span className="h-2.5 w-2.5 rounded-sm border border-[#D97706] bg-[#D97706]/30" />
+            <span className="h-2.5 w-2.5 rounded-sm border border-[#D97706]/80 bg-[#D97706]/30" />
             Multi-modalidade ({contadores.multi})
           </span>
-          <span className="flex items-center gap-1.5 text-[#9CA3AF]">
-            <span className="h-2.5 w-2.5 rounded-sm border border-white/[0.06] bg-white/[0.03]" />
+          <span className="flex items-center gap-1.5 text-[#71717A]">
+            <span className="h-2.5 w-2.5 rounded-sm border border-white/[0.05] bg-white/[0.02]" />
             Ocupados ({contadores.ocupados})
           </span>
         </div>
@@ -88,10 +88,10 @@ export function TacticalNumberGrid({
 
       {semModalidades ? (
         <div className="px-5 py-8">
-          <p className="text-sm font-medium text-[#E5E7EB]">
+          <p className="text-sm font-medium text-[#E4E4E7]">
             Selecione ao menos uma modalidade acima para ver os números disponíveis.
           </p>
-          <p className="mt-1 text-xs text-[#9CA3AF]">
+          <p className="mt-1 text-xs text-[#A1A1AA]">
             Se você selecionar mais de uma modalidade, números livres em uma e ocupados em outra aparecerão em âmbar.
           </p>
         </div>
@@ -108,22 +108,22 @@ export function TacticalNumberGrid({
               const isBlocked = av.estado === "OCUPADO" && situacao === "VAI_COMPRAR";
 
               let cellClass =
-                "border-white/[0.09] bg-[#0D1017] text-[#E5E7EB] hover:border-[#A91D48] hover:bg-[#A91D48]/10 hover:text-white cursor-pointer";
+                "border-white/[0.08] bg-[#09090D] text-[#E4E4E7] shadow-[inset_0_1px_0_rgba(255,255,255,0.04)] hover:-translate-y-0.5 hover:border-white/[0.22] hover:bg-white/[0.05] hover:text-white cursor-pointer";
 
               if (isSelected && av.estado === "CONFLITO_MULTI") {
                 cellClass =
-                  "border-[#F59E0B] bg-[#D97706] text-[#0B0D13] font-bold shadow-sm shadow-[#D97706]/30 cursor-pointer";
+                  "border-[#F59E0B] bg-gradient-to-r from-[#D97706] to-[#F59E0B] text-[#050507] font-bold shadow-[inset_0_1px_0_rgba(255,255,255,0.3),0_0_20px_-4px_rgba(245,158,11,0.6)] cursor-pointer";
               } else if (isSelected) {
                 cellClass =
-                  "border-[#BE2252] bg-[#A91D48] text-white font-bold shadow-sm shadow-[#A91D48]/30 cursor-pointer";
+                  "border-[#C22354]/80 bg-gradient-to-r from-[#A91D48] via-[#BE1E56] to-[#8A1448] text-white font-bold shadow-[inset_0_1px_0_rgba(255,255,255,0.24),0_0_20px_-4px_rgba(190,30,86,0.65)] cursor-pointer";
               } else if (av.estado === "CONFLITO_MULTI") {
                 cellClass =
-                  "border-[#D97706]/60 bg-[#D97706]/15 text-[#FBBF24] hover:border-[#F59E0B] hover:bg-[#D97706]/25 cursor-pointer";
+                  "border-[#D97706]/55 bg-[#D97706]/12 text-[#FBBF24] hover:-translate-y-0.5 hover:border-[#F59E0B]/80 hover:bg-[#D97706]/20 cursor-pointer";
               } else if (av.estado === "OCUPADO") {
                 cellClass =
                   situacao === "JA_POSSUI"
-                    ? "border-white/[0.06] bg-white/[0.03] text-[#6B7280] hover:border-[#A91D48]/60 hover:text-[#D1D5DB] cursor-pointer"
-                    : "border-white/[0.04] bg-white/[0.02] text-[#4B5563] cursor-not-allowed";
+                    ? "border-white/[0.06] bg-white/[0.02] text-[#71717A] hover:border-[#C22354]/60 hover:text-[#D4D4D8] cursor-pointer"
+                    : "border-white/[0.04] bg-white/[0.015] text-[#3F3F46] cursor-not-allowed";
               }
 
               const ownerSummary = av.modalidadesOcupadas
@@ -161,7 +161,7 @@ export function TacticalNumberGrid({
                       if (isBlocked) return;
                       onSelectNumero(num, av);
                     }}
-                    className={`relative flex h-10 w-full items-center justify-center rounded-lg border font-heading text-sm font-semibold tabular-nums transition-all focus:outline-none focus:ring-2 focus:ring-[#A91D48]/50 ${cellClass}`}
+                    className={`relative flex h-10 w-full items-center justify-center rounded-lg border font-heading text-sm font-semibold tabular-nums transition-all duration-150 focus:outline-none focus:ring-1 focus:ring-[#C22354]/60 ${cellClass}`}
                   >
                     <span>{num}</span>
                     {av.estado === "OCUPADO" && !isSelected && (
@@ -172,10 +172,10 @@ export function TacticalNumberGrid({
                     )}
                   </button>
 
-                  {/* Tooltip limpa no hover/focus para numeros ocupados ou multi-modalidade */}
+                  {/* Tooltip limpa no hover/focus */}
                   {av.modalidadesOcupadas.length > 0 && (
-                    <div className="pointer-events-none absolute bottom-full left-1/2 z-40 mb-2 hidden w-60 -translate-x-1/2 rounded-xl border border-white/[0.12] bg-[#0B0D13] p-3 text-left shadow-xl sm:group-hover:block sm:group-focus-within:block">
-                      <div className="flex items-center justify-between border-b border-white/[0.07] pb-1.5">
+                    <div className="pointer-events-none absolute bottom-full left-1/2 z-40 mb-2 hidden w-60 -translate-x-1/2 rounded-xl border border-white/[0.12] bg-[#07070A]/95 p-3 text-left shadow-2xl backdrop-blur-md sm:group-hover:block sm:group-focus-within:block">
+                      <div className="flex items-center justify-between border-b border-white/[0.06] pb-1.5">
                         <span className="font-heading text-xs font-bold text-white">
                           Camisa #{num}
                         </span>
@@ -194,10 +194,10 @@ export function TacticalNumberGrid({
                       <div className="mt-2 space-y-1.5 text-[11px] leading-snug">
                         {av.modalidadesOcupadas.map((oc) => (
                           <div key={oc.modalidadeId}>
-                            <span className="font-medium text-[#9CA3AF]">
+                            <span className="font-medium text-[#A1A1AA]">
                               {getModalidadeNome(oc.modalidadeId)}:
                             </span>{" "}
-                            <span className="text-[#F3F4F6]">
+                            <span className="text-[#F4F4F6]">
                               {oc.donos
                                 .map((d) => `${d.nomeCompleto} (${d.nomeCamisa})`)
                                 .join(", ")}
@@ -219,10 +219,10 @@ export function TacticalNumberGrid({
           </div>
 
           {/* Linha de status do numero focado/selecionado */}
-          <div className="mt-4 flex min-h-[44px] items-center rounded-lg border border-white/[0.07] bg-[#0D1017] px-3.5 py-2.5 text-xs">
+          <div className="mt-4 flex min-h-[44px] items-center rounded-lg border border-white/[0.07] bg-[#07070A] px-3.5 py-2.5 text-xs">
             {inspecionado ? (
               <div className="flex flex-wrap items-center gap-2">
-                <span className="rounded-md bg-white/[0.07] px-2 py-0.5 font-heading text-xs font-bold text-white tabular-nums">
+                <span className="rounded-md border border-white/[0.08] bg-white/[0.05] px-2 py-0.5 font-heading text-xs font-bold text-white tabular-nums">
                   #{inspecionado.numero}
                 </span>
                 {inspecionado.estado === "LIVRE" ? (
@@ -242,9 +242,9 @@ export function TacticalNumberGrid({
                       .join("; ")}
                   </span>
                 ) : (
-                  <span className="text-[#9CA3AF]">
+                  <span className="text-[#A1A1AA]">
                     Ocupado por{" "}
-                    <strong className="font-medium text-[#F3F4F6]">
+                    <strong className="font-medium text-[#F4F4F6]">
                       {inspecionado.modalidadesOcupadas
                         .map(
                           (m) =>
@@ -261,7 +261,7 @@ export function TacticalNumberGrid({
                 )}
               </div>
             ) : (
-              <span className="text-[#6B7280]">
+              <span className="text-[#71717A]">
                 Passe o mouse ou clique em um número para verificar o titular na modalidade.
               </span>
             )}

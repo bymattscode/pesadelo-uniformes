@@ -18,7 +18,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="pt-BR" className="h-full dark antialiased">
-      <body className="min-h-full bg-[#0B0D13] text-[#F3F4F6] font-sans selection:bg-[#A91D48] selection:text-white">
+      <body className="min-h-full bg-[#050507] text-[#F4F4F6] font-sans selection:bg-[#BE1E56] selection:text-white">
         {children}
       </body>
     </html>

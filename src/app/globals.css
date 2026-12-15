@@ -3,16 +3,17 @@
 :root {
   --font-inter: "Inter";
   --font-jakarta: "Plus Jakarta Sans";
-  --bg-canvas: #0b0d13;
-  --bg-surface: #12151e;
-  --bg-input: #0d1017;
+  --bg-canvas: #050507;
+  --bg-surface: #09090d;
+  --bg-input: #07070a;
   --accent-pesadelo: #a91d48;
-  --accent-pesadelo-hover: #be2252;
+  --accent-pesadelo-mid: #be1e56;
+  --accent-pesadelo-deep: #8a1448;
   --alert-amber: #d97706;
   --status-emerald: #10b981;
-  --text-primary: #f3f4f6;
-  --text-secondary: #9ca3af;
-  --text-muted: #6b7280;
+  --text-primary: #f4f4f6;
+  --text-secondary: #a1a1aa;
+  --text-muted: #71717a;
 }
 
 @theme inline {
@@ -20,7 +21,6 @@
   --color-foreground: var(--text-primary);
   --color-surface: var(--bg-surface);
   --color-pesadelo: var(--accent-pesadelo);
-  --color-pesadelo-hover: var(--accent-pesadelo-hover);
   --color-conflict: var(--alert-amber);
   --color-paid: var(--status-emerald);
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
@@ -42,11 +42,87 @@ body {
   font-variant-numeric: tabular-nums;
 }
 
-/* Textura sutil de malha esportiva para o fundo do mockup da camisa */
+/* Superficie em camadas estilo Linear/Vercel Premium Dark */
+.obsidian-card {
+  background-color: #09090d;
+  background-image: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.045),
+    rgba(255, 255, 255, 0.015)
+  );
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
+}
+
+/* Inputs e controles internos sobre obsidian */
+.obsidian-input {
+  background-color: #07070a;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition: border-color 150ms ease, box-shadow 150ms ease, background-color 150ms ease;
+}
+
+.obsidian-input:hover {
+  border-color: rgba(255, 255, 255, 0.15);
+}
+
+.obsidian-input:focus {
+  outline: none;
+  border-color: rgba(194, 35, 84, 0.6);
+  box-shadow: 0 0 0 1px rgba(194, 35, 84, 0.6);
+}
+
+/* Titulo principal com degradê sutil de texto */
+.obsidian-heading {
+  background-image: linear-gradient(
+    to bottom,
+    #ffffff 0%,
+    #ffffff 45%,
+    rgba(255, 255, 255, 0.65) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Botao primario com degradê carmim/vinho + brilho superior interno e glow suave */
+.obsidian-btn-primary {
+  background-image: linear-gradient(to right, #a91d48, #be1e56, #8a1448);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    0 0 24px -6px rgba(190, 30, 86, 0.55);
+  transition: filter 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+}
+
+.obsidian-btn-primary:hover:not(:disabled) {
+  filter: brightness(1.1);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    0 0 28px -4px rgba(190, 30, 86, 0.72);
+}
+
+/* Estado selecionado suave combinando carmim e roxo-ameixa */
+.obsidian-selected {
+  background-image: linear-gradient(
+    135deg,
+    rgba(169, 29, 72, 0.2),
+    rgba(88, 28, 135, 0.15)
+  );
+  border-color: rgba(194, 35, 84, 0.6);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+/* Palco vitrine premium com spotlight radial discreto atras da camisa */
 .jersey-stage-pattern {
-  background-color: #0d1017;
-  background-image: radial-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px);
-  background-size: 14px 14px;
+  background-color: #060609;
+  background-image:
+    radial-gradient(
+      circle at 50% 46%,
+      rgba(169, 29, 72, 0.17) 0%,
+      rgba(88, 28, 135, 0.11) 36%,
+      rgba(6, 6, 9, 0) 70%
+    ),
+    radial-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 100% 100%, 16px 16px;
 }
 
 /* Scrollbar discreta */
@@ -56,7 +132,7 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: #0b0d13;
+  background: #050507;
 }
 
 ::-webkit-scrollbar-thumb {
