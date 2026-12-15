@@ -500,10 +500,10 @@ export function AdminDashboard({
                         <th className="whitespace-nowrap px-3 py-3 text-left align-middle">
                           Tam.
                         </th>
-                        <th className="whitespace-nowrap px-3 py-3 text-left align-middle">
+                        <th className="whitespace-nowrap px-3 py-3 text-center align-middle">
                           Pagamento
                         </th>
-                        <th className="whitespace-nowrap px-3 py-3 text-left align-middle">
+                        <th className="whitespace-nowrap px-3 py-3 text-center align-middle">
                           Status
                         </th>
                         <th className="whitespace-nowrap py-3 pl-3 pr-4 text-right align-middle">
@@ -637,38 +637,38 @@ export function AdminDashboard({
                               </td>
 
                               {/* Pagamento (unificado com Situacao) */}
-                              <td className="whitespace-nowrap px-3 py-3 text-left align-middle">
+                              <td className="whitespace-nowrap px-3 py-3 text-center align-middle">
                                 {reg.situacao === "JA_POSSUI" ? (
-                                  <span className="inline-flex items-center whitespace-nowrap rounded-full border border-white/[0.08] bg-white/[0.04] px-2.5 py-0.5 text-[11px] font-medium text-[#A1A1AA]">
+                                  <span className="inline-flex items-center justify-center whitespace-nowrap rounded-full border border-white/[0.08] bg-white/[0.04] px-2.5 py-0.5 text-xs font-medium text-[#A1A1AA]">
                                     Já possui
                                   </span>
                                 ) : reg.pagamento === "PAGO" ? (
-                                  <span className="inline-flex items-center whitespace-nowrap rounded-full border border-[#10B981]/30 bg-[#10B981]/12 px-2.5 py-0.5 text-[11px] font-medium text-[#34D399]">
+                                  <span className="inline-flex items-center justify-center whitespace-nowrap rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 text-xs font-medium text-emerald-400">
                                     Pago
                                   </span>
                                 ) : (
-                                  <span className="inline-flex items-center whitespace-nowrap rounded-full border border-[#D97706]/35 bg-[#D97706]/12 px-2.5 py-0.5 text-[11px] font-medium text-[#FBBF24]">
+                                  <span className="inline-flex items-center justify-center whitespace-nowrap rounded-full border border-[#D97706]/35 bg-[#D97706]/12 px-2.5 py-0.5 text-xs font-medium text-[#FBBF24]">
                                     Pendente
                                   </span>
                                 )}
                               </td>
 
                               {/* Status Conflito */}
-                              <td className="whitespace-nowrap px-3 py-3 text-left align-middle">
+                              <td className="whitespace-nowrap px-3 py-3 text-center align-middle">
                                 {emConflito ? (
                                   <button
                                     type="button"
                                     onClick={() => setVisaoAtiva("conflitos")}
-                                    className="inline-flex items-center whitespace-nowrap rounded-full border border-[#C22354]/45 bg-[#A91D48]/15 px-2.5 py-0.5 text-[11px] font-medium text-[#F472B6] transition-colors hover:bg-[#A91D48]/25"
+                                    className="inline-flex items-center justify-center whitespace-nowrap rounded-full border border-[#C22354]/45 bg-[#A91D48]/15 px-2.5 py-0.5 text-xs font-medium text-[#F472B6] transition-colors hover:bg-[#A91D48]/25"
                                   >
                                     Em conflito
                                   </button>
                                 ) : reg.resolucaoConflito === "DUAS_CAMISAS" ? (
-                                  <span className="inline-flex items-center whitespace-nowrap rounded-full border border-[#D97706]/35 bg-[#D97706]/12 px-2.5 py-0.5 text-[11px] font-medium text-[#FBBF24]">
+                                  <span className="inline-flex items-center justify-center whitespace-nowrap rounded-full border border-[#D97706]/35 bg-[#D97706]/12 px-2.5 py-0.5 text-xs font-medium text-[#FBBF24]">
                                     2 camisas
                                   </span>
                                 ) : (
-                                  <span className="inline-block whitespace-nowrap text-xs text-[#71717A]">
+                                  <span className="inline-flex items-center justify-center whitespace-nowrap rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 text-xs font-medium text-emerald-400">
                                     Regular
                                   </span>
                                 )}
