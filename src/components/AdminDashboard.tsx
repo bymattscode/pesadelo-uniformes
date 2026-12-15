@@ -479,25 +479,27 @@ export function AdminDashboard({
 
               {/* Tabela principal Obsidian */}
               <div className="obsidian-card overflow-hidden rounded-xl">
-                <div className="overflow-x-auto">
-                  <table
-                    className={`w-full border-collapse text-left text-xs ${
-                      visaoAtiva === "visao-geral" ? "min-w-[980px]" : "min-w-[820px]"
-                    }`}
-                  >
+                <div className="w-full overflow-x-auto">
+                  <table className="w-full table-auto border-collapse text-left text-xs">
                     <thead>
                       <tr className="border-b border-white/[0.06] bg-white/[0.02] text-xs font-medium text-[#A1A1AA]">
-                        <th className="whitespace-nowrap px-4 py-3 text-left">Nº</th>
-                        <th className="whitespace-nowrap px-4 py-3 text-left">Atleta</th>
-                        <th className="whitespace-nowrap px-4 py-3 text-left">
+                        <th className="whitespace-nowrap py-3 pl-5 pr-3 text-left">
+                          Nº
+                        </th>
+                        <th className="whitespace-nowrap px-3 py-3 text-left">
+                          Atleta
+                        </th>
+                        <th className="whitespace-nowrap px-3 py-3 text-left">
                           Nome na camisa
                         </th>
                         {visaoAtiva === "visao-geral" && (
-                          <th className="whitespace-nowrap px-4 py-3 text-left">
+                          <th className="whitespace-nowrap px-3 py-3 text-left">
                             Modalidades
                           </th>
                         )}
-                        <th className="whitespace-nowrap px-3 py-3 text-left">Tam.</th>
+                        <th className="whitespace-nowrap px-3 py-3 text-center">
+                          Tam.
+                        </th>
                         <th className="whitespace-nowrap px-3 py-3 text-left">
                           Situação
                         </th>
@@ -507,7 +509,7 @@ export function AdminDashboard({
                         <th className="whitespace-nowrap px-3 py-3 text-left">
                           Status
                         </th>
-                        <th className="whitespace-nowrap px-4 py-3 text-right">
+                        <th className="whitespace-nowrap py-3 pl-3 pr-5 text-right">
                           Ações
                         </th>
                       </tr>
@@ -517,7 +519,7 @@ export function AdminDashboard({
                         <tr>
                           <td
                             colSpan={visaoAtiva === "visao-geral" ? 9 : 8}
-                            className="px-4 py-10 text-center text-xs text-[#71717A]"
+                            className="px-5 py-10 text-center text-xs text-[#71717A]"
                           >
                             Nenhum registro encontrado com os filtros atuais.
                           </td>
@@ -535,7 +537,7 @@ export function AdminDashboard({
                               }`}
                             >
                               {/* Numero com edicao inline */}
-                              <td className="px-4 py-3 text-left align-middle">
+                              <td className="py-3 pl-5 pr-3 text-left align-middle">
                                 {editandoEste ? (
                                   <div className="space-y-1">
                                     <div className="flex items-center gap-1">
@@ -549,7 +551,7 @@ export function AdminDashboard({
                                           );
                                           setErroNumeroInline(null);
                                         }}
-                                        className="w-12 rounded-md border border-[#C22354]/70 bg-[#07070A] px-1.5 py-1 text-center font-heading text-xs font-bold text-white focus:outline-none"
+                                        className="w-11 rounded-md border border-[#C22354]/70 bg-[#07070A] px-1.5 py-1 text-center font-heading text-xs font-bold text-white focus:outline-none"
                                       />
                                       <button
                                         type="button"
@@ -584,7 +586,7 @@ export function AdminDashboard({
                                       setEditNumeroValor(reg.numero);
                                       setErroNumeroInline(null);
                                     }}
-                                    className="inline-flex min-w-[38px] items-center justify-center whitespace-nowrap rounded-lg border border-white/[0.08] bg-[#07070A] px-2 py-1 font-heading text-sm font-bold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.05)] transition-colors hover:border-[#C22354]/70"
+                                    className="inline-flex min-w-[36px] items-center justify-center whitespace-nowrap rounded-lg border border-white/[0.08] bg-[#07070A] px-2 py-1 font-heading text-sm font-bold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.05)] transition-colors hover:border-[#C22354]/70"
                                   >
                                     {reg.numero}
                                   </button>
@@ -592,30 +594,38 @@ export function AdminDashboard({
                               </td>
 
                               {/* Atleta */}
-                              <td className="px-4 py-3 text-left align-middle">
-                                <span className="block font-medium text-[#F4F4F6]">
+                              <td className="max-w-[175px] px-3 py-3 text-left align-middle">
+                                <span
+                                  title={reg.nomeCompleto}
+                                  className="block truncate font-medium text-[#F4F4F6]"
+                                >
                                   {reg.nomeCompleto}
                                 </span>
                                 {reg.telefone && (
-                                  <span className="block whitespace-nowrap text-[11px] text-[#71717A]">
+                                  <span className="block truncate text-[11px] text-[#71717A]">
                                     {reg.telefone}
                                   </span>
                                 )}
                               </td>
 
                               {/* Nome na camisa */}
-                              <td className="whitespace-nowrap px-4 py-3 text-left align-middle font-heading text-xs font-bold tracking-wide text-[#E4E4E7]">
-                                {reg.nomeCamisa}
+                              <td className="max-w-[115px] px-3 py-3 text-left align-middle">
+                                <span
+                                  title={reg.nomeCamisa}
+                                  className="block truncate font-heading text-xs font-bold tracking-wide text-[#E4E4E7]"
+                                >
+                                  {reg.nomeCamisa}
+                                </span>
                               </td>
 
                               {/* Modalidades (na Visao Geral) */}
                               {visaoAtiva === "visao-geral" && (
-                                <td className="px-4 py-3 text-left align-middle">
+                                <td className="max-w-[170px] px-3 py-3 text-left align-middle">
                                   <div className="flex flex-wrap gap-1">
                                     {reg.modalidades.map((m) => (
                                       <span
                                         key={m}
-                                        className="whitespace-nowrap rounded-md border border-white/[0.07] bg-white/[0.03] px-2 py-0.5 text-[11px] text-[#D4D4D8]"
+                                        className="max-w-full truncate whitespace-nowrap rounded-md border border-white/[0.07] bg-white/[0.03] px-2 py-0.5 text-[11px] text-[#D4D4D8]"
                                       >
                                         {getModalidadeNome(m)}
                                       </span>
@@ -625,7 +635,7 @@ export function AdminDashboard({
                               )}
 
                               {/* Tamanho */}
-                              <td className="whitespace-nowrap px-3 py-3 text-left align-middle font-heading text-xs font-bold text-white">
+                              <td className="whitespace-nowrap px-3 py-3 text-center align-middle font-heading text-xs font-bold text-white">
                                 {reg.tamanho}
                               </td>
 
@@ -639,15 +649,15 @@ export function AdminDashboard({
                               {/* Pagamento */}
                               <td className="whitespace-nowrap px-3 py-3 text-left align-middle">
                                 {reg.pagamento === "PAGO" ? (
-                                  <span className="inline-flex whitespace-nowrap rounded-full border border-[#10B981]/30 bg-[#10B981]/12 px-2.5 py-0.5 text-[11px] font-medium text-[#34D399]">
+                                  <span className="inline-flex items-center whitespace-nowrap rounded-full border border-[#10B981]/30 bg-[#10B981]/12 px-2.5 py-0.5 text-[11px] font-medium text-[#34D399]">
                                     Pago
                                   </span>
                                 ) : reg.pagamento === "PENDENTE" ? (
-                                  <span className="inline-flex whitespace-nowrap rounded-full border border-[#D97706]/35 bg-[#D97706]/12 px-2.5 py-0.5 text-[11px] font-medium text-[#FBBF24]">
+                                  <span className="inline-flex items-center whitespace-nowrap rounded-full border border-[#D97706]/35 bg-[#D97706]/12 px-2.5 py-0.5 text-[11px] font-medium text-[#FBBF24]">
                                     Pendente
                                   </span>
                                 ) : (
-                                  <span className="whitespace-nowrap text-xs text-[#71717A]">
+                                  <span className="inline-block whitespace-nowrap text-xs text-[#71717A]">
                                     Não se aplica
                                   </span>
                                 )}
@@ -659,29 +669,29 @@ export function AdminDashboard({
                                   <button
                                     type="button"
                                     onClick={() => setVisaoAtiva("conflitos")}
-                                    className="inline-flex whitespace-nowrap rounded-full border border-[#C22354]/45 bg-[#A91D48]/15 px-2.5 py-0.5 text-[11px] font-medium text-[#F472B6] transition-colors hover:bg-[#A91D48]/25"
+                                    className="inline-flex items-center whitespace-nowrap rounded-full border border-[#C22354]/45 bg-[#A91D48]/15 px-2.5 py-0.5 text-[11px] font-medium text-[#F472B6] transition-colors hover:bg-[#A91D48]/25"
                                   >
                                     Em conflito
                                   </button>
                                 ) : reg.resolucaoConflito === "DUAS_CAMISAS" ? (
-                                  <span className="inline-flex whitespace-nowrap rounded-full border border-[#D97706]/35 bg-[#D97706]/12 px-2.5 py-0.5 text-[11px] font-medium text-[#FBBF24]">
+                                  <span className="inline-flex items-center whitespace-nowrap rounded-full border border-[#D97706]/35 bg-[#D97706]/12 px-2.5 py-0.5 text-[11px] font-medium text-[#FBBF24]">
                                     2 camisas
                                   </span>
                                 ) : (
-                                  <span className="whitespace-nowrap text-xs text-[#71717A]">
+                                  <span className="inline-block whitespace-nowrap text-xs text-[#71717A]">
                                     Regular
                                   </span>
                                 )}
                               </td>
 
                               {/* Acoes na linha */}
-                              <td className="whitespace-nowrap px-4 py-3 text-right align-middle">
+                              <td className="whitespace-nowrap py-3 pl-3 pr-5 text-right align-middle">
                                 <div className="flex items-center justify-end gap-2">
                                   {reg.pagamento === "PENDENTE" && (
                                     <button
                                       type="button"
                                       onClick={() => confirmarPagamento(reg)}
-                                      className="min-w-[116px] whitespace-nowrap rounded-lg border border-[#10B981]/45 bg-[#10B981]/12 px-2.5 py-1.5 text-center font-heading text-[11px] font-semibold text-[#34D399] transition-colors hover:bg-[#10B981] hover:text-[#050507]"
+                                      className="whitespace-nowrap rounded-lg border border-[#10B981]/45 bg-[#10B981]/12 px-2.5 py-1 font-heading text-xs font-semibold text-[#34D399] transition-colors hover:bg-[#10B981] hover:text-[#050507]"
                                     >
                                       Marcar pago
                                     </button>
@@ -690,7 +700,7 @@ export function AdminDashboard({
                                     <button
                                       type="button"
                                       onClick={() => estornarPagamento(reg)}
-                                      className="min-w-[116px] whitespace-nowrap rounded-lg border border-white/[0.08] bg-[#07070A] px-2.5 py-1.5 text-center text-[11px] text-[#A1A1AA] transition-colors hover:border-[#D97706]/60 hover:text-[#FBBF24]"
+                                      className="whitespace-nowrap rounded-lg border border-white/[0.08] bg-[#07070A] px-2.5 py-1 text-xs text-[#A1A1AA] transition-colors hover:border-[#D97706]/60 hover:text-[#FBBF24]"
                                     >
                                       Marcar pendente
                                     </button>
@@ -704,14 +714,14 @@ export function AdminDashboard({
                                           await onRemoverRegistro(reg.id);
                                           setConfirmDeleteId(null);
                                         }}
-                                        className="obsidian-btn-primary whitespace-nowrap rounded-lg px-2.5 py-1.5 text-[11px] font-semibold text-white"
+                                        className="obsidian-btn-primary whitespace-nowrap rounded-lg px-2.5 py-1 text-xs font-semibold text-white"
                                       >
                                         Confirmar
                                       </button>
                                       <button
                                         type="button"
                                         onClick={() => setConfirmDeleteId(null)}
-                                        className="whitespace-nowrap rounded-lg border border-white/[0.08] bg-[#07070A] px-2.5 py-1.5 text-[11px] text-[#A1A1AA]"
+                                        className="whitespace-nowrap rounded-lg border border-white/[0.08] bg-[#07070A] px-2.5 py-1 text-xs text-[#A1A1AA]"
                                       >
                                         Não
                                       </button>
@@ -720,7 +730,7 @@ export function AdminDashboard({
                                     <button
                                       type="button"
                                       onClick={() => setConfirmDeleteId(reg.id)}
-                                      className="whitespace-nowrap rounded-lg border border-white/[0.07] bg-[#07070A] px-2.5 py-1.5 text-[11px] text-[#71717A] transition-colors hover:border-[#C22354]/60 hover:text-[#FDA4AF]"
+                                      className="whitespace-nowrap rounded-lg border border-white/[0.07] bg-[#07070A] px-2.5 py-1 text-xs text-[#71717A] transition-colors hover:border-[#C22354]/60 hover:text-[#FDA4AF]"
                                     >
                                       Excluir
                                     </button>
