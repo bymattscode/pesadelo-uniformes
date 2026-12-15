@@ -30,10 +30,10 @@ export function SplashScreen({
       return () => window.cancelAnimationFrame(frameId);
     }
 
-    // Sincroniza o inicio do preenchimento com a entrada visivel do Beat 4 (1060ms)
+    // Inicia o preenchimento gradual logo apos a entrada visivel do Beat 4 (250ms)
     const timerId = window.setTimeout(() => {
       setProgressStarted(true);
-    }, 1060);
+    }, 300);
     return () => window.clearTimeout(timerId);
   }, []);
 
@@ -42,12 +42,12 @@ export function SplashScreen({
   const progressTransform = ready
     ? "translateX(0%)"
     : progressStarted
-      ? "translateX(-14%)"
-      : "translateX(-96%)";
+      ? "translateX(-6%)"
+      : "translateX(-100%)";
 
   const progressTransitionClass = ready
-    ? "transition-transform duration-[540ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:duration-150"
-    : "transition-transform duration-[1220ms] ease-[cubic-bezier(0.22,0.8,0.36,1)] motion-reduce:duration-150";
+    ? "transition-transform duration-[480ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:duration-150"
+    : "transition-transform duration-[2450ms] ease-[cubic-bezier(0.25,0.1,0.25,1)] motion-reduce:duration-150";
 
   return (
     <div

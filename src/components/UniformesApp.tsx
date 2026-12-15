@@ -22,8 +22,8 @@ import type {
 } from "@/types/uniforme";
 
 const AUTH_SESSION_STORAGE_KEY = "pesadelo_diretoria_user";
-const SPLASH_MIN_DURATION_MS = 3000;
-const SPLASH_READY_MIN_ELAPSED_MS = 2300;
+const SPLASH_MIN_DURATION_MS = 3350;
+const SPLASH_READY_MIN_ELAPSED_MS = 2700;
 const SPLASH_READY_HOLD_MS = 650;
 const SPLASH_FADE_OUT_MS = 750;
 const SPLASH_REDUCED_FADE_OUT_MS = 280;
