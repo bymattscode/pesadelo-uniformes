@@ -236,7 +236,7 @@ export function ConflictsPanel({
 
   if (semConflitos) {
     return (
-      <div className="rounded-xl border border-[#10B981]/30 bg-[#10B981]/10 p-6 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]">
+      <div className="rounded-xl border border-[#10B981]/30 bg-[#10B981]/10 p-6 shadow-[inset_0_1px_0_rgba(255,255,255,0.09)] backdrop-blur-md">
         <p className="font-heading text-base font-bold text-[#34D399]">
           Nenhum conflito de numeração detectado
         </p>
@@ -250,7 +250,7 @@ export function ConflictsPanel({
   return (
     <div className="space-y-5">
       {/* 1. Conflitos Multi-Modalidade */}
-      <section className="obsidian-card overflow-hidden rounded-xl">
+      <section className="obsidian-card-dense overflow-hidden rounded-xl">
         <div className="border-b border-white/[0.06] px-5 py-4">
           <h2 className="font-heading text-base font-bold text-white">
             Conflitos multi-modalidade ({resumo.multiModalidade.length})
@@ -337,7 +337,7 @@ export function ConflictsPanel({
                         <button
                           type="button"
                           onClick={() => iniciarEdicaoMulti(conf)}
-                          className="whitespace-nowrap rounded-lg border border-white/[0.09] bg-[#07070A] px-3.5 py-2 font-heading text-xs font-semibold text-[#E4E4E7] transition-colors hover:border-[#C22354]/70 hover:text-white"
+                          className="whitespace-nowrap rounded-lg border border-white/[0.09] bg-[#060609]/90 px-3.5 py-2 font-heading text-xs font-semibold text-[#E4E4E7] transition-colors hover:border-[#C22354]/70 hover:text-white"
                         >
                           Editar número
                         </button>
@@ -348,7 +348,7 @@ export function ConflictsPanel({
                   {/* Editor direcionado apenas para a modalidade ocupada (divide o registro) */}
                   {isEditingThis && (
                     <div className="mt-4 space-y-3 border-t border-white/[0.06] pt-4">
-                      <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-white/[0.08] bg-[#07070A] px-4 py-3 text-xs">
+                      <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-white/[0.08] bg-[#060609]/85 px-4 py-3 text-xs">
                         <div className="space-y-1">
                           <p className="font-medium text-white">
                             Novo número apenas para{" "}
@@ -403,7 +403,7 @@ export function ConflictsPanel({
                             }}
                             placeholder="00"
                             aria-label={`Novo número para ${modAlvoNome}`}
-                            className="w-16 rounded-lg border border-[#C22354]/70 bg-[#09090D] px-2 py-1.5 text-center font-heading text-sm font-bold tabular-nums text-white placeholder-[#52525B] focus:outline-none"
+                            className="obsidian-input w-16 rounded-lg border-[#C22354]/70 px-2 py-1.5 text-center font-heading text-sm font-bold tabular-nums text-white placeholder-[#52525B]"
                           />
                           <button
                             type="button"
@@ -441,7 +441,7 @@ export function ConflictsPanel({
       </section>
 
       {/* 2. Conflitos na Mesma Modalidade */}
-      <section className="obsidian-card overflow-hidden rounded-xl">
+      <section className="obsidian-card-dense overflow-hidden rounded-xl">
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/[0.06] px-5 py-4">
           <div>
             <h2 className="font-heading text-base font-bold text-white">
@@ -473,7 +473,7 @@ export function ConflictsPanel({
                   </span>
                 </div>
 
-                <div className="divide-y divide-white/[0.05] overflow-hidden rounded-lg border border-white/[0.07] bg-[#07070A]">
+                <div className="divide-y divide-white/[0.05] overflow-hidden rounded-lg border border-white/[0.08] bg-[#060609]/85">
                   {[...conf.registros]
                     .sort((a, b) => {
                       if (a.situacao !== b.situacao) {
@@ -544,7 +544,7 @@ export function ConflictsPanel({
                                         setErroMesma(null);
                                       }
                                     }}
-                                    className="w-14 rounded-lg border border-[#C22354]/70 bg-[#09090D] px-2 py-1 text-center font-heading text-sm font-bold tabular-nums text-white focus:outline-none"
+                                    className="obsidian-input w-14 rounded-lg border-[#C22354]/70 px-2 py-1 text-center font-heading text-sm font-bold tabular-nums text-white"
                                   />
                                   <button
                                     type="button"
@@ -575,7 +575,7 @@ export function ConflictsPanel({
                               <button
                                 type="button"
                                 onClick={() => iniciarEdicaoMesma(reg)}
-                                className="whitespace-nowrap rounded-lg border border-white/[0.09] bg-[#09090D] px-3 py-1.5 font-heading text-xs font-semibold text-[#E4E4E7] transition-colors hover:border-[#C22354]/70 hover:text-white"
+                                className="whitespace-nowrap rounded-lg border border-white/[0.09] bg-[#0B0B10]/85 px-3 py-1.5 font-heading text-xs font-semibold text-[#E4E4E7] transition-colors hover:border-[#C22354]/70 hover:text-white"
                               >
                                 Editar número
                               </button>

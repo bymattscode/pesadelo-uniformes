@@ -54,7 +54,7 @@ export function TacticalNumberGrid({
       : null;
 
   return (
-    <section className="obsidian-card rounded-xl">
+    <section className="obsidian-card relative z-20 rounded-xl">
       {/* Cabecalho */}
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.06] px-5 py-4">
         <div>
@@ -68,7 +68,7 @@ export function TacticalNumberGrid({
 
         <div className="flex flex-wrap items-center gap-3 text-xs tabular-nums">
           <span className="flex items-center gap-1.5 text-[#D4D4D8]">
-            <span className="h-2.5 w-2.5 rounded-sm border border-white/[0.15] bg-[#09090D]" />
+            <span className="h-2.5 w-2.5 rounded-sm border border-white/[0.15] bg-[#060609]/90" />
             Livres ({contadores.livres})
           </span>
           <span className="flex items-center gap-1.5 text-[#F472B6]">
@@ -102,20 +102,27 @@ export function TacticalNumberGrid({
             role="radiogroup"
             aria-label="Grade de números de uniforme de 00 a 99"
           >
-            {TODOS_NUMEROS.map((num) => {
+            {TODOS_NUMEROS.map((num, index) => {
               const av = avaliacoes.get(num)!;
+              const colIndex = index % 10;
+              const tooltipPositionClass =
+                colIndex === 0
+                  ? "sm:left-0 sm:translate-x-0"
+                  : colIndex === 9
+                    ? "sm:left-auto sm:right-0 sm:translate-x-0"
+                    : "left-1/2 -translate-x-1/2";
               const isSelected = numeroSelecionado === num;
               const isBlocked = av.estado === "OCUPADO" && situacao === "VAI_COMPRAR";
 
               let cellClass =
-                "border-white/[0.08] bg-[#09090D] text-[#E4E4E7] shadow-[inset_0_1px_0_rgba(255,255,255,0.04)] hover:-translate-y-0.5 hover:border-white/[0.22] hover:bg-white/[0.05] hover:text-white cursor-pointer";
+                "border-white/[0.08] bg-[#060609]/85 text-[#E4E4E7] shadow-[inset_0_1px_0_rgba(255,255,255,0.05)] hover:-translate-y-0.5 hover:border-white/[0.22] hover:bg-white/[0.06] hover:text-white cursor-pointer";
 
               if (isSelected && av.estado === "CONFLITO_MULTI") {
                 cellClass =
-                  "border-[#F59E0B] bg-gradient-to-r from-[#D97706] to-[#F59E0B] text-[#050507] font-bold shadow-[inset_0_1px_0_rgba(255,255,255,0.3),0_0_20px_-4px_rgba(245,158,11,0.6)] cursor-pointer";
+                  "border-[#F59E0B] bg-gradient-to-r from-[#D97706] to-[#F59E0B] text-[#050507] font-bold shadow-[inset_0_1px_0_rgba(255,255,255,0.32),0_0_20px_-4px_rgba(245,158,11,0.62)] cursor-pointer";
               } else if (isSelected) {
                 cellClass =
-                  "border-[#C22354]/80 bg-gradient-to-r from-[#A91D48] via-[#BE1E56] to-[#8A1448] text-white font-bold shadow-[inset_0_1px_0_rgba(255,255,255,0.24),0_0_20px_-4px_rgba(190,30,86,0.65)] cursor-pointer";
+                  "border-[#C22354]/85 bg-gradient-to-r from-[#A91D48] via-[#BE1E56] to-[#8A1448] text-white font-bold shadow-[inset_0_1px_0_rgba(255,255,255,0.26),0_0_22px_-4px_rgba(190,30,86,0.72)] cursor-pointer";
               } else if (av.estado === "CONFLITO_MULTI") {
                 cellClass =
                   "border-[#D97706]/55 bg-[#D97706]/12 text-[#FBBF24] hover:-translate-y-0.5 hover:border-[#F59E0B]/80 hover:bg-[#D97706]/20 cursor-pointer";
@@ -174,7 +181,9 @@ export function TacticalNumberGrid({
 
                   {/* Tooltip limpa no hover/focus */}
                   {av.modalidadesOcupadas.length > 0 && (
-                    <div className="pointer-events-none absolute bottom-full left-1/2 z-40 mb-2 hidden w-60 -translate-x-1/2 rounded-xl border border-white/[0.12] bg-[#07070A]/95 p-3 text-left shadow-2xl backdrop-blur-md sm:group-hover:block sm:group-focus-within:block">
+                    <div
+                      className={`pointer-events-none absolute bottom-full z-40 mb-2 hidden w-60 rounded-xl border border-white/[0.12] bg-[#09090E]/95 p-3 text-left shadow-[inset_0_1px_0_rgba(255,255,255,0.1),0_20px_48px_-12px_rgba(0,0,0,0.9)] backdrop-blur-xl sm:group-hover:block sm:group-focus-within:block ${tooltipPositionClass}`}
+                    >
                       <div className="flex items-center justify-between border-b border-white/[0.06] pb-1.5">
                         <span className="font-heading text-xs font-bold text-white">
                           Camisa #{num}
@@ -219,7 +228,7 @@ export function TacticalNumberGrid({
           </div>
 
           {/* Linha de status do numero focado/selecionado */}
-          <div className="mt-4 flex min-h-[44px] items-center rounded-lg border border-white/[0.07] bg-[#07070A] px-3.5 py-2.5 text-xs">
+          <div className="mt-4 flex min-h-[44px] items-center rounded-lg border border-white/[0.08] bg-[#060609]/85 px-3.5 py-2.5 text-xs">
             {inspecionado ? (
               <div className="flex flex-wrap items-center gap-2">
                 <span className="rounded-md border border-white/[0.08] bg-white/[0.05] px-2 py-0.5 font-heading text-xs font-bold text-white tabular-nums">

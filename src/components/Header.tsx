@@ -41,7 +41,11 @@ export function Header({
   }
 
   return (
-    <header className="sticky top-0 z-30 border-b border-white/[0.06] bg-[#050507]/75 backdrop-blur-xl">
+    <header className="sticky top-0 z-30 border-b border-white/[0.07] bg-[#050507]/75 backdrop-blur-xl">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 -bottom-px h-px bg-gradient-to-r from-transparent via-[#A91D48]/55 to-transparent"
+      />
       <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
         {/* Area da Logo: 5 cliques consecutivos abrem o acesso da Diretoria */}
         <button
@@ -65,7 +69,7 @@ export function Header({
             <>
               <nav
                 aria-label="Navegação de área"
-                className="flex items-center gap-1 rounded-xl border border-white/[0.08] bg-[#09090D]/90 p-1 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]"
+                className="flex items-center gap-1 rounded-xl border border-white/[0.09] bg-[#0B0B10]/80 p-1 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] backdrop-blur-md"
               >
                 <button
                   type="button"
@@ -104,13 +108,13 @@ export function Header({
               <button
                 type="button"
                 onClick={onLogout}
-                className="rounded-lg border border-white/[0.08] bg-[#09090D] px-3 py-2 font-heading text-xs font-semibold text-[#A1A1AA] shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] transition-colors hover:border-white/[0.16] hover:text-white"
+                className="rounded-lg border border-white/[0.09] bg-[#0B0B10]/80 px-3 py-2 font-heading text-xs font-semibold text-[#A1A1AA] shadow-[inset_0_1px_0_rgba(255,255,255,0.07)] backdrop-blur-md transition-colors hover:border-white/[0.16] hover:text-white"
               >
                 Sair
               </button>
             </>
           ) : (
-            <span className="hidden rounded-full border border-white/[0.08] bg-[#09090D]/90 px-3 py-1.5 text-xs font-medium text-[#A1A1AA] shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] sm:inline-flex sm:items-center sm:gap-2">
+            <span className="hidden rounded-full border border-white/[0.09] bg-[#0B0B10]/80 px-3.5 py-1.5 text-xs font-medium text-[#A1A1AA] shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] backdrop-blur-md sm:inline-flex sm:items-center sm:gap-2">
               <span className="h-1.5 w-1.5 rounded-full bg-[#BE1E56] shadow-[0_0_8px_rgba(190,30,86,0.85)]" />
               Gestão de Uniformes
             </span>

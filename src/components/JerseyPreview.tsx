@@ -48,7 +48,7 @@ export function JerseyPreview({
           </h2>
           <p className="text-xs text-[#A1A1AA]">Costas do uniforme oficial</p>
         </div>
-        <span className="rounded-lg border border-white/[0.08] bg-[#07070A] px-2.5 py-1 font-heading text-xs font-bold text-[#F4F4F6] shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]">
+        <span className="rounded-lg border border-white/[0.09] bg-[#060609]/85 px-2.5 py-1 font-heading text-xs font-bold text-[#F4F4F6] shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]">
           Tamanho {tamanho}
         </span>
       </div>
@@ -224,7 +224,7 @@ export function JerseyPreview({
         {/* Status do numero */}
         <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
           {!numero ? (
-            <span className="rounded-full border border-white/[0.08] bg-[#09090D]/90 px-3 py-1 text-xs text-[#A1A1AA] shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]">
+            <span className="rounded-full border border-white/[0.09] bg-[#0B0B10]/85 px-3 py-1 text-xs text-[#A1A1AA] shadow-[inset_0_1px_0_rgba(255,255,255,0.07)] backdrop-blur-sm">
               Escolha um número na grade ao lado
             </span>
           ) : isMultiConflict ? (
@@ -248,13 +248,13 @@ export function JerseyPreview({
       {/* Resumo limpo do pedido */}
       <div className="space-y-4 p-5 text-xs">
         <div className="grid grid-cols-2 gap-3">
-          <div className="rounded-lg border border-white/[0.07] bg-[#07070A] px-3 py-2.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]">
+          <div className="rounded-lg border border-white/[0.08] bg-[#060609]/85 px-3 py-2.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)]">
             <span className="block text-[11px] text-[#A1A1AA]">Atleta</span>
             <span className="mt-0.5 block truncate font-medium text-[#F4F4F6]">
               {nomeCompleto.trim() || "A preencher"}
             </span>
           </div>
-          <div className="rounded-lg border border-white/[0.07] bg-[#07070A] px-3 py-2.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]">
+          <div className="rounded-lg border border-white/[0.08] bg-[#060609]/85 px-3 py-2.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)]">
             <span className="block text-[11px] text-[#A1A1AA]">Situação</span>
             <span className="mt-0.5 block font-medium text-[#F4F4F6]">
               {situacao === "JA_POSSUI" ? "Já possui camisa" : "Vai comprar"}
@@ -273,7 +273,7 @@ export function JerseyPreview({
               {modalidades.map((modId) => (
                 <span
                   key={modId}
-                  className="rounded-lg border border-white/[0.08] bg-[#07070A] px-2.5 py-1 text-xs font-medium text-[#E4E4E7]"
+                  className="rounded-lg border border-white/[0.09] bg-[#060609]/85 px-2.5 py-1 text-xs font-medium text-[#E4E4E7]"
                 >
                   {getModalidadeNome(modId)}
                 </span>

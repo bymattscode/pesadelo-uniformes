@@ -22,11 +22,11 @@ import type {
 } from "@/types/uniforme";
 
 const AUTH_SESSION_STORAGE_KEY = "pesadelo_diretoria_user";
-const SPLASH_MIN_DURATION_MS = 1500;
-const SPLASH_READY_MIN_ELAPSED_MS = 960;
-const SPLASH_READY_HOLD_MS = 380;
-const SPLASH_FADE_OUT_MS = 500;
-const SPLASH_REDUCED_FADE_OUT_MS = 260;
+const SPLASH_MIN_DURATION_MS = 3000;
+const SPLASH_READY_MIN_ELAPSED_MS = 2300;
+const SPLASH_READY_HOLD_MS = 650;
+const SPLASH_FADE_OUT_MS = 750;
+const SPLASH_REDUCED_FADE_OUT_MS = 280;
 
 function aplicarPatchRegistro(
   reg: RegistroUniforme,
@@ -354,15 +354,28 @@ export function UniformesApp() {
 
   return (
     <div className="relative flex min-h-screen flex-col bg-[#050507] text-[#F4F4F6]">
-      {/* Iluminacao ambiente fixa combinando carmim Pesadelo e roxo-ameixa escuro */}
+      {/* Camada atmosferica global fixa: grade 48px alinhada a SplashScreen + luz carmim/ameixa + grao + vinheta */}
       <div
         aria-hidden="true"
-        className="pointer-events-none fixed inset-0 z-0 overflow-hidden"
-        style={{
-          backgroundImage:
-            "radial-gradient(ellipse 68% 46% at 32% -8%, rgba(169, 29, 72, 0.16), transparent 68%), radial-gradient(ellipse 60% 44% at 72% -10%, rgba(88, 28, 135, 0.12), transparent 68%)",
-        }}
-      />
+        className="pointer-events-none fixed inset-0 z-0 overflow-hidden bg-[#050507]"
+      >
+        <div className="obsidian-arch-grid absolute inset-0" />
+        <div
+          className="absolute inset-0"
+          style={{
+            backgroundImage:
+              "radial-gradient(ellipse 66% 42% at 50% -6%, rgba(169, 29, 72, 0.16), transparent 68%), radial-gradient(ellipse 46% 44% at 10% 18%, rgba(88, 28, 135, 0.11), transparent 68%), radial-gradient(ellipse 46% 44% at 92% 24%, rgba(88, 28, 135, 0.1), transparent 68%)",
+          }}
+        />
+        <div className="splash-noise-layer absolute inset-0 opacity-[0.024] mix-blend-overlay" />
+        <div
+          className="absolute inset-0"
+          style={{
+            backgroundImage:
+              "radial-gradient(ellipse 84% 82% at 50% 42%, transparent 50%, rgba(2, 2, 4, 0.72) 100%)",
+          }}
+        />
+      </div>
 
       <div
         inert={splashVisible && !splashExiting}
@@ -395,7 +408,11 @@ export function UniformesApp() {
           )}
         </div>
 
-        <footer className="relative z-10 mt-10 border-t border-white/[0.06] bg-[#050507]/80">
+        <footer className="relative z-10 mt-10 border-t border-white/[0.07] bg-[#050507]/70 backdrop-blur-md">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 -top-px h-px bg-gradient-to-r from-transparent via-[#A91D48]/35 to-transparent"
+          />
           <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-2 px-4 py-4 text-xs text-[#71717A] sm:px-6">
             <span>Atlética Pesadelo • AAAEFGA (Universidade de Brasília - Campus Gama)</span>
             <span>Sistema de Gestão de Uniformes</span>

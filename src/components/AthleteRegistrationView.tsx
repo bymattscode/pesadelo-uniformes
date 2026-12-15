@@ -166,9 +166,18 @@ export function AthleteRegistrationView({
 
   return (
     <main className="mx-auto max-w-[1360px] px-4 py-7 sm:px-6">
-      {/* Cabecalho de pagina com titulo gradiente sutil */}
+      {/* Cabecalho de pagina com eyebrow institucional e titulo gradiente sutil */}
       <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
         <div>
+          <div className="mb-2 flex items-center gap-2.5">
+            <span
+              aria-hidden="true"
+              className="h-px w-6 shrink-0 bg-gradient-to-r from-[#A91D48]/80 to-white/25"
+            />
+            <span className="font-heading text-[10px] font-semibold uppercase tracking-[0.22em] text-[#A1A1AA]">
+              AAAEFGA • UNB CAMPUS GAMA
+            </span>
+          </div>
           <h1 className="obsidian-heading font-heading text-2xl font-bold tracking-tight sm:text-3xl">
             Registro de Uniforme
           </h1>
@@ -196,7 +205,7 @@ export function AthleteRegistrationView({
 
       {/* Comprovante de registro recem-enviado */}
       {ultimoRecibo && (
-        <div className="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#10B981]/35 bg-[#10B981]/10 px-4 py-3.5 text-sm shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]">
+        <div className="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#10B981]/35 bg-[#10B981]/10 px-4 py-3.5 text-sm shadow-[inset_0_1px_0_rgba(255,255,255,0.09)] backdrop-blur-md">
           <div>
             <p className="font-heading text-sm font-bold text-[#34D399]">
               Reserva confirmada
@@ -321,7 +330,7 @@ export function AthleteRegistrationView({
                         className={`flex items-center justify-between rounded-lg border px-3 py-2.5 text-left text-xs font-medium transition-all ${
                           active
                             ? "obsidian-selected text-white"
-                            : "border-white/[0.08] bg-[#07070A] text-[#A1A1AA] hover:border-white/[0.15] hover:text-[#F4F4F6]"
+                            : "border-white/[0.08] bg-[#060609]/85 text-[#A1A1AA] hover:border-white/[0.16] hover:bg-[#0B0B10]/90 hover:text-[#F4F4F6]"
                         }`}
                       >
                         <span className="leading-snug">{mod.nome}</span>
@@ -356,7 +365,7 @@ export function AthleteRegistrationView({
                           className={`rounded-lg border py-2 font-heading text-xs font-bold transition-all ${
                             active
                               ? "obsidian-selected text-white"
-                              : "border-white/[0.08] bg-[#07070A] text-[#A1A1AA] hover:border-white/[0.15] hover:text-white"
+                              : "border-white/[0.08] bg-[#060609]/85 text-[#A1A1AA] hover:border-white/[0.16] hover:bg-[#0B0B10]/90 hover:text-white"
                           }`}
                         >
                           {tam}
@@ -378,7 +387,7 @@ export function AthleteRegistrationView({
                       className={`rounded-lg border px-3 py-2 text-left transition-all ${
                         situacao === "VAI_COMPRAR"
                           ? "obsidian-selected text-white"
-                          : "border-white/[0.08] bg-[#07070A] text-[#A1A1AA] hover:border-white/[0.15]"
+                          : "border-white/[0.08] bg-[#060609]/85 text-[#A1A1AA] hover:border-white/[0.16] hover:bg-[#0B0B10]/90"
                       }`}
                     >
                       <span className="block font-heading text-xs font-semibold">
@@ -396,7 +405,7 @@ export function AthleteRegistrationView({
                       className={`rounded-lg border px-3 py-2 text-left transition-all ${
                         situacao === "JA_POSSUI"
                           ? "obsidian-selected text-white"
-                          : "border-white/[0.08] bg-[#07070A] text-[#A1A1AA] hover:border-white/[0.15]"
+                          : "border-white/[0.08] bg-[#060609]/85 text-[#A1A1AA] hover:border-white/[0.16] hover:bg-[#0B0B10]/90"
                       }`}
                     >
                       <span className="block font-heading text-xs font-semibold">
@@ -428,7 +437,7 @@ export function AthleteRegistrationView({
 
           {/* Alerta Multi-Modalidade (Ambar) */}
           {avaliacaoAtual?.estado === "CONFLITO_MULTI" && (
-            <div className="rounded-xl border border-[#D97706]/55 bg-[#D97706]/10 p-5 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]">
+            <div className="rounded-xl border border-[#D97706]/55 bg-[#D97706]/10 p-5 shadow-[inset_0_1px_0_rgba(255,255,255,0.09)] backdrop-blur-md">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <p className="font-heading text-sm font-bold text-[#FBBF24]">
                   Conflito multi-modalidade no número #{avaliacaoAtual.numero}
@@ -457,7 +466,7 @@ export function AthleteRegistrationView({
                 . Para usar a mesma camisa em todas as modalidades, escolha outro número livre. Se quiser manter este número, confirme abaixo a compra de 2 camisas separadas.
               </p>
 
-              <label className="mt-3.5 flex cursor-pointer items-start gap-2.5 rounded-lg border border-[#D97706]/35 bg-[#07070A]/85 p-3 text-xs text-[#F4F4F6]">
+              <label className="mt-3.5 flex cursor-pointer items-start gap-2.5 rounded-lg border border-[#D97706]/35 bg-[#060609]/85 p-3 text-xs text-[#F4F4F6]">
                 <input
                   type="checkbox"
                   checked={confirmarDuasCamisas}
@@ -476,7 +485,7 @@ export function AthleteRegistrationView({
 
           {/* Alerta para quem JA_POSSUI camisa com numero ocupado */}
           {avaliacaoAtual?.estado === "OCUPADO" && situacao === "JA_POSSUI" && (
-            <div className="rounded-xl border border-[#C22354]/55 bg-[#A91D48]/10 p-5 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]">
+            <div className="rounded-xl border border-[#C22354]/55 bg-[#A91D48]/10 p-5 shadow-[inset_0_1px_0_rgba(255,255,255,0.09)] backdrop-blur-md">
               <p className="font-heading text-sm font-bold text-[#F472B6]">
                 Número #{avaliacaoAtual.numero} já registrado nesta modalidade
               </p>
@@ -494,7 +503,7 @@ export function AthleteRegistrationView({
                 </strong>
                 . Como você já possui a camisa física, o registro será enviado para análise na aba Conflitos da Diretoria.
               </p>
-              <label className="mt-3.5 flex cursor-pointer items-start gap-2.5 rounded-lg border border-[#C22354]/35 bg-[#07070A]/85 p-3 text-xs text-[#F4F4F6]">
+              <label className="mt-3.5 flex cursor-pointer items-start gap-2.5 rounded-lg border border-[#C22354]/35 bg-[#060609]/85 p-3 text-xs text-[#F4F4F6]">
                 <input
                   type="checkbox"
                   checked={confirmarConflitoExistente}
@@ -514,7 +523,7 @@ export function AthleteRegistrationView({
           {erroForm && (
             <div
               role="alert"
-              className="rounded-xl border border-[#C22354]/55 bg-[#A91D48]/15 px-4 py-3 text-xs font-medium text-[#FDA4AF]"
+              className="rounded-xl border border-[#C22354]/55 bg-[#A91D48]/15 px-4 py-3 text-xs font-medium text-[#FDA4AF] backdrop-blur-md"
             >
               {erroForm}
             </div>

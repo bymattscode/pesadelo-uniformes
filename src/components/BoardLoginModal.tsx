@@ -61,7 +61,7 @@ export function BoardLoginModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 px-4 backdrop-blur-md"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#030305]/82 px-4 backdrop-blur-md"
       role="dialog"
       aria-modal="true"
       aria-labelledby="board-login-title"
@@ -69,10 +69,16 @@ export function BoardLoginModal({
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="obsidian-card w-full max-w-md rounded-xl shadow-[inset_0_1px_0_rgba(255,255,255,0.1),0_24px_60px_-12px_rgba(0,0,0,0.85)]">
+      <div className="obsidian-card-dense relative w-full max-w-md overflow-hidden rounded-xl shadow-[inset_0_1px_0_rgba(255,255,255,0.1),0_24px_60px_-12px_rgba(0,0,0,0.9)]">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#A91D48]/65 to-transparent"
+        />
         <div className="flex items-start justify-between gap-3 border-b border-white/[0.06] px-6 py-5">
           <div className="flex items-center gap-3.5">
-            <PesadeloCrest className="h-11 w-11 shrink-0" />
+            <div className="relative flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-[#A91D48]/35 bg-[#060609]/85 shadow-[inset_0_1px_0_rgba(255,255,255,0.12),0_0_24px_-8px_rgba(169,29,72,0.5)]">
+              <PesadeloCrest className="h-9 w-9 shrink-0" />
+            </div>
             <div>
               <h2
                 id="board-login-title"
@@ -89,7 +95,7 @@ export function BoardLoginModal({
             type="button"
             onClick={onClose}
             aria-label="Fechar modal"
-            className="rounded-lg border border-white/[0.08] bg-[#07070A] px-2.5 py-1 text-xs font-medium text-[#A1A1AA] transition-colors hover:border-white/[0.16] hover:text-white"
+            className="rounded-lg border border-white/[0.09] bg-[#060609]/90 px-2.5 py-1 text-xs font-medium text-[#A1A1AA] transition-colors hover:border-white/[0.16] hover:text-white"
           >
             Fechar
           </button>
@@ -148,7 +154,7 @@ export function BoardLoginModal({
             <button
               type="button"
               onClick={onClose}
-              className="rounded-lg border border-white/[0.08] bg-[#07070A] px-4 py-2 font-heading text-xs font-semibold text-[#D4D4D8] transition-colors hover:border-white/[0.16] hover:text-white"
+              className="rounded-lg border border-white/[0.09] bg-[#060609]/90 px-4 py-2 font-heading text-xs font-semibold text-[#D4D4D8] transition-colors hover:border-white/[0.16] hover:text-white"
             >
               Cancelar
             </button>

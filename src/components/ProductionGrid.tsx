@@ -295,7 +295,7 @@ export function ProductionGrid({
             return (
               <div
                 key={tam}
-                className="rounded-lg border border-white/[0.07] bg-[#07070A] px-3.5 py-3 shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]"
+                className="rounded-lg border border-white/[0.08] bg-[#060609]/85 px-3.5 py-3 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)]"
               >
                 <span className="block text-xs font-medium text-[#A1A1AA]">
                   Tamanho {tam}
@@ -327,7 +327,7 @@ export function ProductionGrid({
       </section>
 
       {/* 2. Detalhamento por modalidade */}
-      <section className="obsidian-card overflow-hidden rounded-xl">
+      <section className="obsidian-card-dense overflow-hidden rounded-xl">
         <div className="border-b border-white/[0.06] px-5 py-4">
           <h2 className="font-heading text-base font-bold text-white">
             Distribuição por modalidade
@@ -389,7 +389,7 @@ export function ProductionGrid({
       </section>
 
       {/* 3. Controle de Comprovantes e Entregas (somente situacao === "VAI_COMPRAR") */}
-      <section className="obsidian-card overflow-hidden rounded-xl">
+      <section className="obsidian-card-dense overflow-hidden rounded-xl">
         <div className="border-b border-white/[0.06] px-5 py-4">
           <h2 className="font-heading text-base font-bold text-white">
             Controle de Comprovantes e Entregas
@@ -405,7 +405,7 @@ export function ProductionGrid({
             {/* Filtro de Entrega */}
             <div className="flex flex-wrap items-center gap-2">
               <span className="text-xs font-medium text-[#71717A]">Entrega:</span>
-              <div className="flex flex-wrap items-center gap-1 rounded-lg border border-white/[0.08] bg-[#07070A] p-1">
+              <div className="flex flex-wrap items-center gap-1 rounded-lg border border-white/[0.09] bg-[#060609]/85 p-1">
                 {(
                   [
                     { id: "TODOS", label: `Todos (${contadoresEntrega.todos})` },
@@ -441,7 +441,7 @@ export function ProductionGrid({
             {/* Filtro de Pagamento */}
             <div className="flex flex-wrap items-center gap-2">
               <span className="text-xs font-medium text-[#71717A]">Pagamento:</span>
-              <div className="flex flex-wrap items-center gap-1 rounded-lg border border-white/[0.08] bg-[#07070A] p-1">
+              <div className="flex flex-wrap items-center gap-1 rounded-lg border border-white/[0.09] bg-[#060609]/85 p-1">
                 {(
                   [
                     { id: "TODOS", label: "Todos" },
@@ -577,7 +577,7 @@ export function ProductionGrid({
                     >
                       {/* Numero */}
                       <td className="py-3 pl-4 pr-3 text-left align-middle">
-                        <span className="inline-flex min-w-[36px] items-center justify-center rounded-lg border border-white/[0.08] bg-[#07070A] px-2 py-1 font-heading text-sm font-bold text-white">
+                        <span className="inline-flex min-w-[36px] items-center justify-center rounded-lg border border-white/[0.09] bg-[#060609]/90 px-2 py-1 font-heading text-sm font-bold text-white">
                           {reg.numero}
                         </span>
                       </td>
@@ -648,7 +648,7 @@ export function ProductionGrid({
                             type="button"
                             disabled={ocupado}
                             onClick={() => abrirSeletorComprovante(reg.id)}
-                            className="inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-lg border border-white/[0.09] bg-[#07070A] px-2.5 py-1 font-heading text-xs font-semibold text-[#D4D4D8] transition-colors hover:border-[#C22354]/60 hover:text-white disabled:opacity-50"
+                            className="inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-lg border border-white/[0.09] bg-[#060609]/90 px-2.5 py-1 font-heading text-xs font-semibold text-[#D4D4D8] transition-colors hover:border-[#C22354]/60 hover:text-white disabled:opacity-50"
                           >
                             <svg
                               className="h-3.5 w-3.5 text-[#A1A1AA]"
@@ -716,7 +716,7 @@ export function ProductionGrid({
         registroModal.comprovanteUrl &&
         createPortal(
           <div
-            className="fixed inset-0 z-[100] flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm"
+            className="fixed inset-0 z-[100] flex items-center justify-center bg-[#030305]/85 p-4 backdrop-blur-md"
             role="dialog"
             aria-modal="true"
             aria-labelledby="receipt-modal-title"
@@ -724,7 +724,11 @@ export function ProductionGrid({
               if (e.target === e.currentTarget) setModalComprovanteId(null);
             }}
           >
-            <div className="obsidian-card flex max-h-[90vh] w-full max-w-2xl flex-col overflow-hidden rounded-xl shadow-[inset_0_1px_0_rgba(255,255,255,0.1),0_24px_60px_-12px_rgba(0,0,0,0.85)]">
+            <div className="obsidian-card-dense relative flex max-h-[90vh] w-full max-w-2xl flex-col overflow-hidden rounded-xl shadow-[inset_0_1px_0_rgba(255,255,255,0.1),0_24px_60px_-12px_rgba(0,0,0,0.88)]">
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#A91D48]/60 to-transparent"
+              />
               <div className="flex shrink-0 items-start justify-between gap-3 border-b border-white/[0.06] px-5 py-4">
                 <div className="min-w-0">
                   <h3

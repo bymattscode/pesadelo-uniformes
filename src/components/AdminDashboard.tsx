@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { createPortal } from "react-dom";
 import { getModalidadeNome, MODALIDADES } from "@/config/modalidades";
 import { ConflictsPanel } from "@/components/ConflictsPanel";
 import { ProductionGrid } from "@/components/ProductionGrid";
@@ -312,41 +313,44 @@ export function AdminDashboard({
           {sidebarNav}
         </aside>
 
-        {/* Drawer colapsavel no mobile */}
-        {sidebarAbertaMobile && (
-          <div
-            className="fixed inset-0 z-40 flex bg-black/75 backdrop-blur-sm lg:hidden"
-            onClick={(e) => {
-              if (e.target === e.currentTarget) setSidebarAbertaMobile(false);
-            }}
-          >
-            <div className="h-full w-72 overflow-y-auto border-r border-white/[0.08] bg-[#09090D] p-4 shadow-2xl">
-              <div className="mb-4 flex items-center justify-between border-b border-white/[0.06] pb-3">
-                <span className="font-heading text-sm font-bold text-white">
-                  Navegação
-                </span>
-                <button
-                  type="button"
-                  onClick={() => setSidebarAbertaMobile(false)}
-                  className="rounded-lg border border-white/[0.08] bg-[#07070A] px-2.5 py-1 text-xs text-[#A1A1AA]"
-                >
-                  Fechar
-                </button>
+        {/* Drawer colapsavel no mobile via Portal acima do Header */}
+        {typeof document !== "undefined" &&
+          sidebarAbertaMobile &&
+          createPortal(
+            <div
+              className="fixed inset-0 z-[90] flex bg-black/75 backdrop-blur-sm lg:hidden"
+              onClick={(e) => {
+                if (e.target === e.currentTarget) setSidebarAbertaMobile(false);
+              }}
+            >
+              <div className="h-full w-72 overflow-y-auto border-r border-white/[0.09] bg-[#0B0B10]/95 p-4 shadow-2xl backdrop-blur-xl">
+                <div className="mb-4 flex items-center justify-between border-b border-white/[0.06] pb-3">
+                  <span className="font-heading text-sm font-bold text-white">
+                    Navegação
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => setSidebarAbertaMobile(false)}
+                    className="rounded-lg border border-white/[0.09] bg-[#060609]/90 px-2.5 py-1 text-xs text-[#A1A1AA] hover:text-white"
+                  >
+                    Fechar
+                  </button>
+                </div>
+                {sidebarNav}
               </div>
-              {sidebarNav}
-            </div>
-          </div>
-        )}
+            </div>,
+            document.body,
+          )}
 
         {/* Area Principal */}
         <main className="min-w-0 flex-1 space-y-4">
-          {/* Topo compacto com titulo gradiente + acao principal */}
+          {/* Topo compacto com eyebrow institucional + titulo gradiente + acao principal */}
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-2.5">
               <button
                 type="button"
                 onClick={() => setSidebarAbertaMobile(true)}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-white/[0.08] bg-[#09090D] px-3 py-2 text-xs font-medium text-[#E4E4E7] lg:hidden"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-white/[0.09] bg-[#0B0B10]/85 px-3 py-2 text-xs font-medium text-[#E4E4E7] backdrop-blur-md lg:hidden"
               >
                 <svg
                   className="h-4 w-4"
@@ -360,9 +364,20 @@ export function AdminDashboard({
                 </svg>
                 <span>Menu</span>
               </button>
-              <h1 className="obsidian-heading font-heading text-xl font-bold tracking-tight sm:text-2xl">
-                {tituloVisao}
-              </h1>
+              <div>
+                <div className="mb-1 flex items-center gap-2">
+                  <span
+                    aria-hidden="true"
+                    className="h-px w-4 shrink-0 bg-gradient-to-r from-[#A91D48]/80 to-white/25"
+                  />
+                  <span className="font-heading text-[10px] font-semibold uppercase leading-none tracking-[0.2em] text-[#A1A1AA]">
+                    AAAEFGA • Painel da Diretoria
+                  </span>
+                </div>
+                <h1 className="obsidian-heading font-heading text-xl font-bold leading-tight tracking-tight sm:text-2xl">
+                  {tituloVisao}
+                </h1>
+              </div>
             </div>
 
             <button
@@ -413,7 +428,7 @@ export function AdminDashboard({
                     />
                   </div>
 
-                  <div className="flex flex-wrap items-center gap-1 rounded-lg border border-white/[0.08] bg-[#09090D] p-1 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)]">
+                  <div className="flex flex-wrap items-center gap-1 rounded-lg border border-white/[0.09] bg-[#0B0B10]/80 p-1 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] backdrop-blur-md">
                     {(
                       [
                         { id: "TODOS", label: "Todos" },
@@ -490,8 +505,8 @@ export function AdminDashboard({
                 )}
               </div>
 
-              {/* Tabela principal Obsidian */}
-              <div className="obsidian-card overflow-hidden rounded-xl">
+              {/* Tabela principal Obsidian (superficie densa para legibilidade maxima) */}
+              <div className="obsidian-card-dense overflow-hidden rounded-xl">
                 <div className="w-full overflow-x-auto">
                   <table className="w-full table-auto border-collapse text-left text-xs">
                     <thead>
@@ -588,18 +603,18 @@ export function AdminDashboard({
                                     )}
                                   </div>
                                 ) : (
-                                  <button
-                                    type="button"
-                                    title="Clique para editar o número"
-                                    onClick={() => {
-                                      setEditNumeroId(reg.id);
-                                      setEditNumeroValor(reg.numero);
-                                      setErroNumeroInline(null);
-                                    }}
-                                    className="inline-flex min-w-[36px] items-center justify-center whitespace-nowrap rounded-lg border border-white/[0.08] bg-[#07070A] px-2 py-1 font-heading text-sm font-bold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.05)] transition-colors hover:border-[#C22354]/70"
-                                  >
-                                    {reg.numero}
-                                  </button>
+                                    <button
+                                      type="button"
+                                      title="Clique para editar o número"
+                                      onClick={() => {
+                                        setEditNumeroId(reg.id);
+                                        setEditNumeroValor(reg.numero);
+                                        setErroNumeroInline(null);
+                                      }}
+                                      className="inline-flex min-w-[36px] items-center justify-center whitespace-nowrap rounded-lg border border-white/[0.09] bg-[#060609]/90 px-2 py-1 font-heading text-sm font-bold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] transition-colors hover:border-[#C22354]/70"
+                                    >
+                                      {reg.numero}
+                                    </button>
                                 )}
                               </td>
 
@@ -706,13 +721,13 @@ export function AdminDashboard({
                                     )}
                                   {reg.situacao === "VAI_COMPRAR" &&
                                     reg.pagamento === "PAGO" && (
-                                      <button
-                                        type="button"
-                                        onClick={() => estornarPagamento(reg)}
-                                        className="w-[82px] whitespace-nowrap rounded-lg border border-white/[0.08] bg-[#07070A] px-2 py-1 text-center text-xs text-[#A1A1AA] transition-colors hover:border-[#D97706]/60 hover:text-[#FBBF24]"
-                                      >
-                                        Desfazer
-                                      </button>
+                                        <button
+                                          type="button"
+                                          onClick={() => estornarPagamento(reg)}
+                                          className="w-[82px] whitespace-nowrap rounded-lg border border-white/[0.09] bg-[#060609]/90 px-2 py-1 text-center text-xs text-[#A1A1AA] transition-colors hover:border-[#D97706]/60 hover:text-[#FBBF24]"
+                                        >
+                                          Desfazer
+                                        </button>
                                     )}
 
                                   {confirmDeleteId === reg.id ? (
@@ -730,7 +745,7 @@ export function AdminDashboard({
                                       <button
                                         type="button"
                                         onClick={() => setConfirmDeleteId(null)}
-                                        className="whitespace-nowrap rounded-lg border border-white/[0.08] bg-[#07070A] px-2 py-1 text-xs text-[#A1A1AA]"
+                                        className="whitespace-nowrap rounded-lg border border-white/[0.09] bg-[#060609]/90 px-2 py-1 text-xs text-[#A1A1AA]"
                                       >
                                         Não
                                       </button>
@@ -741,7 +756,7 @@ export function AdminDashboard({
                                       title="Excluir registro"
                                       aria-label={`Excluir registro de ${reg.nomeCompleto}`}
                                       onClick={() => setConfirmDeleteId(reg.id)}
-                                      className="inline-flex h-7 w-7 items-center justify-center rounded-lg border border-white/[0.07] bg-[#07070A] text-[#71717A] transition-colors hover:border-[#C22354]/60 hover:bg-[#A91D48]/10 hover:text-[#FDA4AF]"
+                                      className="inline-flex h-7 w-7 items-center justify-center rounded-lg border border-white/[0.08] bg-[#060609]/90 text-[#71717A] transition-colors hover:border-[#C22354]/60 hover:bg-[#A91D48]/10 hover:text-[#FDA4AF]"
                                     >
                                       <svg
                                         className="h-3.5 w-3.5"

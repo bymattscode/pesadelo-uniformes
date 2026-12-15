@@ -30,10 +30,10 @@ export function SplashScreen({
       return () => window.cancelAnimationFrame(frameId);
     }
 
-    // Sincroniza o inicio do preenchimento com a entrada visivel do Beat 4 (580ms)
+    // Sincroniza o inicio do preenchimento com a entrada visivel do Beat 4 (1060ms)
     const timerId = window.setTimeout(() => {
       setProgressStarted(true);
-    }, 580);
+    }, 1060);
     return () => window.clearTimeout(timerId);
   }, []);
 
@@ -42,12 +42,12 @@ export function SplashScreen({
   const progressTransform = ready
     ? "translateX(0%)"
     : progressStarted
-      ? "translateX(-18%)"
+      ? "translateX(-14%)"
       : "translateX(-96%)";
 
   const progressTransitionClass = ready
-    ? "transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:duration-150"
-    : "transition-transform duration-[820ms] ease-[cubic-bezier(0.25,0.8,0.35,1)] motion-reduce:duration-150";
+    ? "transition-transform duration-[540ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:duration-150"
+    : "transition-transform duration-[1220ms] ease-[cubic-bezier(0.22,0.8,0.36,1)] motion-reduce:duration-150";
 
   return (
     <div
