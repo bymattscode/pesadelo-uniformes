@@ -56,8 +56,19 @@ export function Header({
         >
           <PesadeloCrest className="h-10 w-10 shrink-0 transition-transform duration-150 group-active:scale-95" />
           <div className="flex flex-col">
-            <span className="font-heading text-base font-bold tracking-tight text-white sm:text-lg leading-tight">
-              Atlética Pesadelo
+            <span className="font-heading text-base font-bold leading-tight tracking-tight text-white sm:text-lg">
+              Atlética{" "}
+              <span className="relative inline-block whitespace-nowrap">
+                <span className="splash-pesadelo-metallic inline-block whitespace-nowrap drop-shadow-[0_0_12px_rgba(225,29,72,0.35)]">
+                  Pesadelo
+                </span>
+                <span
+                  aria-hidden="true"
+                  className="header-pesadelo-shimmer pointer-events-none absolute inset-0 select-none whitespace-nowrap"
+                >
+                  Pesadelo
+                </span>
+              </span>
             </span>
             <span className="text-xs text-[#71717A]">UnB Gama</span>
           </div>

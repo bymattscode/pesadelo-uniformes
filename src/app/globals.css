@@ -409,6 +409,42 @@ body {
   animation: splash-word-shimmer 1050ms cubic-bezier(0.25, 0.46, 0.45, 0.94) 1320ms both;
 }
 
+/* Brilho diagonal discreto e esporadico sobre Pesadelo no Header (1.05s sweep, 5.95s repouso) */
+@keyframes header-word-shimmer {
+  0% {
+    opacity: 0;
+    clip-path: polygon(-36% 0%, -10% 0%, -32% 100%, -58% 100%);
+    animation-timing-function: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+  2% {
+    opacity: 0.78;
+  }
+  13% {
+    opacity: 0.72;
+  }
+  15% {
+    opacity: 0;
+    clip-path: polygon(132% 0%, 158% 0%, 136% 100%, 110% 100%);
+  }
+  100% {
+    opacity: 0;
+    clip-path: polygon(132% 0%, 158% 0%, 136% 100%, 110% 100%);
+  }
+}
+
+.header-pesadelo-shimmer {
+  background-image: linear-gradient(
+    to bottom,
+    #ffffff 0%,
+    #ffe4e6 55%,
+    #fda4af 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: header-word-shimmer 7s linear 3.2s infinite both;
+}
+
 .splash-beat-4 {
   animation: splash-beat-up 760ms cubic-bezier(0.16, 1, 0.3, 1) 1060ms both;
 }
@@ -462,7 +498,8 @@ body {
   }
 
   .splash-crest-sweep,
-  .splash-pesadelo-shimmer {
+  .splash-pesadelo-shimmer,
+  .header-pesadelo-shimmer {
     animation: none;
     opacity: 0;
   }
