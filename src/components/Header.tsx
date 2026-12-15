@@ -59,7 +59,7 @@ export function Header({
             <span className="font-heading text-base font-bold leading-tight tracking-tight text-white sm:text-lg">
               Atlética{" "}
               <span className="relative inline-block whitespace-nowrap">
-                <span className="splash-pesadelo-metallic inline-block whitespace-nowrap drop-shadow-[0_0_12px_rgba(225,29,72,0.35)]">
+                <span className="splash-pesadelo-metallic inline-block whitespace-nowrap">
                   Pesadelo
                 </span>
                 <span
