@@ -44,6 +44,7 @@ class InMemoryRegistrosRepository implements RegistrosRepository {
     const store = getMemoryStore();
     const registro: RegistroUniforme = {
       ...input,
+      entregue: input.entregue ?? false,
       modalidades: [...input.modalidades],
       id: `reg-${crypto.randomUUID().slice(0, 8)}`,
       criadoEm: new Date().toISOString(),
@@ -62,7 +63,26 @@ class InMemoryRegistrosRepository implements RegistrosRepository {
     const current = store[idx];
     const updated: RegistroUniforme = {
       ...current,
-      ...patch,
+      ...(patch.nomeCompleto !== undefined ? { nomeCompleto: patch.nomeCompleto } : {}),
+      ...(patch.nomeCamisa !== undefined ? { nomeCamisa: patch.nomeCamisa } : {}),
+      ...(patch.telefone !== undefined ? { telefone: patch.telefone } : {}),
+      ...(patch.numero !== undefined ? { numero: patch.numero } : {}),
+      ...(patch.tamanho !== undefined ? { tamanho: patch.tamanho } : {}),
+      ...(patch.situacao !== undefined ? { situacao: patch.situacao } : {}),
+      ...(patch.pagamento !== undefined ? { pagamento: patch.pagamento } : {}),
+      ...(patch.resolucaoConflito !== undefined
+        ? { resolucaoConflito: patch.resolucaoConflito }
+        : {}),
+      ...(patch.comprovanteUrl !== undefined
+        ? { comprovanteUrl: patch.comprovanteUrl || undefined }
+        : {}),
+      ...(patch.comprovanteNome !== undefined
+        ? { comprovanteNome: patch.comprovanteNome || undefined }
+        : {}),
+      ...(patch.comprovanteEnviadoEm !== undefined
+        ? { comprovanteEnviadoEm: patch.comprovanteEnviadoEm || undefined }
+        : {}),
+      ...(patch.entregue !== undefined ? { entregue: patch.entregue } : {}),
       modalidades: patch.modalidades
         ? [...patch.modalidades]
         : [...current.modalidades],

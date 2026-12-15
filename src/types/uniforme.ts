@@ -16,25 +16,30 @@ export interface RegistroUniforme {
   situacao: SituacaoUniforme;
   pagamento: StatusPagamento;
   resolucaoConflito: ResolucaoConflito;
+  comprovanteUrl?: string;
+  comprovanteNome?: string;
+  comprovanteEnviadoEm?: string;
+  entregue?: boolean;
   criadoEm: string;
 }
 
 export type NovoRegistroInput = Omit<RegistroUniforme, "id" | "criadoEm">;
 
-export type AtualizacaoRegistroInput = Partial<
-  Pick<
-    RegistroUniforme,
-    | "nomeCompleto"
-    | "nomeCamisa"
-    | "telefone"
-    | "modalidades"
-    | "numero"
-    | "tamanho"
-    | "situacao"
-    | "pagamento"
-    | "resolucaoConflito"
-  >
->;
+export interface AtualizacaoRegistroInput {
+  nomeCompleto?: string;
+  nomeCamisa?: string;
+  telefone?: string;
+  modalidades?: string[];
+  numero?: string;
+  tamanho?: TamanhoUniforme;
+  situacao?: SituacaoUniforme;
+  pagamento?: StatusPagamento;
+  resolucaoConflito?: ResolucaoConflito;
+  comprovanteUrl?: string | null;
+  comprovanteNome?: string | null;
+  comprovanteEnviadoEm?: string | null;
+  entregue?: boolean;
+}
 
 export type FiltroPagamentoAdmin = "TODOS" | "JA_POSSUI" | "PENDENTE" | "PAGO";
 

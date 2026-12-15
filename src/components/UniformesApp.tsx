@@ -22,6 +22,38 @@ import type {
 
 const AUTH_SESSION_STORAGE_KEY = "pesadelo_diretoria_user";
 
+function aplicarPatchRegistro(
+  reg: RegistroUniforme,
+  patch: AtualizacaoRegistroInput,
+): RegistroUniforme {
+  return {
+    ...reg,
+    ...(patch.nomeCompleto !== undefined ? { nomeCompleto: patch.nomeCompleto } : {}),
+    ...(patch.nomeCamisa !== undefined ? { nomeCamisa: patch.nomeCamisa } : {}),
+    ...(patch.telefone !== undefined ? { telefone: patch.telefone } : {}),
+    ...(patch.numero !== undefined ? { numero: patch.numero } : {}),
+    ...(patch.tamanho !== undefined ? { tamanho: patch.tamanho } : {}),
+    ...(patch.situacao !== undefined ? { situacao: patch.situacao } : {}),
+    ...(patch.pagamento !== undefined ? { pagamento: patch.pagamento } : {}),
+    ...(patch.resolucaoConflito !== undefined
+      ? { resolucaoConflito: patch.resolucaoConflito }
+      : {}),
+    ...(patch.comprovanteUrl !== undefined
+      ? { comprovanteUrl: patch.comprovanteUrl || undefined }
+      : {}),
+    ...(patch.comprovanteNome !== undefined
+      ? { comprovanteNome: patch.comprovanteNome || undefined }
+      : {}),
+    ...(patch.comprovanteEnviadoEm !== undefined
+      ? { comprovanteEnviadoEm: patch.comprovanteEnviadoEm || undefined }
+      : {}),
+    ...(patch.entregue !== undefined ? { entregue: patch.entregue } : {}),
+    modalidades: patch.modalidades
+      ? [...patch.modalidades]
+      : [...reg.modalidades],
+  };
+}
+
 export function UniformesApp() {
   const [registros, setRegistros] = useState<RegistroUniforme[]>([]);
   const [carregandoDados, setCarregandoDados] = useState(true);
@@ -126,14 +158,7 @@ export function UniformesApp() {
     setRegistros((prev) => {
       const novaLista = prev.map((reg) => {
         const patch = patchPorId.get(reg.id);
-        if (!patch) return reg;
-        return {
-          ...reg,
-          ...patch,
-          modalidades: patch.modalidades
-            ? [...patch.modalidades]
-            : [...reg.modalidades],
-        };
+        return patch ? aplicarPatchRegistro(reg, patch) : reg;
       });
       salvarRegistrosLocais(novaLista);
       return novaLista;
@@ -178,14 +203,7 @@ export function UniformesApp() {
     setRegistros((prev) => {
       const atualizados = prev.map((reg) => {
         const patch = patchPorId.get(reg.id);
-        if (!patch) return reg;
-        return {
-          ...reg,
-          ...patch,
-          modalidades: patch.modalidades
-            ? [...patch.modalidades]
-            : [...reg.modalidades],
-        };
+        return patch ? aplicarPatchRegistro(reg, patch) : reg;
       });
       const novaLista = [registroCriado, ...atualizados];
       salvarRegistrosLocais(novaLista);

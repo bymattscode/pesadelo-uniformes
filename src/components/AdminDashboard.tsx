@@ -394,7 +394,10 @@ export function AdminDashboard({
               onDividirRegistro={onDividirRegistro}
             />
           ) : visaoAtiva === "confeccao" ? (
-            <ProductionGrid registros={registros} />
+            <ProductionGrid
+              registros={registros}
+              onAtualizarRegistro={onAtualizarRegistro}
+            />
           ) : (
             <>
               {/* Barra de busca + filtros + faixa unica de resumo */}

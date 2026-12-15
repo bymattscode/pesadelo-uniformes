@@ -85,6 +85,13 @@ export function AthleteRegistrationView({
       setErroForm("Informe o nome que será estampado nas costas da camisa.");
       return;
     }
+    const telefoneDigitos = telefone.replace(/\D/g, "");
+    if (telefoneDigitos.length < 10) {
+      setErroForm(
+        "Informe um WhatsApp válido com DDD (pelo menos 10 dígitos numéricos).",
+      );
+      return;
+    }
     if (modalidades.length === 0) {
       setErroForm("Selecione pelo menos uma modalidade.");
       return;
@@ -278,11 +285,12 @@ export function AthleteRegistrationView({
                     htmlFor="telefone"
                     className="block text-xs font-medium text-[#D4D4D8]"
                   >
-                    WhatsApp (opcional)
+                    WhatsApp *
                   </label>
                   <input
                     id="telefone"
                     type="tel"
+                    required
                     value={telefone}
                     onChange={(e) => setTelefone(e.target.value)}
                     placeholder="(61) 99999-9999"

@@ -58,18 +58,22 @@ export async function carregarRegistros(opcoes?: {
           salvarRegistrosLocais(data.registros);
           return data.registros;
         }
-        // Quando autenticado em modo localStorage, completa telefones vindos do servidor sem perder edicoes locais
+        // Quando autenticado em modo localStorage, completa dados administrativos vindos do servidor sem perder edicoes locais
         if (opcoes?.forcarServidor) {
-          const telPorId = new Map(
-            data.registros
-              .filter((r) => Boolean(r.telefone))
-              .map((r) => [r.id, r.telefone]),
-          );
-          const enriquecidos = local.map((r) =>
-            !r.telefone && telPorId.has(r.id)
-              ? { ...r, telefone: telPorId.get(r.id) }
-              : r,
-          );
+          const remotoPorId = new Map(data.registros.map((r) => [r.id, r]));
+          const enriquecidos = local.map((r) => {
+            const srv = remotoPorId.get(r.id);
+            if (!srv) return r;
+            return {
+              ...r,
+              telefone: r.telefone ?? srv.telefone,
+              comprovanteUrl: r.comprovanteUrl ?? srv.comprovanteUrl,
+              comprovanteNome: r.comprovanteNome ?? srv.comprovanteNome,
+              comprovanteEnviadoEm:
+                r.comprovanteEnviadoEm ?? srv.comprovanteEnviadoEm,
+              entregue: r.entregue ?? srv.entregue,
+            };
+          });
           salvarRegistrosLocais(enriquecidos);
           return enriquecidos;
         }

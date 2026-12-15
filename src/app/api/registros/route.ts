@@ -24,8 +24,17 @@ export async function GET() {
   const payload = session.authenticated
     ? registros
     : registros.map((r) => {
-        const { telefone: _omitTelefone, ...publico } = r;
+        const {
+          telefone: _omitTelefone,
+          comprovanteUrl: _omitCompUrl,
+          comprovanteNome: _omitCompNome,
+          comprovanteEnviadoEm: _omitCompData,
+          ...publico
+        } = r;
         void _omitTelefone;
+        void _omitCompUrl;
+        void _omitCompNome;
+        void _omitCompData;
         return publico;
       });
   const source = process.env.GOOGLE_SHEETS_SPREADSHEET_ID ? "sheets" : "memory";
@@ -41,12 +50,14 @@ export async function POST(request: NextRequest) {
   }
 
   const data = raw as Partial<NovoRegistroInput>;
+  const session = await getBoardSession();
   const nomeCompleto =
     typeof data.nomeCompleto === "string" ? data.nomeCompleto.trim() : "";
   const nomeCamisa =
     typeof data.nomeCamisa === "string" ? data.nomeCamisa.trim().toUpperCase() : "";
   const telefone =
-    typeof data.telefone === "string" ? data.telefone.trim().slice(0, 30) : undefined;
+    typeof data.telefone === "string" ? data.telefone.trim().slice(0, 30) : "";
+  const telefoneDigitos = telefone.replace(/\D/g, "");
   const numero = formatarNumeroCamisa(data.numero ?? "");
   const modalidades = Array.isArray(data.modalidades)
     ? Array.from(
@@ -70,6 +81,24 @@ export async function POST(request: NextRequest) {
       { status: 400 },
     );
   }
+  if (!session.authenticated && telefoneDigitos.length < 10) {
+    return NextResponse.json(
+      {
+        error:
+          "Informe um WhatsApp válido com DDD (pelo menos 10 dígitos numéricos).",
+      },
+      { status: 400 },
+    );
+  }
+  if (telefoneDigitos.length > 0 && telefoneDigitos.length < 10) {
+    return NextResponse.json(
+      {
+        error:
+          "Informe um WhatsApp válido com DDD (pelo menos 10 dígitos numéricos).",
+      },
+      { status: 400 },
+    );
+  }
   if (modalidades.length === 0) {
     return NextResponse.json(
       { error: "Selecione ao menos uma modalidade válida." },
@@ -90,7 +119,6 @@ export async function POST(request: NextRequest) {
   }
 
   const situacao = data.situacao as SituacaoUniforme;
-  const session = await getBoardSession();
   // Rota publica nunca aceita pagamento="PAGO" do cliente; diretoria autenticada pode preservar o status ao dividir registros
   const pagamento: StatusPagamento =
     situacao === "JA_POSSUI"
@@ -138,6 +166,7 @@ export async function POST(request: NextRequest) {
     situacao,
     pagamento,
     resolucaoConflito,
+    entregue: false,
   });
 
   return NextResponse.json({ registro }, { status: 201 });

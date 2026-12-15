@@ -15,6 +15,21 @@ import {
 const VALID_SITUACOES: SituacaoUniforme[] = ["JA_POSSUI", "VAI_COMPRAR"];
 const VALID_PAGAMENTOS: StatusPagamento[] = ["NAO_SE_APLICA", "PENDENTE", "PAGO"];
 const VALID_RESOLUCOES: ResolucaoConflito[] = ["NENHUM", "DUAS_CAMISAS", "TROCA_PENDENTE"];
+const MAX_COMPROVANTE_DATA_LENGTH = 3_200_000; // ~2 MB binario em base64
+
+function isValidComprovanteUrl(url: string): boolean {
+  if (url.length > MAX_COMPROVANTE_DATA_LENGTH) return false;
+  if (/^data:image\/(png|jpe?g|webp|gif);base64,[A-Za-z0-9+/=]+$/i.test(url)) {
+    return true;
+  }
+  if (/^data:application\/pdf;base64,[A-Za-z0-9+/=]+$/i.test(url)) {
+    return true;
+  }
+  if (/^https?:\/\/\S+$/i.test(url) && url.length <= 2048) {
+    return true;
+  }
+  return false;
+}
 
 export async function PATCH(
   request: NextRequest,
@@ -141,6 +156,51 @@ export async function PATCH(
       );
     }
     patch.resolucaoConflito = data.resolucaoConflito;
+  }
+
+  if (data.comprovanteUrl !== undefined) {
+    if (data.comprovanteUrl === null || data.comprovanteUrl === "") {
+      patch.comprovanteUrl = null;
+    } else if (
+      typeof data.comprovanteUrl === "string" &&
+      isValidComprovanteUrl(data.comprovanteUrl)
+    ) {
+      patch.comprovanteUrl = data.comprovanteUrl;
+    } else {
+      return NextResponse.json(
+        {
+          error:
+            "Comprovante inválido. Envie uma imagem (PNG, JPG, WebP, GIF), PDF (até 2 MB) ou link HTTP/HTTPS.",
+        },
+        { status: 400 },
+      );
+    }
+  }
+
+  if (data.comprovanteNome !== undefined) {
+    if (data.comprovanteNome === null || data.comprovanteNome === "") {
+      patch.comprovanteNome = null;
+    } else if (typeof data.comprovanteNome === "string") {
+      patch.comprovanteNome = data.comprovanteNome.trim().slice(0, 160);
+    }
+  }
+
+  if (data.comprovanteEnviadoEm !== undefined) {
+    if (data.comprovanteEnviadoEm === null || data.comprovanteEnviadoEm === "") {
+      patch.comprovanteEnviadoEm = null;
+    } else if (typeof data.comprovanteEnviadoEm === "string") {
+      patch.comprovanteEnviadoEm = data.comprovanteEnviadoEm.trim().slice(0, 40);
+    }
+  }
+
+  if (data.entregue !== undefined) {
+    if (typeof data.entregue !== "boolean") {
+      return NextResponse.json(
+        { error: "Status de entrega inválido." },
+        { status: 400 },
+      );
+    }
+    patch.entregue = data.entregue;
   }
 
   const repo = getRegistrosRepository();
