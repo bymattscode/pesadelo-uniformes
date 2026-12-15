@@ -144,51 +144,143 @@ body {
   background: rgba(255, 255, 255, 0.22);
 }
 
-/* Animacoes da SplashScreen de abertura */
-@keyframes splash-logo-in {
+/* ==========================================================================
+   SplashScreen Obsidian Dark Premium - 4-Beat Choreography & Atmosphere
+   ========================================================================== */
+
+/* Grade arquitetonica ultra-sutil mascarada radialmente para o centro */
+.splash-arch-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 48px 48px;
+  -webkit-mask-image: radial-gradient(
+    ellipse 64% 58% at 50% 46%,
+    rgba(0, 0, 0, 1) 12%,
+    rgba(0, 0, 0, 0.35) 48%,
+    transparent 78%
+  );
+  mask-image: radial-gradient(
+    ellipse 64% 58% at 50% 46%,
+    rgba(0, 0, 0, 1) 12%,
+    rgba(0, 0, 0, 0.35) 48%,
+    transparent 78%
+  );
+}
+
+/* Textura sutil de grao fotografico via SVG inline (zero rede externa) */
+.splash-noise-layer {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 180px 180px;
+}
+
+/* Beat 1: Entrada do escudo com desfoque optico e escala precisa */
+@keyframes splash-crest-in {
   0% {
     opacity: 0;
-    transform: scale(0.9);
+    filter: blur(10px);
+    transform: scale(0.92);
   }
   100% {
     opacity: 1;
+    filter: blur(0px);
     transform: scale(1);
   }
 }
 
-@keyframes splash-reveal-x {
+/* Beat 1: Reflexo de luz unico passando sobre o emblema (100% GPU transform) */
+@keyframes splash-crest-sweep {
   0% {
     opacity: 0;
-    clip-path: inset(0 100% 0 0);
-    transform: translateY(6px);
+    transform: translateX(-180%) rotate(-24deg);
+  }
+  16% {
+    opacity: 1;
+  }
+  82% {
+    opacity: 0.9;
   }
   100% {
-    opacity: 1;
-    clip-path: inset(0 0 0 0);
-    transform: translateY(0);
+    opacity: 0;
+    transform: translateX(260%) rotate(-24deg);
   }
 }
 
-@keyframes splash-fade-up {
+/* Beat 2: Divisores hairline expandindo do centro para fora */
+@keyframes splash-hairline-expand {
   0% {
     opacity: 0;
-    transform: translateY(6px);
+    transform: scaleX(0);
   }
   100% {
     opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes splash-progress-fill {
-  0% {
-    transform: scaleX(0.06);
-  }
-  70% {
-    transform: scaleX(0.84);
-  }
-  100% {
     transform: scaleX(1);
+  }
+}
+
+@keyframes splash-eyebrow-in {
+  0% {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Beat 3: Revelacao por mascara vertical palavra por palavra */
+@keyframes splash-word-rise {
+  0% {
+    opacity: 0;
+    transform: translateY(108%);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0%);
+  }
+}
+
+/* Beat 3: Brilho metalico diagonal unico sobre a palavra Pesadelo */
+@keyframes splash-word-shimmer {
+  0% {
+    opacity: 0;
+    clip-path: polygon(-36% 0%, -10% 0%, -32% 100%, -58% 100%);
+  }
+  12% {
+    opacity: 0.95;
+  }
+  88% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    clip-path: polygon(132% 0%, 158% 0%, 136% 100%, 110% 100%);
+  }
+}
+
+/* Beat 4: Entrada da trilha de progresso e legenda */
+@keyframes splash-beat-up {
+  0% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes splash-dot-pulse {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(0.88);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.12);
   }
 }
 
@@ -201,34 +293,150 @@ body {
   }
 }
 
-.splash-logo-in {
-  animation: splash-logo-in 650ms cubic-bezier(0.16, 1, 0.3, 1) both;
+.splash-crest-in {
+  animation: splash-crest-in 780ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
-.splash-reveal-x {
-  animation: splash-reveal-x 760ms cubic-bezier(0.16, 1, 0.3, 1) 180ms both;
+.splash-crest-sweep {
+  animation: splash-crest-sweep 920ms cubic-bezier(0.22, 1, 0.36, 1) 460ms both;
 }
 
-.splash-fade-up {
-  animation: splash-fade-up 600ms ease-out 360ms both;
+.splash-hairline-left {
+  transform-origin: right center;
+  animation: splash-hairline-expand 680ms cubic-bezier(0.16, 1, 0.3, 1) 240ms both;
 }
 
-.splash-progress-fill {
+.splash-hairline-right {
   transform-origin: left center;
-  animation: splash-progress-fill 1100ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: splash-hairline-expand 680ms cubic-bezier(0.16, 1, 0.3, 1) 240ms both;
+}
+
+.splash-eyebrow-in {
+  animation: splash-eyebrow-in 620ms cubic-bezier(0.16, 1, 0.3, 1) 260ms both;
+}
+
+.splash-word-1 {
+  animation: splash-word-rise 680ms cubic-bezier(0.16, 1, 0.3, 1) 360ms both;
+}
+
+.splash-word-2 {
+  animation: splash-word-rise 680ms cubic-bezier(0.16, 1, 0.3, 1) 440ms both;
+}
+
+.splash-word-3 {
+  animation: splash-word-rise 720ms cubic-bezier(0.16, 1, 0.3, 1) 520ms both;
+}
+
+.splash-pesadelo-metallic {
+  background-image: linear-gradient(
+    112deg,
+    #be1e56 0%,
+    #f43f5e 36%,
+    #fda4af 50%,
+    #e11d48 66%,
+    #9f1239 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.splash-pesadelo-shimmer {
+  background-image: linear-gradient(
+    to bottom,
+    #ffffff 0%,
+    #ffe4e6 55%,
+    #fda4af 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: splash-word-shimmer 860ms cubic-bezier(0.25, 0.46, 0.45, 0.94) 880ms both;
+}
+
+.splash-beat-4 {
+  animation: splash-beat-up 620ms cubic-bezier(0.16, 1, 0.3, 1) 580ms both;
+}
+
+.splash-dot-pulse {
+  animation: splash-dot-pulse 1500ms ease-in-out infinite;
+}
+
+/* Saida coordenada da SplashScreen e entrada de profundidade da pagina principal */
+.splash-backdrop {
+  transition: opacity 500ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.splash-content-exit {
+  transition:
+    opacity 500ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 500ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.splash-content-exiting {
+  opacity: 0;
+  transform: translateY(-12px) scale(1.03);
+}
+
+/* Aplicado SOMENTE enquanto a splash esta montada; removido apos desmontar para preservar position: sticky */
+.app-stage-hidden {
+  opacity: 0;
+  transform: scale(0.986);
+}
+
+.app-stage-revealing {
+  opacity: 1;
+  transform: scale(1);
+  transition:
+    opacity 500ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 500ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .splash-logo-in,
-  .splash-reveal-x,
-  .splash-fade-up {
-    animation: splash-simple-fade 300ms ease-out both;
-    clip-path: none;
+  .splash-crest-in,
+  .splash-hairline-left,
+  .splash-hairline-right,
+  .splash-eyebrow-in,
+  .splash-word-1,
+  .splash-word-2,
+  .splash-word-3,
+  .splash-beat-4 {
+    animation: splash-simple-fade 260ms ease-out both;
+    filter: none;
     transform: none;
   }
 
-  .splash-progress-fill {
-    animation: splash-simple-fade 300ms ease-out both;
-    transform: scaleX(1);
+  .splash-crest-sweep,
+  .splash-pesadelo-shimmer {
+    animation: none;
+    opacity: 0;
+  }
+
+  .splash-dot-pulse {
+    animation: none;
+  }
+
+  .splash-backdrop {
+    transition: opacity 260ms ease-out;
+  }
+
+  .splash-content-exit {
+    transition: opacity 260ms ease-out;
+  }
+
+  .splash-content-exiting {
+    opacity: 0;
+    transform: none;
+  }
+
+  .app-stage-hidden {
+    opacity: 0;
+    transform: none;
+  }
+
+  .app-stage-revealing {
+    opacity: 1;
+    transform: none;
+    transition: opacity 260ms ease-out;
   }
 }

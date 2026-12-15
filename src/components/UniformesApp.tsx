@@ -22,8 +22,11 @@ import type {
 } from "@/types/uniforme";
 
 const AUTH_SESSION_STORAGE_KEY = "pesadelo_diretoria_user";
-const SPLASH_MIN_DURATION_MS = 1100;
+const SPLASH_MIN_DURATION_MS = 1500;
+const SPLASH_READY_MIN_ELAPSED_MS = 960;
+const SPLASH_READY_HOLD_MS = 380;
 const SPLASH_FADE_OUT_MS = 500;
+const SPLASH_REDUCED_FADE_OUT_MS = 260;
 
 function aplicarPatchRegistro(
   reg: RegistroUniforme,
@@ -61,6 +64,7 @@ export function UniformesApp() {
   const [registros, setRegistros] = useState<RegistroUniforme[]>([]);
   const [splashVisible, setSplashVisible] = useState(true);
   const [splashExiting, setSplashExiting] = useState(false);
+  const [splashReady, setSplashReady] = useState(false);
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [usuarioDiretoria, setUsuarioDiretoria] = useState("pesadelo");
   const [activeView, setActiveView] = useState<"public" | "admin">("public");
@@ -72,54 +76,95 @@ export function UniformesApp() {
 
     async function inicializar() {
       const inicio = Date.now();
+      const prefersReducedMotion =
+        typeof window !== "undefined" &&
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-      // Valida sessao da diretoria via cookie HttpOnly antes de carregar dados completos
-      let autenticado = false;
+      const minDurationMs = prefersReducedMotion ? 600 : SPLASH_MIN_DURATION_MS;
+      const readyMinElapsedMs = prefersReducedMotion
+        ? 180
+        : SPLASH_READY_MIN_ELAPSED_MS;
+      const readyHoldMs = prefersReducedMotion ? 200 : SPLASH_READY_HOLD_MS;
+      const fadeOutMs = prefersReducedMotion
+        ? SPLASH_REDUCED_FADE_OUT_MS
+        : SPLASH_FADE_OUT_MS;
+
       try {
-        const res = await fetch("/api/auth", { cache: "no-store" });
-        if (res.ok) {
-          const data = (await res.json()) as {
-            authenticated?: boolean;
-            user?: string;
-          };
-          if (ativo && data.authenticated) {
-            autenticado = true;
-            const user = data.user ?? "pesadelo";
-            setIsAuthenticated(true);
-            setUsuarioDiretoria(user);
-            try {
-              window.sessionStorage.setItem(AUTH_SESSION_STORAGE_KEY, user);
-            } catch {
-              // Ignora erro de sessionStorage
-            }
-          } else if (ativo) {
-            try {
-              window.sessionStorage.removeItem(AUTH_SESSION_STORAGE_KEY);
-            } catch {
-              // Ignora erro de sessionStorage
+        // Valida sessao da diretoria via cookie HttpOnly com timeout limitado
+        let autenticado = false;
+        const authController = new AbortController();
+        const authTimeout = setTimeout(() => authController.abort(), 4000);
+        try {
+          const res = await fetch("/api/auth", {
+            cache: "no-store",
+            signal: authController.signal,
+          });
+          if (res.ok) {
+            const data = (await res.json()) as {
+              authenticated?: boolean;
+              user?: string;
+            };
+            if (ativo && data.authenticated) {
+              autenticado = true;
+              const user = data.user ?? "pesadelo";
+              setIsAuthenticated(true);
+              setUsuarioDiretoria(user);
+              try {
+                window.sessionStorage.setItem(AUTH_SESSION_STORAGE_KEY, user);
+              } catch {
+                // Ignora erro de sessionStorage
+              }
+            } else if (ativo) {
+              try {
+                window.sessionStorage.removeItem(AUTH_SESSION_STORAGE_KEY);
+              } catch {
+                // Ignora erro de sessionStorage
+              }
             }
           }
+        } catch {
+          // Sem bypass de autenticacao em caso de falha ou timeout de rede
+        } finally {
+          clearTimeout(authTimeout);
         }
+
+        const lista = await carregarRegistros({ forcarServidor: autenticado });
+        if (!ativo) return;
+        setRegistros(lista);
       } catch {
-        // Sem bypass de autenticacao em caso de falha de rede
+        // Garante que a splash nunca fique travada por erro inesperado
+      } finally {
+        if (ativo) {
+          // Garante leitura do estado de sincronizacao antes de sinalizar conclusao
+          const decorridoAteDados = Date.now() - inicio;
+          const esperaAteReady = Math.max(0, readyMinElapsedMs - decorridoAteDados);
+          if (esperaAteReady > 0) {
+            await new Promise((resolve) => setTimeout(resolve, esperaAteReady));
+          }
+
+          if (ativo) {
+            setSplashReady(true);
+
+            // Garante tempo minimo total e janela limpa para exibir "Tudo pronto"
+            const decorridoAposReady = Date.now() - inicio;
+            const restante = Math.max(
+              readyHoldMs,
+              minDurationMs - decorridoAposReady,
+            );
+            if (restante > 0) {
+              await new Promise((resolve) => setTimeout(resolve, restante));
+            }
+          }
+
+          if (ativo) {
+            setSplashExiting(true);
+            // Fallback de seguranca alem do onTransitionEnd da splash
+            fadeTimeoutId = setTimeout(() => {
+              if (ativo) setSplashVisible(false);
+            }, fadeOutMs + 100);
+          }
+        }
       }
-
-      const lista = await carregarRegistros({ forcarServidor: autenticado });
-      if (!ativo) return;
-      setRegistros(lista);
-
-      // Garante tempo minimo de exibicao para completar a abertura sem piscar
-      const decorrido = Date.now() - inicio;
-      const restante = Math.max(0, SPLASH_MIN_DURATION_MS - decorrido);
-      if (restante > 0) {
-        await new Promise((resolve) => setTimeout(resolve, restante));
-      }
-      if (!ativo) return;
-
-      setSplashExiting(true);
-      fadeTimeoutId = setTimeout(() => {
-        if (ativo) setSplashVisible(false);
-      }, SPLASH_FADE_OUT_MS);
     }
 
     void inicializar();
@@ -301,6 +346,12 @@ export function UniformesApp() {
     setActiveView("public");
   }
 
+  const stageRevealClass = !splashVisible
+    ? ""
+    : splashExiting
+      ? "app-stage-revealing"
+      : "app-stage-hidden";
+
   return (
     <div className="relative flex min-h-screen flex-col bg-[#050507] text-[#F4F4F6]">
       {/* Iluminacao ambiente fixa combinando carmim Pesadelo e roxo-ameixa escuro */}
@@ -313,41 +364,51 @@ export function UniformesApp() {
         }}
       />
 
-      <Header
-        isAuthenticated={isAuthenticated}
-        activeView={activeView}
-        unresolvedConflictsCount={resumoConflitos.totalAtivos}
-        onSecretTrigger={handleSecretTrigger}
-        onChangeView={setActiveView}
-        onLogout={handleLogout}
-      />
+      <div
+        inert={splashVisible && !splashExiting}
+        className={`flex flex-1 flex-col ${stageRevealClass}`.trim()}
+      >
+        <Header
+          isAuthenticated={isAuthenticated}
+          activeView={activeView}
+          unresolvedConflictsCount={resumoConflitos.totalAtivos}
+          onSecretTrigger={handleSecretTrigger}
+          onChangeView={setActiveView}
+          onLogout={handleLogout}
+        />
 
-      <div className="relative z-10 flex-1">
-        {activeView === "admin" && isAuthenticated ? (
-          <AdminDashboard
-            registros={registros}
-            usuarioDiretoria={usuarioDiretoria}
-            onAtualizarRegistro={handleAtualizar}
-            onAtualizarVarios={handleAtualizarVarios}
-            onDividirRegistro={handleDividirRegistro}
-            onRemoverRegistro={handleRemover}
-          />
-        ) : (
-          <AthleteRegistrationView
-            registros={registros}
-            onRegistrar={handleRegistrar}
-          />
-        )}
+        <div className="relative z-10 flex-1">
+          {activeView === "admin" && isAuthenticated ? (
+            <AdminDashboard
+              registros={registros}
+              usuarioDiretoria={usuarioDiretoria}
+              onAtualizarRegistro={handleAtualizar}
+              onAtualizarVarios={handleAtualizarVarios}
+              onDividirRegistro={handleDividirRegistro}
+              onRemoverRegistro={handleRemover}
+            />
+          ) : (
+            <AthleteRegistrationView
+              registros={registros}
+              onRegistrar={handleRegistrar}
+            />
+          )}
+        </div>
+
+        <footer className="relative z-10 mt-10 border-t border-white/[0.06] bg-[#050507]/80">
+          <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-2 px-4 py-4 text-xs text-[#71717A] sm:px-6">
+            <span>Atlética Pesadelo • AAAEFGA (Universidade de Brasília - Campus Gama)</span>
+            <span>Sistema de Gestão de Uniformes</span>
+          </div>
+        </footer>
       </div>
 
-      <SplashScreen visible={splashVisible} exiting={splashExiting} />
-
-      <footer className="relative z-10 mt-10 border-t border-white/[0.06] bg-[#050507]/80">
-        <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-2 px-4 py-4 text-xs text-[#71717A] sm:px-6">
-          <span>Atlética Pesadelo • AAAEFGA (Universidade de Brasília - Campus Gama)</span>
-          <span>Sistema de Gestão de Uniformes</span>
-        </div>
-      </footer>
+      <SplashScreen
+        visible={splashVisible}
+        exiting={splashExiting}
+        ready={splashReady}
+        onExited={() => setSplashVisible(false)}
+      />
 
       <BoardLoginModal
         open={loginModalOpen}

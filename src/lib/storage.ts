@@ -45,8 +45,13 @@ export async function carregarRegistros(opcoes?: {
 }): Promise<RegistroUniforme[]> {
   const local = lerRegistrosLocais();
 
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(), 6000);
   try {
-    const res = await fetch("/api/registros", { cache: "no-store" });
+    const res = await fetch("/api/registros", {
+      cache: "no-store",
+      signal: controller.signal,
+    });
     if (res.ok) {
       const data = (await res.json()) as {
         registros?: RegistroUniforme[];
@@ -85,7 +90,9 @@ export async function carregarRegistros(opcoes?: {
       }
     }
   } catch {
-    // Fallback para localStorage/seed caso offline
+    // Fallback para localStorage/seed caso offline ou timeout
+  } finally {
+    clearTimeout(timeoutId);
   }
 
   if (local && local.length > 0) {
