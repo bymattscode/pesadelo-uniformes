@@ -52,14 +52,19 @@ export async function carregarRegistros(opcoes?: {
         registros?: RegistroUniforme[];
         source?: "memory" | "sheets";
       };
-      if (Array.isArray(data.registros) && data.registros.length > 0) {
-        // Quando Google Sheets estiver plugado (source === "sheets") ou sem dados locais, servidor e autoritativo
-        if (data.source === "sheets" || !local || local.length === 0) {
+      if (Array.isArray(data.registros)) {
+        // Quando Google Sheets estiver ativo, o servidor e sempre autoritativo (inclusive planilha vazia, sem seed)
+        if (data.source === "sheets") {
+          salvarRegistrosLocais(data.registros);
+          return data.registros;
+        }
+        // Em modo local/memoria, usa dados do servidor se nao houver cache local
+        if (data.registros.length > 0 && (!local || local.length === 0)) {
           salvarRegistrosLocais(data.registros);
           return data.registros;
         }
         // Quando autenticado em modo localStorage, completa dados administrativos vindos do servidor sem perder edicoes locais
-        if (opcoes?.forcarServidor) {
+        if (opcoes?.forcarServidor && local && local.length > 0) {
           const remotoPorId = new Map(data.registros.map((r) => [r.id, r]));
           const enriquecidos = local.map((r) => {
             const srv = remotoPorId.get(r.id);
@@ -137,7 +142,7 @@ export async function enviarCriacaoRegistro(
 export async function sincronizarAtualizacaoRemota(
   id: string,
   patch: AtualizacaoRegistroInput,
-): Promise<void> {
+): Promise<RegistroUniforme | null> {
   const res = await fetch(`/api/registros/${encodeURIComponent(id)}`, {
     method: "PATCH",
     headers: { "Content-Type": "application/json" },
@@ -146,10 +151,17 @@ export async function sincronizarAtualizacaoRemota(
   if (res.status === 401) {
     throw new AuthExpiredError();
   }
-  if (!res.ok && res.status !== 404) {
+  if (res.status === 404) {
+    return null;
+  }
+  if (!res.ok) {
     const errData = (await res.json().catch(() => ({}))) as { error?: string };
     throw new Error(errData.error ?? "Falha ao atualizar registro.");
   }
+  const data = (await res.json().catch(() => ({}))) as {
+    registro?: RegistroUniforme;
+  };
+  return data.registro ?? null;
 }
 
 export async function sincronizarRemocaoRemota(id: string): Promise<void> {

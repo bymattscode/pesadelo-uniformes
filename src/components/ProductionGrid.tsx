@@ -43,6 +43,26 @@ function formatDateTimePtBr(iso?: string): string {
   });
 }
 
+function extractGoogleDriveFileId(url: string): string | null {
+  const fileMatch = url.match(
+    /^https?:\/\/drive\.google\.com\/file\/d\/([A-Za-z0-9_-]+)/i,
+  );
+  if (fileMatch?.[1]) return fileMatch[1];
+
+  try {
+    const parsed = new URL(url);
+    if (parsed.hostname.toLowerCase() === "drive.google.com") {
+      const idParam = parsed.searchParams.get("id");
+      if (idParam && /^[A-Za-z0-9_-]+$/.test(idParam)) {
+        return idParam;
+      }
+    }
+  } catch {
+    // Nao e URL valida
+  }
+  return null;
+}
+
 function isPdfDataUrl(url: string, nome?: string): boolean {
   return (
     url.startsWith("data:application/pdf") ||
@@ -734,57 +754,111 @@ export function ProductionGrid({
               </div>
 
               <div className="flex flex-1 flex-col items-center justify-center overflow-auto bg-[#060609] p-5">
-                {isPdfDataUrl(
-                  registroModal.comprovanteUrl,
-                  registroModal.comprovanteNome,
-                ) ? (
-                  <div className="flex w-full flex-col items-center gap-3">
-                    <iframe
-                      src={registroModal.comprovanteUrl}
-                      title={`Comprovante PDF de ${registroModal.nomeCompleto}`}
-                      className="h-[60vh] w-full rounded-lg border border-white/[0.08] bg-white"
-                    />
-                    <div className="flex w-full justify-end">
+                {(() => {
+                  const driveFileId = extractGoogleDriveFileId(
+                    registroModal.comprovanteUrl,
+                  );
+                  if (driveFileId) {
+                    return (
+                      <div className="flex w-full flex-col items-center gap-3">
+                        <iframe
+                          src={`https://drive.google.com/file/d/${driveFileId}/preview`}
+                          title={`Comprovante no Google Drive de ${registroModal.nomeCompleto}`}
+                          allow="autoplay"
+                          className="h-[60vh] w-full rounded-lg border border-white/[0.08] bg-[#0B0D13]"
+                        />
+                        <div className="flex w-full justify-end">
+                          <a
+                            href={registroModal.comprovanteUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1.5 rounded-lg border border-white/[0.1] bg-[#09090D] px-3 py-1.5 text-xs font-medium text-[#E4E4E7] transition-colors hover:border-[#C22354]/60 hover:text-white"
+                          >
+                            <span>Abrir no Google Drive</span>
+                            <svg
+                              className="h-3.5 w-3.5"
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              stroke="currentColor"
+                              strokeWidth="2"
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                              aria-hidden="true"
+                            >
+                              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                              <polyline points="15 3 21 3 21 9" />
+                              <line x1="10" y1="14" x2="21" y2="3" />
+                            </svg>
+                          </a>
+                        </div>
+                      </div>
+                    );
+                  }
+
+                  if (
+                    isPdfDataUrl(
+                      registroModal.comprovanteUrl,
+                      registroModal.comprovanteNome,
+                    )
+                  ) {
+                    return (
+                      <div className="flex w-full flex-col items-center gap-3">
+                        <iframe
+                          src={registroModal.comprovanteUrl}
+                          title={`Comprovante PDF de ${registroModal.nomeCompleto}`}
+                          className="h-[60vh] w-full rounded-lg border border-white/[0.08] bg-white"
+                        />
+                        <div className="flex w-full justify-end">
+                          <a
+                            href={registroModal.comprovanteUrl}
+                            download={
+                              registroModal.comprovanteNome || "comprovante.pdf"
+                            }
+                            className="rounded-lg border border-white/[0.1] bg-[#09090D] px-3 py-1.5 text-xs font-medium text-[#E4E4E7] hover:border-[#C22354]/60 hover:text-white"
+                          >
+                            Baixar PDF
+                          </a>
+                        </div>
+                      </div>
+                    );
+                  }
+
+                  if (isImageDataUrl(registroModal.comprovanteUrl)) {
+                    return (
+                      <div className="flex flex-col items-center justify-center gap-3">
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img
+                          src={registroModal.comprovanteUrl}
+                          alt={`Comprovante de pagamento de ${registroModal.nomeCompleto}`}
+                          className="max-h-[60vh] w-auto rounded-lg border border-white/[0.08] object-contain"
+                        />
+                        <a
+                          href={registroModal.comprovanteUrl}
+                          download={registroModal.comprovanteNome || "comprovante"}
+                          className="text-xs text-[#A1A1AA] hover:text-white hover:underline"
+                        >
+                          Baixar imagem original
+                        </a>
+                      </div>
+                    );
+                  }
+
+                  return (
+                    <div className="w-full rounded-lg border border-white/[0.08] bg-[#09090D] p-5 text-center text-xs">
+                      <p className="text-[#D4D4D8]">
+                        Comprovante vinculado como link externo:
+                      </p>
                       <a
                         href={registroModal.comprovanteUrl}
-                        download={registroModal.comprovanteNome || "comprovante.pdf"}
-                        className="rounded-lg border border-white/[0.1] bg-[#09090D] px-3 py-1.5 text-xs font-medium text-[#E4E4E7] hover:border-[#C22354]/60 hover:text-white"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="mt-2 inline-block break-all text-[#F472B6] hover:underline"
                       >
-                        Baixar PDF
+                        {registroModal.comprovanteUrl}
                       </a>
                     </div>
-                  </div>
-                ) : isImageDataUrl(registroModal.comprovanteUrl) ? (
-                  <div className="flex flex-col items-center justify-center gap-3">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={registroModal.comprovanteUrl}
-                      alt={`Comprovante de pagamento de ${registroModal.nomeCompleto}`}
-                      className="max-h-[60vh] w-auto rounded-lg border border-white/[0.08] object-contain"
-                    />
-                    <a
-                      href={registroModal.comprovanteUrl}
-                      download={registroModal.comprovanteNome || "comprovante"}
-                      className="text-xs text-[#A1A1AA] hover:text-white hover:underline"
-                    >
-                      Baixar imagem original
-                    </a>
-                  </div>
-                ) : (
-                  <div className="w-full rounded-lg border border-white/[0.08] bg-[#09090D] p-5 text-center text-xs">
-                    <p className="text-[#D4D4D8]">
-                      Comprovante vinculado como link externo:
-                    </p>
-                    <a
-                      href={registroModal.comprovanteUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="mt-2 inline-block break-all text-[#F472B6] hover:underline"
-                    >
-                      {registroModal.comprovanteUrl}
-                    </a>
-                  </div>
-                )}
+                  );
+                })()}
               </div>
 
               <div className="flex shrink-0 flex-wrap items-center justify-between gap-2 border-t border-white/[0.06] px-5 py-3.5">

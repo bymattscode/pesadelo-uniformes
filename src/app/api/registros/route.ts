@@ -2,7 +2,10 @@ import { NextResponse, type NextRequest } from "next/server";
 import { MODALIDADE_BY_ID } from "@/config/modalidades";
 import { getBoardSession } from "@/lib/auth";
 import { avaliarNumeroNaGrade, formatarNumeroCamisa } from "@/lib/conflicts";
-import { getRegistrosRepository } from "@/lib/registros-repo";
+import {
+  getRegistrosRepository,
+  isGoogleSheetsConfigured,
+} from "@/lib/registros-repo";
 import {
   TAMANHOS_UNIFORME,
   type NovoRegistroInput,
@@ -16,29 +19,35 @@ const VALID_SITUACOES: SituacaoUniforme[] = ["JA_POSSUI", "VAI_COMPRAR"];
 const VALID_PAGAMENTOS: StatusPagamento[] = ["NAO_SE_APLICA", "PENDENTE", "PAGO"];
 
 export async function GET() {
-  const [repo, session] = await Promise.all([
-    Promise.resolve(getRegistrosRepository()),
-    getBoardSession(),
-  ]);
-  const registros = await repo.list();
-  const payload = session.authenticated
-    ? registros
-    : registros.map((r) => {
-        const {
-          telefone: _omitTelefone,
-          comprovanteUrl: _omitCompUrl,
-          comprovanteNome: _omitCompNome,
-          comprovanteEnviadoEm: _omitCompData,
-          ...publico
-        } = r;
-        void _omitTelefone;
-        void _omitCompUrl;
-        void _omitCompNome;
-        void _omitCompData;
-        return publico;
-      });
-  const source = process.env.GOOGLE_SHEETS_SPREADSHEET_ID ? "sheets" : "memory";
-  return NextResponse.json({ registros: payload, source }, { status: 200 });
+  try {
+    const [repo, session] = await Promise.all([
+      Promise.resolve(getRegistrosRepository()),
+      getBoardSession(),
+    ]);
+    const registros = await repo.list();
+    const payload = session.authenticated
+      ? registros
+      : registros.map((r) => {
+          const {
+            telefone: _omitTelefone,
+            comprovanteUrl: _omitCompUrl,
+            comprovanteNome: _omitCompNome,
+            comprovanteEnviadoEm: _omitCompData,
+            ...publico
+          } = r;
+          void _omitTelefone;
+          void _omitCompUrl;
+          void _omitCompNome;
+          void _omitCompData;
+          return publico;
+        });
+    const source = isGoogleSheetsConfigured() ? "sheets" : "memory";
+    return NextResponse.json({ registros: payload, source }, { status: 200 });
+  } catch (err) {
+    const message =
+      err instanceof Error ? err.message : "Erro ao consultar registros.";
+    return NextResponse.json({ error: message }, { status: 502 });
+  }
 }
 
 export async function POST(request: NextRequest) {
@@ -129,45 +138,51 @@ export async function POST(request: NextRequest) {
         ? (data.pagamento as StatusPagamento)
         : "PENDENTE";
 
-  const repo = getRegistrosRepository();
-  const existentes = await repo.list();
-  const avaliacao = avaliarNumeroNaGrade(numero, modalidades, existentes);
+  try {
+    const repo = getRegistrosRepository();
+    const existentes = await repo.list();
+    const avaliacao = avaliarNumeroNaGrade(numero, modalidades, existentes);
 
-  if (avaliacao.estado === "OCUPADO" && situacao === "VAI_COMPRAR") {
-    return NextResponse.json(
-      { error: `O número #${numero} já está ocupado nas modalidades selecionadas.` },
-      { status: 409 },
-    );
-  }
-
-  let resolucaoConflito: ResolucaoConflito = "NENHUM";
-  if (avaliacao.estado === "CONFLITO_MULTI") {
-    if (data.resolucaoConflito !== "DUAS_CAMISAS") {
+    if (avaliacao.estado === "OCUPADO" && situacao === "VAI_COMPRAR") {
       return NextResponse.json(
-        {
-          error:
-            "Conflito multi-modalidade: escolha outro número ou confirme a compra de 2 camisas separadas.",
-        },
+        { error: `O número #${numero} já está ocupado nas modalidades selecionadas.` },
         { status: 409 },
       );
     }
-    resolucaoConflito = "DUAS_CAMISAS";
-  } else if (avaliacao.estado === "OCUPADO" && situacao === "JA_POSSUI") {
-    resolucaoConflito = "TROCA_PENDENTE";
+
+    let resolucaoConflito: ResolucaoConflito = "NENHUM";
+    if (avaliacao.estado === "CONFLITO_MULTI") {
+      if (data.resolucaoConflito !== "DUAS_CAMISAS") {
+        return NextResponse.json(
+          {
+            error:
+              "Conflito multi-modalidade: escolha outro número ou confirme a compra de 2 camisas separadas.",
+          },
+          { status: 409 },
+        );
+      }
+      resolucaoConflito = "DUAS_CAMISAS";
+    } else if (avaliacao.estado === "OCUPADO" && situacao === "JA_POSSUI") {
+      resolucaoConflito = "TROCA_PENDENTE";
+    }
+
+    const registro = await repo.create({
+      nomeCompleto,
+      nomeCamisa,
+      telefone: telefone || undefined,
+      modalidades,
+      numero,
+      tamanho: data.tamanho as TamanhoUniforme,
+      situacao,
+      pagamento,
+      resolucaoConflito,
+      entregue: false,
+    });
+
+    return NextResponse.json({ registro }, { status: 201 });
+  } catch (err) {
+    const message =
+      err instanceof Error ? err.message : "Erro ao salvar registro.";
+    return NextResponse.json({ error: message }, { status: 502 });
   }
-
-  const registro = await repo.create({
-    nomeCompleto,
-    nomeCamisa,
-    telefone: telefone || undefined,
-    modalidades,
-    numero,
-    tamanho: data.tamanho as TamanhoUniforme,
-    situacao,
-    pagamento,
-    resolucaoConflito,
-    entregue: false,
-  });
-
-  return NextResponse.json({ registro }, { status: 201 });
 }

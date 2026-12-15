@@ -140,9 +140,10 @@ export function UniformesApp() {
   ) {
     if (updates.length === 0) return;
 
-    // Primeiro sincroniza com a API para respeitar validacao e cookie da Diretoria
+    // Primeiro sincroniza com a API para respeitar validacao, cookie da Diretoria e URLs retornadas (ex: Google Drive)
+    let atualizadosRemotos: (RegistroUniforme | null)[];
     try {
-      await Promise.all(
+      atualizadosRemotos = await Promise.all(
         updates.map(({ id, patch }) => sincronizarAtualizacaoRemota(id, patch)),
       );
     } catch (err) {
@@ -155,8 +156,14 @@ export function UniformesApp() {
 
     // Atualiza todos os registros atomicamente em uma unica transicao de estado + localStorage
     const patchPorId = new Map(updates.map((u) => [u.id, u.patch]));
+    const remotoPorId = new Map<string, RegistroUniforme>();
+    for (const r of atualizadosRemotos) {
+      if (r) remotoPorId.set(r.id, r);
+    }
     setRegistros((prev) => {
       const novaLista = prev.map((reg) => {
+        const remoto = remotoPorId.get(reg.id);
+        if (remoto) return remoto;
         const patch = patchPorId.get(reg.id);
         return patch ? aplicarPatchRegistro(reg, patch) : reg;
       });
@@ -186,8 +193,9 @@ export function UniformesApp() {
       { id: registroOriginalId, patch: patchOriginal },
       ...patchesIrmaos,
     ];
+    let atualizadosRemotos: (RegistroUniforme | null)[];
     try {
-      await Promise.all(
+      atualizadosRemotos = await Promise.all(
         updates.map(({ id, patch }) => sincronizarAtualizacaoRemota(id, patch)),
       );
     } catch (err) {
@@ -200,8 +208,14 @@ export function UniformesApp() {
 
     // 3. Atualiza estado e localStorage atomicamente sem recarregar a pagina
     const patchPorId = new Map(updates.map((u) => [u.id, u.patch]));
+    const remotoPorId = new Map<string, RegistroUniforme>();
+    for (const r of atualizadosRemotos) {
+      if (r) remotoPorId.set(r.id, r);
+    }
     setRegistros((prev) => {
       const atualizados = prev.map((reg) => {
+        const remoto = remotoPorId.get(reg.id);
+        if (remoto) return remoto;
         const patch = patchPorId.get(reg.id);
         return patch ? aplicarPatchRegistro(reg, patch) : reg;
       });

@@ -203,13 +203,19 @@ export async function PATCH(
     patch.entregue = data.entregue;
   }
 
-  const repo = getRegistrosRepository();
-  const updated = await repo.update(id, patch);
-  if (!updated) {
-    return NextResponse.json({ error: "Registro não encontrado." }, { status: 404 });
-  }
+  try {
+    const repo = getRegistrosRepository();
+    const updated = await repo.update(id, patch);
+    if (!updated) {
+      return NextResponse.json({ error: "Registro não encontrado." }, { status: 404 });
+    }
 
-  return NextResponse.json({ registro: updated }, { status: 200 });
+    return NextResponse.json({ registro: updated }, { status: 200 });
+  } catch (err) {
+    const message =
+      err instanceof Error ? err.message : "Erro ao atualizar registro.";
+    return NextResponse.json({ error: message }, { status: 502 });
+  }
 }
 
 export async function DELETE(
@@ -225,11 +231,17 @@ export async function DELETE(
   }
 
   const { id } = await ctx.params;
-  const repo = getRegistrosRepository();
-  const removed = await repo.remove(id);
-  if (!removed) {
-    return NextResponse.json({ error: "Registro não encontrado." }, { status: 404 });
-  }
+  try {
+    const repo = getRegistrosRepository();
+    const removed = await repo.remove(id);
+    if (!removed) {
+      return NextResponse.json({ error: "Registro não encontrado." }, { status: 404 });
+    }
 
-  return NextResponse.json({ removed: true, id }, { status: 200 });
+    return NextResponse.json({ removed: true, id }, { status: 200 });
+  } catch (err) {
+    const message =
+      err instanceof Error ? err.message : "Erro ao excluir registro.";
+    return NextResponse.json({ error: message }, { status: 502 });
+  }
 }
