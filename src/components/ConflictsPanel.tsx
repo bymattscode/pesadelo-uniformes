@@ -474,89 +474,116 @@ export function ConflictsPanel({
                 </div>
 
                 <div className="divide-y divide-white/[0.05] overflow-hidden rounded-lg border border-white/[0.07] bg-[#07070A]">
-                  {conf.registros.map((reg) => (
-                    <div
-                      key={reg.id}
-                      className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 text-xs"
-                    >
-                      <div className="flex flex-wrap items-center gap-2.5">
-                        <span className="font-medium text-white">
-                          {reg.nomeCompleto}
-                        </span>
-                        <span className="font-heading text-xs font-bold text-[#A1A1AA]">
-                          {reg.nomeCamisa}
-                        </span>
-                        <span className="rounded-md border border-white/[0.07] bg-white/[0.03] px-2 py-0.5 text-[11px] text-[#D4D4D8]">
-                          {reg.situacao === "JA_POSSUI" ? "Já possui" : "Vai comprar"}
-                        </span>
-                        {reg.pagamento === "PAGO" && (
-                          <span className="rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 text-[11px] font-medium text-emerald-400">
-                            Pago
-                          </span>
-                        )}
-                      </div>
-
-                      <div className="flex flex-col items-end gap-1.5">
-                        {editMesmaRegId === reg.id ? (
-                          <>
-                            <div className="flex items-center gap-2">
-                              <input
-                                type="text"
-                                maxLength={2}
-                                autoFocus
-                                value={novoNumeroMesma}
-                                onChange={(e) => {
-                                  setNovoNumeroMesma(e.target.value.replace(/\D/g, ""));
-                                  setErroMesma(null);
-                                }}
-                                onKeyDown={(e) => {
-                                  if (e.key === "Enter") {
-                                    e.preventDefault();
-                                    void salvarNumeroMesma(reg, conf.modalidadeId);
-                                  } else if (e.key === "Escape") {
-                                    setEditMesmaRegId(null);
-                                    setErroMesma(null);
-                                  }
-                                }}
-                                className="w-14 rounded-lg border border-[#C22354]/70 bg-[#09090D] px-2 py-1 text-center font-heading text-sm font-bold tabular-nums text-white focus:outline-none"
-                              />
-                              <button
-                                type="button"
-                                disabled={salvandoMesmaId === reg.id}
-                                onClick={() => salvarNumeroMesma(reg, conf.modalidadeId)}
-                                className="obsidian-btn-primary whitespace-nowrap rounded-lg px-3 py-1 font-heading text-xs font-semibold text-white disabled:opacity-50"
-                              >
-                                Salvar
-                              </button>
-                              <button
-                                type="button"
-                                onClick={() => {
-                                  setEditMesmaRegId(null);
-                                  setErroMesma(null);
-                                }}
-                                className="whitespace-nowrap rounded-lg border border-white/[0.09] px-2.5 py-1 text-xs text-[#A1A1AA]"
-                              >
-                                Cancelar
-                              </button>
-                            </div>
-                            {erroMesma && (
-                              <span className="text-[11px] text-[#FDA4AF]">
-                                {erroMesma}
+                  {[...conf.registros]
+                    .sort((a, b) => {
+                      if (a.situacao !== b.situacao) {
+                        return a.situacao === "JA_POSSUI" ? -1 : 1;
+                      }
+                      return a.criadoEm.localeCompare(b.criadoEm);
+                    })
+                    .map((reg) => {
+                      const temPrioridade = reg.situacao === "JA_POSSUI";
+                      return (
+                        <div
+                          key={reg.id}
+                          className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 text-xs"
+                        >
+                          <div className="flex flex-wrap items-center gap-2.5">
+                            <span className="font-medium text-white">
+                              {reg.nomeCompleto}
+                            </span>
+                            <span className="font-heading text-xs font-bold text-[#A1A1AA]">
+                              {reg.nomeCamisa}
+                            </span>
+                            <span className="rounded-md border border-white/[0.07] bg-white/[0.03] px-2 py-0.5 text-[11px] text-[#D4D4D8]">
+                              {temPrioridade ? "Já possui" : "Vai comprar"}
+                            </span>
+                            {reg.pagamento === "PAGO" && (
+                              <span className="rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 text-[11px] font-medium text-emerald-400">
+                                Pago
                               </span>
                             )}
-                          </>
-                        ) : (
-                          <button
-                            type="button"
-                            onClick={() => iniciarEdicaoMesma(reg)}
-                            className="whitespace-nowrap rounded-lg border border-white/[0.09] bg-[#09090D] px-3 py-1.5 font-heading text-xs font-semibold text-[#E4E4E7] transition-colors hover:border-[#C22354]/70 hover:text-white"
-                          >
-                            Editar número
-                          </button>
-                        )}
-                      </div>
-                    </div>
-                  ))}
+                          </div>
+
+                          <div className="flex flex-col items-end gap-1.5">
+                            {temPrioridade ? (
+                              <span className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-white/[0.1] bg-white/[0.04] px-2.5 py-1 text-[11px] font-medium text-[#D4D4D8]">
+                                <svg
+                                  className="h-3 w-3 text-[#A1A1AA]"
+                                  viewBox="0 0 24 24"
+                                  fill="none"
+                                  stroke="currentColor"
+                                  strokeWidth="2"
+                                  strokeLinecap="round"
+                                  strokeLinejoin="round"
+                                  aria-hidden="true"
+                                >
+                                  <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                                  <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                                </svg>
+                                <span>Prioridade</span>
+                              </span>
+                            ) : editMesmaRegId === reg.id ? (
+                              <>
+                                <div className="flex items-center gap-2">
+                                  <input
+                                    type="text"
+                                    maxLength={2}
+                                    autoFocus
+                                    value={novoNumeroMesma}
+                                    onChange={(e) => {
+                                      setNovoNumeroMesma(e.target.value.replace(/\D/g, ""));
+                                      setErroMesma(null);
+                                    }}
+                                    onKeyDown={(e) => {
+                                      if (e.key === "Enter") {
+                                        e.preventDefault();
+                                        void salvarNumeroMesma(reg, conf.modalidadeId);
+                                      } else if (e.key === "Escape") {
+                                        setEditMesmaRegId(null);
+                                        setErroMesma(null);
+                                      }
+                                    }}
+                                    className="w-14 rounded-lg border border-[#C22354]/70 bg-[#09090D] px-2 py-1 text-center font-heading text-sm font-bold tabular-nums text-white focus:outline-none"
+                                  />
+                                  <button
+                                    type="button"
+                                    disabled={salvandoMesmaId === reg.id}
+                                    onClick={() => salvarNumeroMesma(reg, conf.modalidadeId)}
+                                    className="obsidian-btn-primary whitespace-nowrap rounded-lg px-3 py-1 font-heading text-xs font-semibold text-white disabled:opacity-50"
+                                  >
+                                    Salvar
+                                  </button>
+                                  <button
+                                    type="button"
+                                    onClick={() => {
+                                      setEditMesmaRegId(null);
+                                      setErroMesma(null);
+                                    }}
+                                    className="whitespace-nowrap rounded-lg border border-white/[0.09] px-2.5 py-1 text-xs text-[#A1A1AA]"
+                                  >
+                                    Cancelar
+                                  </button>
+                                </div>
+                                {erroMesma && (
+                                  <span className="text-[11px] text-[#FDA4AF]">
+                                    {erroMesma}
+                                  </span>
+                                )}
+                              </>
+                            ) : (
+                              <button
+                                type="button"
+                                onClick={() => iniciarEdicaoMesma(reg)}
+                                className="whitespace-nowrap rounded-lg border border-white/[0.09] bg-[#09090D] px-3 py-1.5 font-heading text-xs font-semibold text-[#E4E4E7] transition-colors hover:border-[#C22354]/70 hover:text-white"
+                              >
+                                Editar número
+                              </button>
+                            )}
+                          </div>
+                        </div>
+                      );
+                    })}
                 </div>
               </div>
             ))}

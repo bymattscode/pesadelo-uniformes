@@ -41,7 +41,6 @@ type AdminViewId = "visao-geral" | "conflitos" | "confeccao" | string;
 
 export function AdminDashboard({
   registros,
-  usuarioDiretoria,
   onAtualizarRegistro,
   onAtualizarVarios,
   onDividirRegistro,
@@ -298,8 +297,9 @@ export function AdminDashboard({
       </div>
 
       {/* Rodape discreto da sidebar */}
-      <div className="border-t border-white/[0.06] px-2.5 pt-3 text-xs text-[#71717A]">
-        Diretoria • <span className="text-[#A1A1AA]">{usuarioDiretoria}</span>
+      <div className="flex items-center gap-2 border-t border-white/[0.06] px-2.5 pt-3 text-xs text-[#A1A1AA]">
+        <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.75)]" />
+        <span>Diretoria • Sessão ativa</span>
       </div>
     </div>
   );
