@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { MODALIDADES } from "@/config/modalidades";
 import { calcularGradeConfeccao, normalizeName } from "@/lib/conflicts";
 import {
@@ -689,133 +690,137 @@ export function ProductionGrid({
         </div>
       </section>
 
-      {/* Modal de visualizacao / gerenciamento de comprovante */}
-      {registroModal && registroModal.comprovanteUrl && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 px-4 backdrop-blur-md"
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="receipt-modal-title"
-          onClick={(e) => {
-            if (e.target === e.currentTarget) setModalComprovanteId(null);
-          }}
-        >
-          <div className="obsidian-card w-full max-w-2xl overflow-hidden rounded-xl shadow-[inset_0_1px_0_rgba(255,255,255,0.1),0_24px_60px_-12px_rgba(0,0,0,0.85)]">
-            <div className="flex items-start justify-between gap-3 border-b border-white/[0.06] px-5 py-4">
-              <div>
-                <h3
-                  id="receipt-modal-title"
-                  className="font-heading text-base font-bold text-white"
+      {/* Modal de visualizacao / gerenciamento de comprovante via Portal */}
+      {typeof document !== "undefined" &&
+        registroModal &&
+        registroModal.comprovanteUrl &&
+        createPortal(
+          <div
+            className="fixed inset-0 z-[100] flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="receipt-modal-title"
+            onClick={(e) => {
+              if (e.target === e.currentTarget) setModalComprovanteId(null);
+            }}
+          >
+            <div className="obsidian-card flex max-h-[90vh] w-full max-w-2xl flex-col overflow-hidden rounded-xl shadow-[inset_0_1px_0_rgba(255,255,255,0.1),0_24px_60px_-12px_rgba(0,0,0,0.85)]">
+              <div className="flex shrink-0 items-start justify-between gap-3 border-b border-white/[0.06] px-5 py-4">
+                <div className="min-w-0">
+                  <h3
+                    id="receipt-modal-title"
+                    className="font-heading text-base font-bold text-white"
+                  >
+                    Comprovante de pagamento
+                  </h3>
+                  <p className="mt-0.5 truncate text-xs text-[#A1A1AA]">
+                    {registroModal.nomeCompleto} • Camisa #{registroModal.numero} (
+                    {registroModal.nomeCamisa})
+                    {registroModal.comprovanteNome
+                      ? ` • ${registroModal.comprovanteNome}`
+                      : ""}
+                    {registroModal.comprovanteEnviadoEm
+                      ? ` • ${formatDateTimePtBr(registroModal.comprovanteEnviadoEm)}`
+                      : ""}
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setModalComprovanteId(null)}
+                  className="shrink-0 whitespace-nowrap rounded-lg border border-white/[0.08] bg-[#07070A] px-2.5 py-1 text-xs text-[#A1A1AA] hover:text-white"
                 >
-                  Comprovante de pagamento
-                </h3>
-                <p className="mt-0.5 text-xs text-[#A1A1AA]">
-                  {registroModal.nomeCompleto} • Camisa #{registroModal.numero} (
-                  {registroModal.nomeCamisa})
-                  {registroModal.comprovanteNome
-                    ? ` • ${registroModal.comprovanteNome}`
-                    : ""}
-                  {registroModal.comprovanteEnviadoEm
-                    ? ` • ${formatDateTimePtBr(registroModal.comprovanteEnviadoEm)}`
-                    : ""}
-                </p>
+                  Fechar
+                </button>
               </div>
-              <button
-                type="button"
-                onClick={() => setModalComprovanteId(null)}
-                className="rounded-lg border border-white/[0.08] bg-[#07070A] px-2.5 py-1 text-xs text-[#A1A1AA] hover:text-white"
-              >
-                Fechar
-              </button>
-            </div>
 
-            <div className="bg-[#060609] p-5">
-              {isPdfDataUrl(
-                registroModal.comprovanteUrl,
-                registroModal.comprovanteNome,
-              ) ? (
-                <div className="space-y-3">
-                  <iframe
-                    src={registroModal.comprovanteUrl}
-                    title={`Comprovante PDF de ${registroModal.nomeCompleto}`}
-                    className="h-[58vh] w-full rounded-lg border border-white/[0.08] bg-white"
-                  />
-                  <div className="flex justify-end">
+              <div className="flex flex-1 flex-col items-center justify-center overflow-auto bg-[#060609] p-5">
+                {isPdfDataUrl(
+                  registroModal.comprovanteUrl,
+                  registroModal.comprovanteNome,
+                ) ? (
+                  <div className="flex w-full flex-col items-center gap-3">
+                    <iframe
+                      src={registroModal.comprovanteUrl}
+                      title={`Comprovante PDF de ${registroModal.nomeCompleto}`}
+                      className="h-[60vh] w-full rounded-lg border border-white/[0.08] bg-white"
+                    />
+                    <div className="flex w-full justify-end">
+                      <a
+                        href={registroModal.comprovanteUrl}
+                        download={registroModal.comprovanteNome || "comprovante.pdf"}
+                        className="rounded-lg border border-white/[0.1] bg-[#09090D] px-3 py-1.5 text-xs font-medium text-[#E4E4E7] hover:border-[#C22354]/60 hover:text-white"
+                      >
+                        Baixar PDF
+                      </a>
+                    </div>
+                  </div>
+                ) : isImageDataUrl(registroModal.comprovanteUrl) ? (
+                  <div className="flex flex-col items-center justify-center gap-3">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={registroModal.comprovanteUrl}
+                      alt={`Comprovante de pagamento de ${registroModal.nomeCompleto}`}
+                      className="max-h-[60vh] w-auto rounded-lg border border-white/[0.08] object-contain"
+                    />
                     <a
                       href={registroModal.comprovanteUrl}
-                      download={registroModal.comprovanteNome || "comprovante.pdf"}
-                      className="rounded-lg border border-white/[0.1] bg-[#09090D] px-3 py-1.5 text-xs font-medium text-[#E4E4E7] hover:border-[#C22354]/60 hover:text-white"
+                      download={registroModal.comprovanteNome || "comprovante"}
+                      className="text-xs text-[#A1A1AA] hover:text-white hover:underline"
                     >
-                      Baixar PDF
+                      Baixar imagem original
                     </a>
                   </div>
-                </div>
-              ) : isImageDataUrl(registroModal.comprovanteUrl) ? (
-                <div className="flex flex-col items-center gap-3">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={registroModal.comprovanteUrl}
-                    alt={`Comprovante de pagamento de ${registroModal.nomeCompleto}`}
-                    className="max-h-[58vh] w-auto rounded-lg border border-white/[0.08] object-contain"
-                  />
-                  <a
-                    href={registroModal.comprovanteUrl}
-                    download={registroModal.comprovanteNome || "comprovante"}
-                    className="text-xs text-[#A1A1AA] hover:text-white hover:underline"
-                  >
-                    Baixar imagem original
-                  </a>
-                </div>
-              ) : (
-                <div className="rounded-lg border border-white/[0.08] bg-[#09090D] p-5 text-center text-xs">
-                  <p className="text-[#D4D4D8]">
-                    Comprovante vinculado como link externo:
-                  </p>
-                  <a
-                    href={registroModal.comprovanteUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="mt-2 inline-block break-all text-[#F472B6] hover:underline"
-                  >
-                    {registroModal.comprovanteUrl}
-                  </a>
-                </div>
-              )}
-            </div>
-
-            <div className="flex flex-wrap items-center justify-between gap-2 border-t border-white/[0.06] px-5 py-3.5">
-              <div className="flex items-center gap-2">
-                <button
-                  type="button"
-                  onClick={() => abrirSeletorComprovante(registroModal.id)}
-                  className="rounded-lg border border-white/[0.09] bg-[#07070A] px-3 py-1.5 font-heading text-xs font-semibold text-[#E4E4E7] transition-colors hover:border-[#C22354]/60 hover:text-white"
-                >
-                  Substituir
-                </button>
-                <button
-                  type="button"
-                  disabled={salvandoId === registroModal.id}
-                  onClick={() => removerComprovante(registroModal.id)}
-                  className="rounded-lg border border-[#C22354]/40 bg-[#A91D48]/12 px-3 py-1.5 font-heading text-xs font-semibold text-[#FDA4AF] transition-colors hover:bg-[#A91D48]/25 disabled:opacity-50"
-                >
-                  Remover
-                </button>
+                ) : (
+                  <div className="w-full rounded-lg border border-white/[0.08] bg-[#09090D] p-5 text-center text-xs">
+                    <p className="text-[#D4D4D8]">
+                      Comprovante vinculado como link externo:
+                    </p>
+                    <a
+                      href={registroModal.comprovanteUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-2 inline-block break-all text-[#F472B6] hover:underline"
+                    >
+                      {registroModal.comprovanteUrl}
+                    </a>
+                  </div>
+                )}
               </div>
 
-              {registroModal.pagamento === "PENDENTE" && (
-                <button
-                  type="button"
-                  disabled={salvandoId === registroModal.id}
-                  onClick={() => confirmarPagoRapido(registroModal.id)}
-                  className="rounded-lg border border-emerald-500/45 bg-emerald-500/15 px-3.5 py-1.5 font-heading text-xs font-semibold text-emerald-300 transition-colors hover:bg-emerald-500 hover:text-[#050507] disabled:opacity-50"
-                >
-                  Confirmar como Pago
-                </button>
-              )}
+              <div className="flex shrink-0 flex-wrap items-center justify-between gap-2 border-t border-white/[0.06] px-5 py-3.5">
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => abrirSeletorComprovante(registroModal.id)}
+                    className="whitespace-nowrap rounded-lg border border-white/[0.09] bg-[#07070A] px-3 py-1.5 font-heading text-xs font-semibold text-[#E4E4E7] transition-colors hover:border-[#C22354]/60 hover:text-white"
+                  >
+                    Substituir
+                  </button>
+                  <button
+                    type="button"
+                    disabled={salvandoId === registroModal.id}
+                    onClick={() => removerComprovante(registroModal.id)}
+                    className="whitespace-nowrap rounded-lg border border-[#C22354]/40 bg-[#A91D48]/12 px-3 py-1.5 font-heading text-xs font-semibold text-[#FDA4AF] transition-colors hover:bg-[#A91D48]/25 disabled:opacity-50"
+                  >
+                    Remover
+                  </button>
+                </div>
+
+                {registroModal.pagamento === "PENDENTE" && (
+                  <button
+                    type="button"
+                    disabled={salvandoId === registroModal.id}
+                    onClick={() => confirmarPagoRapido(registroModal.id)}
+                    className="whitespace-nowrap rounded-lg border border-emerald-500/45 bg-emerald-500/15 px-3.5 py-1.5 font-heading text-xs font-semibold text-emerald-300 transition-colors hover:bg-emerald-500 hover:text-[#050507] disabled:opacity-50"
+                  >
+                    Confirmar como Pago
+                  </button>
+                )}
+              </div>
             </div>
-          </div>
-        </div>
-      )}
+          </div>,
+          document.body,
+        )}
     </div>
   );
 }
