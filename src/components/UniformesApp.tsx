@@ -5,6 +5,7 @@ import { AdminDashboard } from "@/components/AdminDashboard";
 import { AthleteRegistrationView } from "@/components/AthleteRegistrationView";
 import { BoardLoginModal } from "@/components/BoardLoginModal";
 import { Header } from "@/components/Header";
+import { SplashScreen } from "@/components/SplashScreen";
 import { detectarConflitos } from "@/lib/conflicts";
 import {
   AuthExpiredError,
@@ -21,6 +22,8 @@ import type {
 } from "@/types/uniforme";
 
 const AUTH_SESSION_STORAGE_KEY = "pesadelo_diretoria_user";
+const SPLASH_MIN_DURATION_MS = 1100;
+const SPLASH_FADE_OUT_MS = 500;
 
 function aplicarPatchRegistro(
   reg: RegistroUniforme,
@@ -56,7 +59,8 @@ function aplicarPatchRegistro(
 
 export function UniformesApp() {
   const [registros, setRegistros] = useState<RegistroUniforme[]>([]);
-  const [carregandoDados, setCarregandoDados] = useState(true);
+  const [splashVisible, setSplashVisible] = useState(true);
+  const [splashExiting, setSplashExiting] = useState(false);
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [usuarioDiretoria, setUsuarioDiretoria] = useState("pesadelo");
   const [activeView, setActiveView] = useState<"public" | "admin">("public");
@@ -64,8 +68,11 @@ export function UniformesApp() {
 
   useEffect(() => {
     let ativo = true;
+    let fadeTimeoutId: ReturnType<typeof setTimeout> | null = null;
 
     async function inicializar() {
+      const inicio = Date.now();
+
       // Valida sessao da diretoria via cookie HttpOnly antes de carregar dados completos
       let autenticado = false;
       try {
@@ -100,12 +107,25 @@ export function UniformesApp() {
       const lista = await carregarRegistros({ forcarServidor: autenticado });
       if (!ativo) return;
       setRegistros(lista);
-      setCarregandoDados(false);
+
+      // Garante tempo minimo de exibicao para completar a abertura sem piscar
+      const decorrido = Date.now() - inicio;
+      const restante = Math.max(0, SPLASH_MIN_DURATION_MS - decorrido);
+      if (restante > 0) {
+        await new Promise((resolve) => setTimeout(resolve, restante));
+      }
+      if (!ativo) return;
+
+      setSplashExiting(true);
+      fadeTimeoutId = setTimeout(() => {
+        if (ativo) setSplashVisible(false);
+      }, SPLASH_FADE_OUT_MS);
     }
 
     void inicializar();
     return () => {
       ativo = false;
+      if (fadeTimeoutId) clearTimeout(fadeTimeoutId);
     };
   }, []);
 
@@ -303,15 +323,7 @@ export function UniformesApp() {
       />
 
       <div className="relative z-10 flex-1">
-        {carregandoDados ? (
-          <div className="mx-auto max-w-[1360px] px-4 py-12 sm:px-6">
-            <div className="obsidian-card rounded-xl p-6">
-              <p className="font-heading text-sm font-semibold text-[#A1A1AA]">
-                Carregando registros de uniformes...
-              </p>
-            </div>
-          </div>
-        ) : activeView === "admin" && isAuthenticated ? (
+        {activeView === "admin" && isAuthenticated ? (
           <AdminDashboard
             registros={registros}
             usuarioDiretoria={usuarioDiretoria}
@@ -327,6 +339,8 @@ export function UniformesApp() {
           />
         )}
       </div>
+
+      <SplashScreen visible={splashVisible} exiting={splashExiting} />
 
       <footer className="relative z-10 mt-10 border-t border-white/[0.06] bg-[#050507]/80">
         <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-2 px-4 py-4 text-xs text-[#71717A] sm:px-6">

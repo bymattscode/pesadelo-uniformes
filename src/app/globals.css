@@ -143,3 +143,92 @@ body {
 ::-webkit-scrollbar-thumb:hover {
   background: rgba(255, 255, 255, 0.22);
 }
+
+/* Animacoes da SplashScreen de abertura */
+@keyframes splash-logo-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes splash-reveal-x {
+  0% {
+    opacity: 0;
+    clip-path: inset(0 100% 0 0);
+    transform: translateY(6px);
+  }
+  100% {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+    transform: translateY(0);
+  }
+}
+
+@keyframes splash-fade-up {
+  0% {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes splash-progress-fill {
+  0% {
+    transform: scaleX(0.06);
+  }
+  70% {
+    transform: scaleX(0.84);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes splash-simple-fade {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+.splash-logo-in {
+  animation: splash-logo-in 650ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.splash-reveal-x {
+  animation: splash-reveal-x 760ms cubic-bezier(0.16, 1, 0.3, 1) 180ms both;
+}
+
+.splash-fade-up {
+  animation: splash-fade-up 600ms ease-out 360ms both;
+}
+
+.splash-progress-fill {
+  transform-origin: left center;
+  animation: splash-progress-fill 1100ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .splash-logo-in,
+  .splash-reveal-x,
+  .splash-fade-up {
+    animation: splash-simple-fade 300ms ease-out both;
+    clip-path: none;
+    transform: none;
+  }
+
+  .splash-progress-fill {
+    animation: splash-simple-fade 300ms ease-out both;
+    transform: scaleX(1);
+  }
+}
